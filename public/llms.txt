@@ -1,6 +1,6 @@
 # benvii
 
-> benvii (https://benvii.com.br/) transforma uma conversa exportada do WhatsApp em um vídeo curto, em motion graphics, para postar no Instagram. Funciona no navegador do celular ou do computador, sem instalar aplicativo. Serviço brasileiro, em português, com preços em reais.
+> benvii (https://bemvii.com.br/) transforma uma conversa exportada do WhatsApp em um vídeo curto, em motion graphics, para postar no Instagram. Funciona no navegador do celular ou do computador, sem instalar aplicativo. Serviço brasileiro, em português, com preços em reais.
 
 ## O que é
 
@@ -32,20 +32,20 @@
 
 ## Política de privacidade (resumo)
 
-Fonte: https://benvii.com.br/privacidade.html (versão 1.0, vigente desde 10/12/2026).
+Fonte: https://bemvii.com.br/privacidade.html (versão 1.0, vigente desde 10/12/2026).
 
 - Controladora dos dados: VVerner Desenvolvimento Web (VVerner Tech Studio), CNPJ 33.791.192/0001-50, Canela (RS). Contato e encarregado de dados: contato@vverner.com.
 - A amostra filtrada da conversa vai para a Anthropic (IA Claude), nos Estados Unidos, só com o consentimento dado ao gerar a prévia. O filtro retira telefones, e-mails, CPF, CEP, endereços, valores, trechos sobre saúde e links. O benvii não guarda a amostra.
 - No servidor ficam só: e-mail de quem compra, pedidos, saldo de créditos, um código aleatório do aparelho, hash do IP, métricas técnicas do uso da IA (sem conteúdo), registros de erro e links de entrada em hash.
 - Nome, CPF e dados do cartão são digitados no ambiente do Asaas e não ficam no benvii.
-- Fornecedores: Anthropic (roteiro), Asaas (pagamento), Hostinger (hospedagem e e-mails), Cloudflare Turnstile (anti-robô).
-- Sem cookies de rastreamento, pixels de anúncio ou ferramentas de análise de audiência; só o armazenamento local "benvii-dispositivo". Não vende dados nem manda e-mail de propaganda.
+- Fornecedores: Anthropic (roteiro), Asaas (pagamento), Hostinger (hospedagem e e-mails), Cloudflare Turnstile (anti-robô) e, só com permissão, Google Analytics e Microsoft Clarity (medição).
+- Cookies de medição (Google Analytics e Microsoft Clarity) só com permissão; a conversa nunca entra na medição. Sem cookies de publicidade nem pixels de anúncio. Não vende dados nem manda e-mail de propaganda.
 - Prazos: e-mail, créditos e pedidos por 5 anos após o último pedido; identificador do aparelho e hash do IP por 6 meses após o último uso; métricas e erros por 6 meses.
 - Direitos da LGPD (art. 18) pedidos de graça por contato@vverner.com. Serviço não direcionado a menores de 18 anos.
 
 ## Termos de uso (resumo)
 
-Fonte: https://benvii.com.br/termos.html (versão 1.0, vigente desde 10/12/2026).
+Fonte: https://bemvii.com.br/termos.html (versão 1.0, vigente desde 10/12/2026).
 
 - Para usar é preciso ter 18 anos ou mais.
 - Cada aparelho tem 1 prévia grátis, com marca d'água e 1 troca de cena grátis. Depois dela, cada vídeo novo gasta 1 crédito.
@@ -58,6 +58,6 @@ Fonte: https://benvii.com.br/termos.html (versão 1.0, vigente desde 10/12/2026)
 
 ## Páginas
 
-- [Início, upload e perguntas frequentes](https://benvii.com.br/)
-- [Política de privacidade](https://benvii.com.br/privacidade.html)
-- [Termos de uso](https://benvii.com.br/termos.html)
+- [Início, upload e perguntas frequentes](https://bemvii.com.br/)
+- [Política de privacidade](https://bemvii.com.br/privacidade.html)
+- [Termos de uso](https://bemvii.com.br/termos.html)

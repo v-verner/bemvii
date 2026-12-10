@@ -6,7 +6,7 @@ declare(strict_types=1);
  *
  * .env:
  * - TURNSTILE_SITE_KEY / TURNSTILE_SECRET: do widget criado na Cloudflare.
- * - TURNSTILE_HOSTNAMES: domínios do site separados por vírgula (em produção, só benvii.com.br, sem localhost).
+ * - TURNSTILE_HOSTNAMES: domínios do site separados por vírgula (em produção, só bemvii.com.br, sem localhost).
  * Sem chave e com MODO_TESTE=1, usa as chaves de teste públicas da Cloudflare (sempre passam).
  * Sem chave fora do modo de teste, bloqueia tudo: melhor falhar fechado do que abrir a porta.
  */

@@ -89,10 +89,10 @@ Resumo do que saiu desta lista. Cada item abaixo continua no lugar, marcado como
 
 ### P0.4 Configuração de produção que falha aberta (feito)
 - `MODO_TESTE=1` em produção libera créditos de graça (`acao=teste`) e a chave de teste do Turnstile. `URL_BASE` vazio faz o link do e-mail usar o `Host` do pedido (dá para forjar).
-- O que fazer: criar `src/checagem.php` chamado no `bootstrap`: se `URL_BASE` começar com `https://benvii.com.br` e (`MODO_TESTE=1` ou faltar `TURNSTILE_SECRET`, `ASAAS_WEBHOOK_TOKEN`, `SAL_IP`, `SMTP_HOST`), responder 503 e registrar no log. Em `urlBase()`, sem `URL_BASE` e fora do modo de teste, lançar erro em vez de usar o `Host`.
+- O que fazer: criar `src/checagem.php` chamado no `bootstrap`: se `URL_BASE` começar com `https://bemvii.com.br` e (`MODO_TESTE=1` ou faltar `TURNSTILE_SECRET`, `ASAAS_WEBHOOK_TOKEN`, `SAL_IP`, `SMTP_HOST`), responder 503 e registrar no log. Em `urlBase()`, sem `URL_BASE` e fora do modo de teste, lançar erro em vez de usar o `Host`.
 - Pôr `SAL_IP` e `TENTATIVAS_HORA` na lista de produção do `BACKLOG.md`. Definir `LIMITE_GERACOES_DIA` pelo orçamento (cada vídeo custa perto de US$ 0,13).
 - Como ficou: `src/checagem.php` (`checarConfiguracao()`, chamado no `bootstrap.php` logo depois de ler o `.env`) responde 503 em toda a API e registra no log só o nome do que falta. `urlBase()` (`src/Email.php`) lança erro sem `URL_BASE` fora do modo de teste; o aviso de pagamento não derruba a confirmação se isso acontecer (o crédito entra, o e-mail não sai e o erro vai para o log). A lista do `BACKLOG.md` já tinha `SAL_IP`, `TENTATIVAS_HORA` e `LIMITE_GERACOES_DIA`.
-- Limite conhecido: a checagem só dispara quando `URL_BASE` começa com `https://benvii.com.br`. Produção sem `URL_BASE` e com `MODO_TESTE=1` não é pega por ela. O valor de `LIMITE_GERACOES_DIA` é decisão do dono (orçamento).
+- Limite conhecido: a checagem só dispara quando `URL_BASE` começa com `https://bemvii.com.br`. Produção sem `URL_BASE` e com `MODO_TESTE=1` não é pega por ela. O valor de `LIMITE_GERACOES_DIA` é decisão do dono (orçamento).
 
 ### P0.5 Páginas legais e o que o site faz de verdade
 - `privacidade.html` e `termos.html` têm 9 pontos `[PREENCHER]` e o aviso de minuta. Precisam de advogado.

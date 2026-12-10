@@ -7,7 +7,7 @@ const CLARITY_ID = 'zqz9w0rrke';  // vazio = Clarity desligado
 
 // Fora do site de verdade (localhost, túnel de teste) fica desligado, para não sujar os números.
 // Para testar: localStorage.setItem('benvii-medicao-teste', '1') e recarregar. Os eventos saem em modo de depuração (DebugView).
-const SITES = ['benvii.com.br', 'www.benvii.com.br'];
+const SITES = ['bemvii.com.br', 'www.bemvii.com.br'];
 const CHAVE = 'benvii-medicao';
 const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const TESTE = !SITES.includes(location.hostname) && ler('benvii-medicao-teste') === '1';

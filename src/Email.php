@@ -34,7 +34,7 @@ final class Email
             $m->Username = cfg('SMTP_USER');
             $m->Password = cfg('SMTP_PASS');
             $m->CharSet = 'UTF-8';
-            $m->setFrom(cfg('EMAIL_DE', 'ola@benvii.com.br'), 'benvii');
+            $m->setFrom(cfg('EMAIL_DE', 'ola@bemvii.com.br'), 'benvii');
             $m->addAddress($para);
             $m->Subject = $assunto;
             $m->isHTML(true);

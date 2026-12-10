@@ -8,7 +8,7 @@ declare(strict_types=1);
 /** Nomes do que está errado na configuração de produção. Vazio = tudo certo (ou não é produção). */
 function problemasDeConfiguracao(): array
 {
-    if (!str_starts_with(cfg('URL_BASE'), 'https://benvii.com.br')) return [];
+    if (!str_starts_with(cfg('URL_BASE'), 'https://bemvii.com.br')) return [];
     $problemas = [];
     if (cfg('MODO_TESTE') === '1') $problemas[] = 'MODO_TESTE ligado';
     foreach (['TURNSTILE_SECRET', 'ASAAS_WEBHOOK_TOKEN', 'SAL_IP', 'SMTP_HOST'] as $chave) {

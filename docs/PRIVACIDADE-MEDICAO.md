@@ -1,6 +1,6 @@
 # Proposta: política de privacidade com cookies de medição (GA4 e Clarity)
 
-**Minuta, sujeita a revisão jurídica antes da publicação.** Nada aqui foi aplicado em `public/privacidade.html`.
+**Aplicada em 10/12/2026** em `public/privacidade.html` (versão 1.1) e `public/llms.txt`, com aprovação do dono. Continua sujeita a revisão jurídica. Nos prazos, a página usa os tetos: até 14 meses no Google Analytics e até 13 meses no Clarity.
 Data da proposta: 10/12/2026. Ao publicar, a política passa para a versão 1.1, com nova data de vigência.
 
 Ordem de publicação: o código de medição (`public/assets/js/medir.js`, com os IDs preenchidos) e esta mudança de texto

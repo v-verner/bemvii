@@ -246,7 +246,7 @@ function cenaEncerramento(ctx, W, H, c, d, p, pal) {
   ctx.fillStyle = pal.suave;
   ctx.globalAlpha = easeOut(p * 2 - 0.6);
   ctx.font = `600 ${W * 0.03}px ${FONTE_TEXTO}`;
-  ctx.fillText('feito com benvii.com.br', W / 2, H * 0.9);
+  ctx.fillText('feito com bemvii.com.br', W / 2, H * 0.9);
   ctx.globalAlpha = 1;
 }
 

@@ -23,9 +23,9 @@ O `.htaccess` da raiz manda tudo para `public/`, então o projeto inteiro vai pa
    ```
 
    Colar o conteúdo de `benvii_deploy.pub` em **Acesso SSH > Chaves SSH**.
-4. Descobrir a pasta do site (entrando por SSH, `pwd` dentro de `domains/benvii.com.br/public_html`).
+4. Descobrir a pasta do site (entrando por SSH, `pwd` dentro de `domains/bemvii.com.br/public_html`).
 5. Criar o `.env` de produção direto no servidor (pelo Gerenciador de Arquivos ou SSH), na pasta do site, com a lista do `BACKLOG.md` ("Antes de ir para produção"). Ele nunca passa pelo GitHub.
-6. **Avançado > Cron Jobs**, diário: `php /home/u123456789/domains/benvii.com.br/public_html/src/limpeza.php` (ajustar o caminho; se `php` não for 8.3 no cron, usar `/usr/bin/php8.3`).
+6. **Avançado > Cron Jobs**, diário: `php /home/u123456789/domains/bemvii.com.br/public_html/src/limpeza.php` (ajustar o caminho; se `php` não for 8.3 no cron, usar `/usr/bin/php8.3`).
 
 ### No GitHub (Settings > Secrets and variables > Actions)
 
@@ -37,9 +37,9 @@ Secrets:
 | `HOSTINGER_PORT` | porta do SSH |
 | `HOSTINGER_USER` | usuário do SSH |
 | `HOSTINGER_SSH_KEY` | conteúdo inteiro de `benvii_deploy` (a chave **privada**) |
-| `HOSTINGER_PATH` | pasta do site, ex.: `/home/u123456789/domains/benvii.com.br/public_html` |
+| `HOSTINGER_PATH` | pasta do site, ex.: `/home/u123456789/domains/bemvii.com.br/public_html` |
 
-Variable: `SITE_URL` = `https://benvii.com.br` (deixar sem até o domínio apontar para a Hostinger).
+Variable: `SITE_URL` = `https://bemvii.com.br` (deixar sem até o domínio apontar para a Hostinger).
 
 Em **Settings > Environments**, o ambiente `producao` é criado no primeiro envio. Se quiser aprovar cada publicação, ligar ali "Required reviewers".
 

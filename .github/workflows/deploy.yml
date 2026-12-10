@@ -7,9 +7,9 @@
 #   HOSTINGER_PORT      porta do SSH (na Hostinger costuma ser 65002)
 #   HOSTINGER_USER      usuário do SSH (u123456789)
 #   HOSTINGER_SSH_KEY   chave privada cuja pública foi cadastrada no hPanel
-#   HOSTINGER_PATH      pasta do site, ex.: /home/u123456789/domains/benvii.com.br/public_html
+#   HOSTINGER_PATH      pasta do site, ex.: /home/u123456789/domains/bemvii.com.br/public_html
 # Variável (aba Variables), opcional:
-#   SITE_URL            https://benvii.com.br  (liga a conferência depois do envio)
+#   SITE_URL            https://bemvii.com.br  (liga a conferência depois do envio)
 
 name: Deploy Hostinger
 

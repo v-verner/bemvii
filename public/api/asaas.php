@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Webhook do Asaas. Configurar no painel: URL https://benvii.com.br/api/asaas.php, token = ASAAS_WEBHOOK_TOKEN,
+// Webhook do Asaas. Configurar no painel: URL https://bemvii.com.br/api/asaas.php, token = ASAAS_WEBHOOK_TOKEN,
 // eventos de cobrança (PAYMENT_*). Responde 200 sempre que o token confere, para o Asaas não pausar a fila.
 require __DIR__ . '/../../src/bootstrap.php';
 require __DIR__ . '/../../src/Conta.php';

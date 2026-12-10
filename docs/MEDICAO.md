@@ -4,7 +4,7 @@ Documento para a sessão que vai instalar a medição. Primeiro o mapa da jornad
 
 ## 1. O que precisa do dono antes de começar
 
-1. ID de medição do GA4 (`G-...`) de uma propriedade nova para benvii.com.br.
+1. ID de medição do GA4 (`G-...`) de uma propriedade nova para bemvii.com.br.
 2. ID do projeto do Clarity.
 3. Aprovação do texto do aviso de consentimento (item 5.1) e da mudança na política de privacidade, que hoje diz que o site não usa ferramenta de análise (`public/privacidade.html`, resumo do topo e seção 7).
 
