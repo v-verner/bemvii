@@ -1,5 +1,7 @@
 # Publicação na Hostinger
 
+> **Nome da marca (10/12/2026):** a marca passou a ser **bemvii** (domínio bemvii.com.br). Os nomes técnicos continuam `benvii` de propósito, porque a pessoa não os vê e trocá-los quebraria o que já está gravado: chaves do navegador (`benvii-dispositivo`, `benvii-pedido`, `benvii-medicao`, `benvii-medicao-teste` e o IndexedDB `benvii`), o padrão de `SAL_IP`, o banco `benvii.sqlite` e as cópias `benvii-AAAAMMDD.sqlite`, a chave de deploy `benvii_deploy`, logs, a função `__benviiTurnstile` e o User-Agent `benvii/1.0` do Asaas. Onde este documento diz "benvii" como nome do produto, leia bemvii.
+
 O workflow `.github/workflows/deploy.yml` publica a cada push na `main` (ou pelo botão "Run workflow" na aba Actions):
 
 1. Roda `tests/nucleo.test.mjs` e confere a sintaxe de todo PHP em `src/` e `public/`.

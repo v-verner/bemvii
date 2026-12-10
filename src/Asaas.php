@@ -25,7 +25,7 @@ final class Asaas
         $r = $this->req('POST', '/customers', [
             'name' => $nome, 'email' => $email, 'cpfCnpj' => preg_replace('/\D/', '', $cpf),
             'externalReference' => $ref,
-            'notificationDisabled' => true, // quem fala com a pessoa é o benvii
+            'notificationDisabled' => true, // quem fala com a pessoa é o bemvii
         ]);
         return (string) ($r['id'] ?? throw new AsaasErro('O Asaas não devolveu o cliente.'));
     }

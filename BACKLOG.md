@@ -11,6 +11,17 @@ Ideias a avaliar:
 - Vídeo curto de 10 s mostrando o caminho no Android e no iPhone, no lugar do texto.
 - Detectar o aparelho e mostrar só as instruções dele.
 
+## Nome técnico continua benvii (10/12/2026)
+
+A marca virou **bemvii** em tudo que a pessoa vê (logo, títulos, páginas, og.png, marca d'água, nome do arquivo, e-mails, cobrança). Ficaram `benvii` de propósito, porque trocar quebraria o que já está gravado:
+
+- chaves do navegador `benvii-dispositivo`, `benvii-pedido`, `benvii-medicao`, `benvii-medicao-teste` e o IndexedDB `benvii` (trocar zera a prévia grátis registrada, os pedidos esperando pagamento e a escolha de cookies);
+- o valor padrão de `SAL_IP` (trocar muda todos os hashes de IP já guardados);
+- o banco `benvii.sqlite`, as cópias `benvii-AAAAMMDD.sqlite` e a chave de deploy `benvii_deploy`;
+- mensagens de log, a função `__benviiTurnstile` e o User-Agent `benvii/1.0` nas chamadas ao Asaas.
+
+Se um dia valer a pena trocar, precisa de migração (ler a chave antiga e gravar a nova) e não só renomear.
+
 ## Regras comerciais
 
 - Decidido em 10/12/2026: a troca grátis da prévia conta dentro das 3 trocas do vídeo pago (3 no total, não 1 + 3).

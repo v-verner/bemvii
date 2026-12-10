@@ -1,6 +1,7 @@
 // Loja de créditos: pacotes → dados → Pix (ou cartão) → créditos na conta. E "Já comprei" (link por e-mail).
 // O preço mostrado aqui é só vitrine: quem cobra é o servidor.
 import { tokenRobo } from './robo.js';
+import { ocupar, etapa } from './botao.js';
 import { medir, etiqueta } from './medir.js';
 export const PACOTES = [
   { id: 1, creditos: 1, valor: 14.90, nome: '1 vídeo' },
@@ -48,7 +49,7 @@ export function iniciarLoja(c) {
   $('loja-form').addEventListener('submit', pagar);
   $('loja-entrar-form').addEventListener('submit', pedirLink);
   $('pix-copiar').addEventListener('click', copiarPix);
-  $('pix-simular').addEventListener('click', () => consultar('simular'));
+  $('pix-simular').addEventListener('click', async () => { const s = ocupar($('pix-simular'), 'Simulando…'); await consultar('simular'); s(); });
   mascaras();
   retomarPedido();
 }
@@ -169,11 +170,13 @@ const CAMPOS_ERRO = ['nome', 'email', 'cpf', 'cartao-numero', 'cartao-validade',
 async function pagar(e) {
   e.preventDefault();
   erroCampo('');
-  const bt = $('loja-pagar'), texto = bt.textContent;
-  bt.disabled = true; bt.textContent = metodo === 'pix' ? 'Gerando Pix…' : 'Falando com o banco…';
+  const bt = $('loja-pagar');
+  const soltar = ocupar(bt, 'Verificando…');
   try {
+    const robo = await tokenRobo('compra');
+    etapa(bt, metodo === 'pix' ? 'Gerando o Pix…' : 'Falando com o banco…');
     const j = await api('compra.php', {
-      acao: 'criar', pacote: pacote.id, metodo, robo: await tokenRobo('compra'),
+      acao: 'criar', pacote: pacote.id, metodo, robo,
       nome: $('loja-nome').value, email: $('loja-email').value, cpf: $('loja-cpf').value,
       cartao: metodo === 'cartao' ? { numero: $('cartao-numero').value, validade: $('cartao-validade').value, cvv: $('cartao-cvv').value, nome: $('cartao-nome').value } : undefined,
     });
@@ -201,7 +204,7 @@ async function pagar(e) {
     medir('checkout_error', { field: CAMPOS_ERRO.includes(err.campo) ? err.campo : err.status === 403 ? 'robo' : err.status === 429 ? 'limite' : 'gateway' });
     erroCampo(err.message, err.campo);
   } finally {
-    bt.disabled = false; bt.textContent = texto;
+    soltar();
   }
 }
 
@@ -242,16 +245,18 @@ async function copiarPix() {
 async function pedirLink(e) {
   e.preventDefault();
   const bt = e.submitter || e.target.querySelector('button[type=submit]');
-  bt.disabled = true;
+  const soltar = ocupar(bt, 'Verificando…');
   try {
-    const j = await api('conta.php', { acao: 'recuperar', email: $('entrar-email').value, robo: await tokenRobo('link') });
+    const robo = await tokenRobo('link');
+    etapa(bt, 'Enviando o link…');
+    const j = await api('conta.php', { acao: 'recuperar', email: $('entrar-email').value, robo });
     $('entrar-msg').textContent = j.mensagem;
     medir('login_link_request');
   } catch (err) {
     $('entrar-msg').textContent = err.message;
   } finally {
     $('entrar-msg').hidden = false;
-    bt.disabled = false;
+    soltar();
   }
 }
 

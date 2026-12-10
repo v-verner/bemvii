@@ -1,10 +1,11 @@
 import { parseConversa, participantes, nomeExibicao } from './parser.js';
 import { calcularStats, statsParaIA } from './stats.js';
-import { montarAmostra, filtrarPeriodo } from './amostra.js';
+import { montarAmostra, filtrarPeriodo, idsDoPeriodo, idsDaAmostra } from './amostra.js';
 import { desenharQuadro, FORMATOS } from './render.js';
 import { exportarMP4, entregarArquivo, suportaExportacao } from './exportar.js';
 import { iniciarLoja, abrirLoja, entrarPeloLink, medirCompras, PACOTES } from './loja.js';
 import { tokenRobo, definirChaveRobo, aoFaltarChaveRobo } from './robo.js';
+import { ocupar, etapa } from './botao.js';
 import { guardarVideo, lerVideo, apagarVideo } from './guardar.js';
 import { medir, etiqueta, iniciarMedicao, aoConsentir } from './medir.js';
 
@@ -67,6 +68,9 @@ function carregarScript(src) {
 async function receberArquivo(arquivo, via) {
   const erro = $('erro-arquivo');
   erro.hidden = true;
+  const soltarEl = $('soltar'), titulo = soltarEl.querySelector('strong'), tituloAntes = titulo.textContent;
+  soltarEl.classList.add('lendo'); soltarEl.setAttribute('aria-busy', 'true');
+  titulo.textContent = 'Lendo a conversa…';
   try {
     medir('file_selected', { file_kind: (await ehZip(arquivo)) ? 'zip' : 'txt', via });
     etiqueta('etapa', 'arquivo');
@@ -89,6 +93,9 @@ async function receberArquivo(arquivo, via) {
     registrarErro(e, 'arquivo');
     erro.textContent = e.message || 'Não conseguimos ler esse arquivo.';
     erro.hidden = false;
+  } finally {
+    soltarEl.classList.remove('lendo'); soltarEl.removeAttribute('aria-busy');
+    titulo.textContent = tituloAntes;
   }
 }
 
@@ -103,15 +110,17 @@ soltar.addEventListener('drop', e => { e.preventDefault(); e.dataTransfer.files[
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const br = d => d.toLocaleDateString('pt-BR');
 
+// Padrão: o ano da última mensagem, de 1º de janeiro até a última conversa (retrospectiva do ano).
+// Começo de ano com pouca conversa: volta 12 meses para o vídeo ter assunto.
 function periodoPadrao() {
   const primeira = estado.todas[0].data, ultima = estado.todas.at(-1).data;
-  let inicio = primeira;
-  if (estado.escolhas.tema !== 'amor') {
-    const umAno = new Date(ultima); umAno.setFullYear(umAno.getFullYear() - 1);
-    if (umAno > primeira) inicio = umAno;
-  }
+  let inicio = new Date(ultima.getFullYear(), 0, 1);
+  const noAno = estado.todas.filter(m => m.data >= inicio).length;
+  if (noAno < 200) { inicio = new Date(ultima); inicio.setFullYear(inicio.getFullYear() - 1); }
+  if (inicio < primeira) inicio = primeira;
   $('data-inicio').value = iso(inicio);
   $('data-fim').value = iso(ultima);
+  estado.padrao = { ini: iso(inicio), fim: iso(ultima), rotulo: noAno < 200 ? 'últimos 12 meses' : `ano de ${ultima.getFullYear()}` };
   $('data-inicio').min = $('data-fim').min = iso(primeira);
   $('data-inicio').max = $('data-fim').max = iso(ultima);
   $('dica-periodo').textContent = `O arquivo vai de ${br(primeira)} a ${br(ultima)}. O WhatsApp pode cortar conversas longas, então o vídeo nunca diz quando a história começou.`;
@@ -127,6 +136,7 @@ function mostrarEscolhas() {
   resumo.append(b, s);
   $('aviso-grupo').hidden = n <= 2;
   periodoPadrao();
+  resumirAjustes();
   $('passo-arquivo').hidden = true;
   $('passo-escolhas').hidden = false;
   $('passo-previa').hidden = true;
@@ -147,7 +157,6 @@ document.querySelectorAll('.chips').forEach(grupo => {
     grupo.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt)));
     const campo = grupo.dataset.campo;
     estado.escolhas[campo] = campo === 'duracao' ? +bt.dataset.v : bt.dataset.v;
-    if (campo === 'tema' && estado.todas.length) periodoPadrao();
     if (CAMPO_MEDIDO[campo]) medir('options_changed', { field: CAMPO_MEDIDO[campo], value: bt.dataset.v });
   });
 });
@@ -193,11 +202,13 @@ document.querySelectorAll('#como .abas button').forEach(b => b.addEventListener(
 mostrarSO(/iPhone|iPad/i.test(navigator.userAgent) ? 'iphone' : 'android');
 
 // Resumo dos ajustes recolhidos.
+// O vídeo é sempre Story 9:16; a duração aparece como número de cards (6 = 20 s, 8 = 30 s).
+const CARDS = { 20: 6, 30: 8 };
 function resumirAjustes() {
-  const f = estado.escolhas.formato === 'feed' ? 'Feed 4:5' : 'Story 9:16';
   const ini = $('data-inicio').value, fim = $('data-fim').value;
-  const per = ini && fim && (ini !== $('data-inicio').min || fim !== $('data-fim').max) ? 'período escolhido' : 'conversa toda';
-  $('resumo-ajustes').textContent = `${f} · ${estado.escolhas.duracao} s · ${per}`;
+  const tudo = ini === $('data-inicio').min && fim === $('data-fim').max;
+  const per = estado.padrao && ini === estado.padrao.ini && fim === estado.padrao.fim ? estado.padrao.rotulo : tudo ? 'conversa toda' : 'período escolhido';
+  $('resumo-ajustes').textContent = `${CARDS[estado.escolhas.duracao]} cards · ${per}`;
 }
 document.querySelectorAll('.chips, #data-inicio, #data-fim').forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'change' : 'click', () => setTimeout(resumirAjustes)));
 
@@ -208,7 +219,7 @@ $('passo-escolhas').addEventListener('submit', async e => {
     if (periodo.length < 30) { avisarEscolhas('Esse período tem poucas mensagens. Escolha um intervalo maior.', $('data-inicio')); return; }
     estado.periodo = periodo;
     estado.stats = calcularStats(periodo, estado.nomes);
-    estado.amostra = montarAmostra(periodo, { tema: estado.escolhas.tema, limite: 40000, nomes: estado.nomes });
+    estado.amostra = montarAmostra(periodo, { tema: estado.escolhas.tema, limite: 45000, nomes: estado.nomes });
   } catch (err) {
     registrarErro(err, 'preparar');
     avisarEscolhas('Não conseguimos preparar essa conversa. Tente outro período ou exporte de novo.');
@@ -218,13 +229,15 @@ $('passo-escolhas').addEventListener('submit', async e => {
   const medidas = escolhasMedidas(), comecou = performance.now();
   medir('generate_start', medidas);
 
-  $('gerar').disabled = true;
+  const soltarGerar = ocupar($('gerar'), 'Verificando…');
   document.querySelector('.palco').classList.add('com-previa');
   window.scrollTo({ top: 0, behavior: 'smooth' }); // no celular, a prévia fica no topo
   mostrarEstado('Escrevendo o roteiro de vocês… uns 20 segundos', true);
   try {
-    const r = await pedirRoteiro({ ...corpoBase(), modo: 'video', robo: await tokenRobo('previa') });
-    estado.roteiro = r.cenas;
+    const robo = await tokenRobo('previa');
+    etapa($('gerar'), 'Escrevendo o roteiro…');
+    const r = await pedirRoteiro({ ...corpoBase(), modo: 'video', robo });
+    estado.roteiro = idsDoPeriodo(r.cenas, estado.amostra.mapa);
     estado.videoId = r.video_id;
     atualizarConta(r);
     mostrarPrevia();
@@ -238,7 +251,7 @@ $('passo-escolhas').addEventListener('submit', async e => {
     // Sem crédito para um vídeo novo: a loja abre ali mesmo; comprando, é só tocar em Gerar de novo.
     if (err.codigo === 'sem_credito') abrirLoja({ origem: 'no_credit', motivo: 'Você já usou sua prévia grátis. Cada vídeo novo usa 1 crédito, com 3 trocas incluídas.' });
   } finally {
-    $('gerar').disabled = false;
+    soltarGerar(estado.conta.previa_gratis ? 'Gerar prévia grátis' : 'Gerar vídeo · 1 crédito');
   }
 });
 
@@ -293,12 +306,12 @@ function desenharLista() {
 }
 
 async function trocarCena(i, bt) {
-  bt.disabled = true; bt.textContent = 'Trocando…';
+  const soltarTroca = ocupar(bt, 'Trocando a cena…');
   avisarPrevia('');
   try {
     // Mesma amostra da prévia: assim a troca lê o cache (centavos) em vez de gravar outro.
-    const r = await pedirRoteiro({ ...corpoBase(), modo: 'cena', indice: i, roteiro: estado.roteiro, video_id: estado.videoId });
-    estado.roteiro[i] = r.cenas[0];
+    const r = await pedirRoteiro({ ...corpoBase(), modo: 'cena', indice: i, roteiro: idsDaAmostra(estado.roteiro, estado.amostra.mapa), video_id: estado.videoId });
+    estado.roteiro[i] = idsDoPeriodo(r.cenas, estado.amostra.mapa)[0];
     atualizarConta(r);
     desenharLista();
     irParaCena(i);
@@ -306,7 +319,7 @@ async function trocarCena(i, bt) {
     guardarAtual();
   } catch (err) {
     if (err.codigo === 'trocas') medir('scene_swap_blocked', { paid: simNao(estado.conta.video?.pago) });
-    bt.textContent = 'Tentar de novo'; bt.disabled = false;
+    soltarTroca('Tentar de novo');
     if (err.conta) { atualizarConta(err.conta); desenharLista(); }
     avisarPrevia(err.message || 'Não conseguimos trocar essa cena. Tente de novo.');
   }
@@ -316,6 +329,7 @@ function duracaoCena() { return estado.escolhas.duracao / estado.roteiro.length;
 function irParaCena(i) { estado.t0 = performance.now() - i * duracaoCena() * 1000; estado.pausaEm = i * duracaoCena(); if (!estado.tocando) quadro(); }
 
 function mostrarPrevia() {
+  estado.escolhas.formato = 'story'; // prévia guardada antes da mudança podia ser feed
   const [W, H] = FORMATOS[estado.escolhas.formato];
   canvas.width = W; canvas.height = H;
   $('celular').classList.toggle('feed', estado.escolhas.formato === 'feed');
@@ -382,7 +396,7 @@ function guardarAtual() {
   }
   guardarVideo({
     roteiro: estado.roteiro, escolhas: { ...estado.escolhas }, videoId: estado.videoId, stats: estado.stats,
-    amostra: estado.amostra.texto, mensagens, pessoas: estado.pessoas, nomes: estado.nomes,
+    amostra: estado.amostra.texto, mapa: estado.amostra.mapa || null, mensagens, pessoas: estado.pessoas, nomes: estado.nomes,
     direcionamento: $('direcionamento').value,
   });
 }
@@ -396,7 +410,7 @@ async function restaurarVideo() {
   estado.stats = v.stats;
   estado.periodo = [];
   for (const [i, m] of Object.entries(v.mensagens)) estado.periodo[+i] = m;
-  estado.amostra = { texto: v.amostra || '', ids: new Set(Object.keys(v.mensagens).map(Number)) };
+  estado.amostra = { texto: v.amostra || '', ids: new Set(Object.keys(v.mensagens).map(Number)), mapa: v.mapa || null };
   estado.roteiro = v.roteiro;
   estado.videoId = v.videoId;
   $('direcionamento').value = v.direcionamento || '';
@@ -475,7 +489,8 @@ function desenharRegras() {
     ? (resta ? '' : 'As trocas deste vídeo acabaram.')
     : (resta ? '' : 'A troca grátis já foi. Liberando o vídeo, você ganha mais trocas.');
   $('trocas-restantes').hidden = !$('trocas-restantes').textContent;
-  if (!estado.video || estado.video.chave !== chaveVideo()) {
+  // Durante liberar/gerar, o botão mostra a etapa: não volta para o rótulo parado no meio.
+  if ((!estado.video || estado.video.chave !== chaveVideo()) && !botaoBaixar.classList.contains('ocupado')) {
     botaoBaixar.textContent = v.pago ? 'Baixar vídeo'
       : estado.conta.saldo > 0 ? `Liberar · 1 crédito` : `Liberar · ${PRECO_1}`;
   }
@@ -487,7 +502,7 @@ function desenharRegras() {
 // ---------- baixar ----------
 const botaoBaixar = $('baixar');
 const chaveVideo = () => JSON.stringify([estado.roteiro, estado.escolhas]);
-const nomeArquivo = () => `benvii-${estado.escolhas.tema}-${estado.escolhas.formato}.mp4`;
+const nomeArquivo = () => `bemvii-${estado.escolhas.tema}-${estado.escolhas.formato}.mp4`;
 
 // Para a medição: o perfil do H.264 em palavras (o código cru tem números demais) e como o vídeo foi salvo.
 const PERFIL_H264 = { 64: 'h264_high', '4d': 'h264_main', 42: 'h264_baseline' };
@@ -515,6 +530,7 @@ async function abrirCompra() {
   } else if (!(await confirmarCredito())) {
     return false;
   }
+  botaoBaixar.textContent = 'Liberando o vídeo…';
   await chamarConta({ acao: 'usar', video_id: estado.videoId });
   medir('credit_used', { balance_after: estado.conta.saldo });
   desenharLista();
@@ -530,6 +546,7 @@ botaoBaixar.addEventListener('click', async () => {
     return;
   }
   botaoBaixar.disabled = true;
+  botaoBaixar.classList.add('ocupado');
   avisarPrevia('');
   let exportando = false;
   try {
@@ -538,6 +555,7 @@ botaoBaixar.addEventListener('click', async () => {
       if (!(await abrirCompra())) return;
     }
     exportando = true;
+    botaoBaixar.textContent = 'Preparando o vídeo…';
     medir('export_start', { format: estado.escolhas.formato, duration: estado.escolhas.duracao });
     const r = await exportarMP4({
       roteiro: estado.roteiro, dados: dadosRender(), tema: estado.escolhas.tema,
@@ -555,5 +573,6 @@ botaoBaixar.addEventListener('click', async () => {
     avisarPrevia(e.message || 'Não conseguimos gerar o vídeo.');
   } finally {
     botaoBaixar.disabled = false;
+    botaoBaixar.classList.remove('ocupado');
   }
 });

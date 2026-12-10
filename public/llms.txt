@@ -1,13 +1,13 @@
-# benvii
+# bemvii
 
-> benvii (https://bemvii.com.br/) transforma uma conversa exportada do WhatsApp em um vídeo curto, em motion graphics, para postar no Instagram. Funciona no navegador do celular ou do computador, sem instalar aplicativo. Serviço brasileiro, em português, com preços em reais.
+> bemvii (https://bemvii.com.br/) transforma uma conversa exportada do WhatsApp em um vídeo curto, em motion graphics, para postar no Instagram. Funciona no navegador do celular ou do computador, sem instalar aplicativo. Serviço brasileiro, em português, com preços em reais.
 
 ## O que é
 
 - A pessoa exporta uma conversa do WhatsApp (sem mídia, arquivo .txt ou .zip), escolhe o arquivo no site, escolhe um tema e um tom e recebe uma prévia animada do vídeo.
 - Temas: História de amor, Retrospectiva, Memes e pérolas, Amizade.
-- Tons: Emocionante, Engraçado, Nostálgico, Épico.
-- Formatos: Story (9:16) ou Feed (4:5). Duração: 20 ou 30 segundos. O download é um arquivo MP4.
+- Tons: Emocionante, Engraçado, Nostálgico, Épico, Novelão, Documentário.
+- Formato: Story (9:16). Tamanho: 6 ou 8 cards (cerca de 20 ou 30 segundos). O download é um arquivo MP4.
 - O vídeo usa as falas e os números reais da conversa: cenas de mensagens em balões, números (total de mensagens, dia recorde, horário favorito, risadas, declarações), ranking de quem mais mandou mensagem e os emojis mais usados. Uma IA (Claude, da Anthropic) escreve o roteiro.
 - Conversas de grupo funcionam, em modo de teste; o resultado pode ser mais genérico que numa conversa a dois.
 
@@ -35,9 +35,9 @@
 Fonte: https://bemvii.com.br/privacidade.html (versão 1.0, vigente desde 10/12/2026).
 
 - Controladora dos dados: VVerner Desenvolvimento Web (VVerner Tech Studio), CNPJ 33.791.192/0001-50, Canela (RS). Contato e encarregado de dados: contato@vverner.com.
-- A amostra filtrada da conversa vai para a Anthropic (IA Claude), nos Estados Unidos, só com o consentimento dado ao gerar a prévia. O filtro retira telefones, e-mails, CPF, CEP, endereços, valores, trechos sobre saúde e links. O benvii não guarda a amostra.
+- A amostra filtrada da conversa vai para a Anthropic (IA Claude), nos Estados Unidos, só com o consentimento dado ao gerar a prévia. O filtro retira telefones, e-mails, CPF, CEP, endereços, valores, trechos sobre saúde e links. O bemvii não guarda a amostra.
 - No servidor ficam só: e-mail de quem compra, pedidos, saldo de créditos, um código aleatório do aparelho, hash do IP, métricas técnicas do uso da IA (sem conteúdo), registros de erro e links de entrada em hash.
-- Nome, CPF e dados do cartão são digitados no ambiente do Asaas e não ficam no benvii.
+- Nome, CPF e dados do cartão são digitados no ambiente do Asaas e não ficam no bemvii.
 - Fornecedores: Anthropic (roteiro), Asaas (pagamento), Hostinger (hospedagem e e-mails), Cloudflare Turnstile (anti-robô) e, só com permissão, Google Analytics e Microsoft Clarity (medição).
 - Cookies de medição (Google Analytics e Microsoft Clarity) só com permissão; a conversa nunca entra na medição. Sem cookies de publicidade nem pixels de anúncio. Não vende dados nem manda e-mail de propaganda.
 - Prazos: e-mail, créditos e pedidos por 5 anos após o último pedido; identificador do aparelho e hash do IP por 6 meses após o último uso; métricas e erros por 6 meses.

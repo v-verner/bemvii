@@ -18,7 +18,7 @@ $p['amostra'] = (string) ($p['amostra'] ?? '');
 $p['stats'] = mb_substr((string) ($p['stats'] ?? ''), 0, 3000);
 // Só valores conhecidos: o que vem do navegador não vai cru para o prompt nem para o banco.
 $p['tema'] = in_array($p['tema'] ?? '', ['amor', 'retrospectiva', 'memes', 'amizade'], true) ? $p['tema'] : 'retrospectiva';
-$p['tom'] = in_array($p['tom'] ?? '', ['emocionante', 'engracado', 'nostalgico', 'epico'], true) ? $p['tom'] : 'emocionante';
+$p['tom'] = in_array($p['tom'] ?? '', array_keys(Roteiro::TONS), true) ? $p['tom'] : 'emocionante';
 $p['direcionamento'] = mb_substr((string) ($p['direcionamento'] ?? ''), 0, 600);
 $p['indice'] = (int) ($p['indice'] ?? -1);
 $sessao = substr(preg_replace('/[^a-z0-9]/i', '', (string) ($p['sessao'] ?? '')), 0, 32);
@@ -35,7 +35,7 @@ if ($p['modo'] === 'cena') {
     $p['roteiro'] = [];
     foreach ($bruto as $c) {
         if (!is_array($c) || !in_array($c['tipo'] ?? '', Roteiro::TIPOS, true)) responderJson(['erro' => 'cena inválida'], 400);
-        $ms = array_values(array_filter(array_map('strval', array_filter((array) ($c['mensagens'] ?? []), 'is_scalar')), fn($m) => preg_match('/^m\d{1,7}$/', $m) === 1));
+        $ms = array_values(array_filter(array_map('strval', array_filter((array) ($c['mensagens'] ?? []), 'is_scalar')), fn($m) => preg_match('/^m?\d{1,7}$/', $m) === 1));
         $p['roteiro'][] = [
             'tipo' => $c['tipo'],
             'texto' => mb_substr(is_string($c['texto'] ?? null) ? $c['texto'] : '', 0, 120),

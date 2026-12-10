@@ -1,11 +1,13 @@
 # Revisão independente do benvii (10/12/2026)
 
+> **Nome da marca (10/12/2026):** a marca passou a ser **bemvii** (domínio bemvii.com.br). Os nomes técnicos continuam `benvii` de propósito, porque a pessoa não os vê e trocá-los quebraria o que já está gravado: chaves do navegador (`benvii-dispositivo`, `benvii-pedido`, `benvii-medicao`, `benvii-medicao-teste` e o IndexedDB `benvii`), o padrão de `SAL_IP`, o banco `benvii.sqlite` e as cópias `benvii-AAAAMMDD.sqlite`, a chave de deploy `benvii_deploy`, logs, a função `__benviiTurnstile` e o User-Agent `benvii/1.0` do Asaas. Onde este documento diz "benvii" como nome do produto, leia bemvii.
+
 Documento para o agente que vai aplicar as melhorias. Cada item diz o problema, onde está, o que fazer e como saber que ficou pronto. A ordem dentro de cada prioridade é a ordem sugerida de trabalho.
 
 ## Como o projeto funciona (leia antes)
 
 - PHP fino + JS puro, sem build. `public/` é a raiz servida; `.htaccess` da raiz bloqueia `.env`, `src/`, `vendor/`, `data/`, `tests/`.
-- Tudo da conversa acontece no navegador (`public/assets/js`): leitura do arquivo, números, amostra filtrada, prévia em canvas e MP4. Só a amostra (até 40 mil caracteres) vai para `public/api/roteiro.php`, que chama a Anthropic e não guarda texto.
+- Tudo da conversa acontece no navegador (`public/assets/js`): leitura do arquivo, números, amostra filtrada, prévia em canvas e MP4. Só a amostra (até 45 mil caracteres, em formato compacto) vai para `public/api/roteiro.php`, que chama a Anthropic e não guarda texto.
 - Regras comerciais em `src/Conta.php`: 1 prévia grátis por aparelho com 1 troca; 1 crédito libera o vídeo (3 trocas no total e download); vídeo novo depois da grátis já gasta 1 crédito.
 - Pagamento em `public/api/compra.php` + `src/Asaas.php`; webhook em `public/api/asaas.php`. Créditos são da conta (e-mail); o aparelho se liga à conta quando o pagamento confirma ou pelo link do e-mail.
 - Anti-robô (Turnstile) em `src/Robo.php` e `public/assets/js/robo.js`.
@@ -70,7 +72,7 @@ Resumo do que saiu desta lista. Cada item abaixo continua no lugar, marcado como
 - O que fazer: ao mostrar a prévia e a cada troca, guardar no aparelho (IndexedDB) o roteiro, as escolhas, o `video_id`, os números e só as mensagens que o roteiro usa. Ao abrir a página, se houver vídeo guardado, voltar direto para a prévia. Apagar ao trocar de arquivo e depois de 7 dias. Fica tudo no aparelho, mas a página de privacidade precisa citar isso na seção de armazenamento local.
 - Pronto quando: gerar prévia, recarregar a aba, a prévia volta igual; pagar e baixar funciona sem reenviar o arquivo.
 - Como ficou: `public/assets/js/guardar.js` guarda a prévia no IndexedDB (banco `benvii`, 7 dias, apagada ao ler outro arquivo). `app.js` guarda ao mostrar a prévia e a cada troca (`guardarAtual`) e devolve ao abrir a página (`restaurarVideo`), antes de consultar o saldo com o `video_id`. `loja.js` guarda o código do pedido pendente em `localStorage` (`benvii-pedido`) e, ao abrir a página, pergunta ao servidor de 15 em 15 s (até 10 min) se o pagamento entrou; quando entra, aparece o aviso no topo e o botão vira "Liberar · 1 crédito".
-- Diferença em relação ao pedido (aprovada pelo dono em 10/12/2026): além das mensagens que o roteiro usa, fica guardado o trecho inteiro que foi para a IA (até 40 mil caracteres) com as mensagens dele. Sem isso a troca de cena não funciona depois da recarga (o servidor exige a amostra e a cena nova pode citar qualquer mensagem dela), e quem pagou perderia as 3 trocas. Continua tudo só no aparelho. Se o dono preferir guardar menos, o custo é: depois de recarregar, sem trocas.
+- Diferença em relação ao pedido (aprovada pelo dono em 10/12/2026): além das mensagens que o roteiro usa, fica guardado o trecho inteiro que foi para a IA (até 45 mil caracteres) com as mensagens dele. Sem isso a troca de cena não funciona depois da recarga (o servidor exige a amostra e a cena nova pode citar qualquer mensagem dela), e quem pagou perderia as 3 trocas. Continua tudo só no aparelho. Se o dono preferir guardar menos, o custo é: depois de recarregar, sem trocas.
 - Depois da recarga a conversa inteira não está mais na memória: "Ajustar" leva ao envio do arquivo.
 - Testado em 375 px no servidor local: recarga devolve a mesma prévia, troca de cena e MP4 funcionam depois da recarga, Pix pago no sandbox depois da recarga é reconhecido sozinho. Falta celular de verdade.
 - `privacidade.html` (seções 2, 7 e 8) e o texto de consentimento do `index.html` já citam o que fica no aparelho.

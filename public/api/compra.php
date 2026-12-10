@@ -122,7 +122,7 @@ try {
         $cliente = $asaas->criarCliente($nome, $email, $cpf, 'conta-' . $contaId);
         $db->prepare('UPDATE contas SET asaas_cliente = ? WHERE id = ?')->execute([$cliente, $contaId]);
     }
-    $cob = $asaas->cobrar($cliente, $pacote['valor'], "benvii · {$pacote['nome']}", 'pedido-' . $uuid, $metodo, $cartao, ['email' => $email, 'cpf' => $cpf], ipCliente());
+    $cob = $asaas->cobrar($cliente, $pacote['valor'], "bemvii · {$pacote['nome']}", 'pedido-' . $uuid, $metodo, $cartao, ['email' => $email, 'cpf' => $cpf], ipCliente());
 } catch (AsaasErro $e) {
     unset($cartao);
     // Sem resposta no cartão: a cobrança pode ter passado. Fica como incerto e o webhook resolve.

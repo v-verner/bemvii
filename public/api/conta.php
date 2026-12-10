@@ -39,9 +39,13 @@ if ($acao === 'usar') {
     if ((int) $q->fetchColumn() >= 5) responderJson(['erro' => 'limite', 'mensagem' => 'Muitos pedidos de link. Espere alguns minutos.'], 429);
     $id = Conta::contaPorEmail($db, $email, false);
     if ($id) {
-        Email::enviar($email, 'Seu link para entrar no benvii',
-            'Toque no botão abaixo no celular onde você quer usar seus créditos. O link vale por 30 minutos e funciona uma vez só.',
-            'Entrar e usar meus créditos', linkEntrada($db, $id, $ip));
+        Email::enviar($email, 'Seu link para entrar no bemvii', [
+            'preheader' => 'Toque para usar seus créditos neste celular.',
+            'titulo' => 'Seu link de entrada',
+            'paragrafos' => ['Abra este e-mail no celular onde você quer usar seus créditos e toque no botão.'],
+            'botao' => ['Entrar e usar meus créditos', linkEntrada($db, $id, $ip)],
+            'nota' => 'O link vale por 30 minutos e funciona uma vez só.',
+        ]);
     } else {
         // Registra a tentativa mesmo sem conta, para o limite valer igual.
         $db->prepare("INSERT INTO entradas (token_hash, conta_id, expira, usado, ip_hash, ts) VALUES (?, NULL, datetime('now'), 1, ?, datetime('now'))")

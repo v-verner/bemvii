@@ -1,5 +1,7 @@
 # Medição do benvii: jornada, eventos e instruções para GA4 e Clarity
 
+> **Nome da marca (10/12/2026):** a marca passou a ser **bemvii** (domínio bemvii.com.br). Os nomes técnicos continuam `benvii` de propósito, porque a pessoa não os vê e trocá-los quebraria o que já está gravado: chaves do navegador (`benvii-dispositivo`, `benvii-pedido`, `benvii-medicao`, `benvii-medicao-teste` e o IndexedDB `benvii`), o padrão de `SAL_IP`, o banco `benvii.sqlite` e as cópias `benvii-AAAAMMDD.sqlite`, a chave de deploy `benvii_deploy`, logs, a função `__benviiTurnstile` e o User-Agent `benvii/1.0` do Asaas. Onde este documento diz "benvii" como nome do produto, leia bemvii.
+
 Documento para a sessão que vai instalar a medição. Primeiro o mapa da jornada, depois a lista de eventos, depois como instalar sem quebrar a promessa de privacidade do produto.
 
 ## 1. O que precisa do dono antes de começar

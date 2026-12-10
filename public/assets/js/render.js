@@ -263,8 +263,8 @@ function marcaDagua(ctx, W, H) {
   ctx.translate(W / 2, H / 2);
   ctx.rotate(-0.42);
   for (let k = -3; k <= 3; k++) {
-    ctx.strokeText('PRÉVIA · benvii', 0, k * W * 0.32);
-    ctx.fillText('PRÉVIA · benvii', 0, k * W * 0.32);
+    ctx.strokeText('PRÉVIA · bemvii', 0, k * W * 0.32);
+    ctx.fillText('PRÉVIA · bemvii', 0, k * W * 0.32);
   }
   ctx.restore();
 }

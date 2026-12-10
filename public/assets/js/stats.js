@@ -5,7 +5,7 @@ const RE_EMOJI = /\p{Extended_Pictographic}/u;
 const RUIDO_EMOJI = new Set(['🟩', '🟨', '🟥', '🟦', '🟧', '🟪', '🟫', '⬛', '⬜', '◼', '◻', '▪', '▫', '🔲', '🔳', '⚪', '⚫', '🔴', '🔵', '🟠', '🟡', '🟢', '🟣', '🟤']);
 const RE_JOGO = /(wordle|termo|letreco|contexto|conexo|dueto|quarteto|\b\d\/6\b|#\d{2,})/i;
 const RE_RISADA = /\b(k{3,}|(ha){2,}h?|(rs){2,}|hu(eh|e){2,}|aushau|kkk)\w*/i;
-const RE_AMOR = /\b(te amo|amo voc[eê]|amo vc|meu amor|saudade)/i;
+const RE_AMOR = /\b(te amo|amo voc[eê]|amo vc|meu amor|apaixonad)/i;
 
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -68,7 +68,7 @@ export function calcularStats(mensagens, nomes) {
     horario_favorito: { valor: `${String(hora).padStart(2, '0')}h`, rotulo: 'o horário em que vocês mais conversam' },
     dia_semana_favorito: { valor: DIAS[semana], rotulo: 'o dia da semana mais animado' },
     risadas: { valor: risadas, rotulo: 'mensagens com risada' },
-    declaracoes: { valor: amor, rotulo: 'vezes que rolou "te amo" ou saudade' },
+    declaracoes: { valor: amor, rotulo: 'vezes que rolou "te amo"' },
     midias: { valor: midias, rotulo: 'fotos, áudios e figurinhas' },
     quem_mais_falou: {
       valor: nome(autores[0][0]),

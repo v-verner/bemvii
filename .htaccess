@@ -2,7 +2,7 @@
 # Vale para o Laragon (conversaemcena.dev) e para a Hostinger.
 Options -Indexes
 
-# Endereço que não existe mostra a página 404 do benvii (com status 404, não 200).
+# Endereço que não existe mostra a página 404 do bemvii (com status 404, não 200).
 ErrorDocument 404 /public/404.html
 
 # A página tem checkout: não pode ser aberta dentro de outro site, e o navegador não adivinha tipo de arquivo.

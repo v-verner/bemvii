@@ -30,6 +30,6 @@ function checarConfiguracao(): void
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('Retry-After: 300');
-    echo json_encode(['erro' => 'configuracao', 'mensagem' => 'O benvii está em manutenção. Volte em alguns minutos.'], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['erro' => 'configuracao', 'mensagem' => 'O bemvii está em manutenção. Volte em alguns minutos.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
