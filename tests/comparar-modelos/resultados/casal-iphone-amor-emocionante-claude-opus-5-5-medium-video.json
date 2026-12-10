@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Dito dos dois lados",
+            "mensagens": [
+                "m126",
+                "m127"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E ninguém cansou de repetir",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Tem história que vira piada interna. E piada interna que nunca perde a graça.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto, de novo",
+            "mensagens": [
+                "m2053",
+                "m2054"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Perdidos juntos é um bom jeito de se achar.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 10546,
+    "custo": {
+        "in": 18,
+        "out": 1005,
+        "cache": 29751,
+        "criacao": 0,
+        "usd": 0.0261222
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

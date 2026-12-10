@@ -1,0 +1,42 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "O vilão: o sono. Os heróis: sem medo de nada.",
+            "mensagens": [
+                "m3478",
+                "m3479",
+                "m3480"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1736,
+    "custo": {
+        "in": 425,
+        "out": 75,
+        "cache": 30089,
+        "criacao": 0,
+        "usd": 0.0046089
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Toda grande aventura tem seus perrengues",
+        "mensagens": [
+            "m1045",
+            "m1046"
+        ],
+        "stat": ""
+    }
+}

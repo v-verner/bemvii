@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: A Saga",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Uma lenda que nunca será esquecida",
+            "mensagens": [
+                "m210",
+                "m211",
+                "m212"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Gargalhadas em escala cinematográfica",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Quando o dia pesa, a parceria responde",
+            "mensagens": [
+                "m739",
+                "m740",
+                "m741",
+                "m742"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "A protagonista que não para de digitar",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Em breve: mais pizza, mais sorvete e mais zoeira",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3960,
+    "custo": {
+        "in": 18,
+        "out": 315,
+        "cache": 1550,
+        "criacao": 13257,
+        "usd": 0.072967
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

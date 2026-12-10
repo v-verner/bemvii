@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "numero",
+            "texto": "Quanta risada cabe numa conversa.",
+            "mensagens": [],
+            "stat": "risadas"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 2240,
+    "custo": {
+        "in": 413,
+        "out": 58,
+        "cache": 30084,
+        "criacao": 0,
+        "usd": 0.0044144
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Quanta coisa guardada nessa conversa.",
+        "mensagens": [],
+        "stat": "total_mensagens"
+    }
+}

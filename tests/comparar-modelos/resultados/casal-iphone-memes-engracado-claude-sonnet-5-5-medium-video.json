@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: pérolas do zap",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Timing perfeito de comédia",
+            "mensagens": [
+                "m3229",
+                "m3230",
+                "m3231",
+                "m3232"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Rir, eles riem. Muito.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O ônibus nunca aprende",
+            "mensagens": [
+                "m3058",
+                "m3059",
+                "m3063",
+                "m3064"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Sorvete e chocolate, prioridades claras",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Bom humor também é declaração de amor",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3475,
+    "custo": {
+        "in": 18,
+        "out": 308,
+        "cache": 1550,
+        "criacao": 28357,
+        "usd": 0.0741635
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

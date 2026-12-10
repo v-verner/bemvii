@@ -1,0 +1,18 @@
+/* Página 404: mesma faixa rosa e cartão branco do app; a piada é a conversa que ficou sem resposta */
+.e404{max-width:560px;margin:0 auto;padding:clamp(12px,4vw,40px) 16px 0;display:grid;gap:22px}
+.e404-chat{display:grid;gap:8px;justify-items:start}
+.e404-b{font:800 17px/1.2 Nunito,sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px 20px 20px 6px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);animation:e404-chega .4s ease-out both}
+.e404-b:nth-child(2){background:var(--sol);transform:rotate(-2deg);animation-delay:.5s}
+.e404-b:nth-child(3){font-size:26px;padding:6px 14px;animation-delay:1s}
+.e404-lida{font-size:13px;font-weight:800;color:var(--claro);opacity:.9;margin-left:6px;animation:e404-chega .4s ease-out 1.5s both}
+@keyframes e404-chega{from{opacity:0;translate:0 10px}}
+.e404-cartao{display:grid;gap:14px;position:relative}
+.e404-num{position:absolute;top:-34px;right:18px;margin:0;font:800 56px/1 "Baloo 2",sans-serif;color:#fff;background:var(--azul);border:3px solid var(--ink);border-radius:22px 22px 6px 22px;padding:4px 18px 0;box-shadow:4px 4px 0 var(--ink);transform:rotate(4deg)}
+.e404-cartao h1{font-size:clamp(34px,9vw,48px);color:var(--ink);padding-right:min(30%,140px)}
+.e404-cartao p{margin:0;font-weight:600}
+.e404-cta{justify-self:stretch;display:flex;justify-content:center;align-items:center;min-height:56px;padding:12px 26px;border-radius:999px;border:3px solid var(--ink);background:#ff3d8b;color:#fff;text-decoration:none;font-weight:800;font-size:18px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.e404-cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.e404-cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.e404-links{font-size:15px;text-align:center}
+.e404-links a{color:#c4126a;font-weight:800}
+@media(prefers-reduced-motion:reduce){.e404-b,.e404-lida{animation:none}}

@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada que nunca perde a graça",
+            "mensagens": [
+                "m17",
+                "m18"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E quase sempre alguém rindo do outro lado",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O jeito deles de cuidar",
+            "mensagens": [
+                "m1945",
+                "m1946",
+                "m1947",
+                "m1948"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Dito sem economia",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Ainda se perdendo juntos, só que agora de propósito",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3534,
+    "custo": {
+        "in": 18,
+        "out": 292,
+        "cache": 29751,
+        "criacao": 0,
+        "usd": 0.011862200000000002
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video"
+}

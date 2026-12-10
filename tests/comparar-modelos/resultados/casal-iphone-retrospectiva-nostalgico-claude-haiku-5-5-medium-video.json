@@ -1,0 +1,65 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Um retrato das nossas conversas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Entre bom dia, boa noite e uma piada que só a gente entende.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Coincidência que virou costume",
+            "mensagens": [
+                "m153",
+                "m154",
+                "m155"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Tanta risada guardada no meio dos dias.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Um jeito bonito de dizer tudo",
+            "mensagens": [
+                "m1059",
+                "m1060"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que as próximas conversas continuem assim.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8043,
+    "custo": {
+        "in": 18,
+        "out": 1396,
+        "cache": 1550,
+        "criacao": 28355,
+        "usd": 0.004259675
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

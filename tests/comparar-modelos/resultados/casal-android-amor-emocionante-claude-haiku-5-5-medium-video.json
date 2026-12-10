@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Um amor em mensagens",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada que é só nossa",
+            "mensagens": [
+                "m3",
+                "m4"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Entre filmes, sorvete de pistache e pizza, a gente foi se escolhendo todo dia.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Boa noite, amor",
+            "mensagens": [
+                "m83",
+                "m84"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Te amo e saudade, contados um por um.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Cada conversa é um pedacinho de nós dois.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 5325,
+    "custo": {
+        "in": 18,
+        "out": 903,
+        "cache": 0,
+        "criacao": 29801,
+        "usd": 0.004178425000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

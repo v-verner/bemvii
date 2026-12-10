@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina & Rafa: a saga",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Em um mundo de ônibus atrasados, uma dupla resistiu.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Aventuras épicas também se perdem pelo caminho",
+            "mensagens": [
+                "m1023",
+                "m1024",
+                "m1026"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Gargalhadas que ecoam por toda a conversa.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Todo herói precisa de um aliado",
+            "mensagens": [
+                "m1271",
+                "m1272",
+                "m1273"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Parceria assim não precisa de continuação. Mas vai ter.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3591,
+    "custo": {
+        "in": 18,
+        "out": 326,
+        "cache": 1550,
+        "criacao": 28360,
+        "usd": 0.074351
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

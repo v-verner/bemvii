@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "emojis",
+            "texto": "Amor, sorvete, bom dia, sono e chocolate.",
+            "mensagens": [],
+            "stat": "emojis_top"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 5618,
+    "custo": {
+        "in": 393,
+        "out": 411,
+        "cache": 29751,
+        "criacao": 0,
+        "usd": 0.0157422
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "E ninguém cansou de repetir",
+        "mensagens": [],
+        "stat": "declaracoes"
+    }
+}

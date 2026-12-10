@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: as pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O mistério da chave, resolvido",
+            "mensagens": [
+                "m1741",
+                "m1742",
+                "m1743"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Ninguém aqui leva nada a sério",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Prioridades bem definidas",
+            "mensagens": [
+                "m2861",
+                "m2862",
+                "m2863",
+                "m2864"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "A fala nunca acaba",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "E o ônibus? Atrasou de novo, claro.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3738,
+    "custo": {
+        "in": 18,
+        "out": 305,
+        "cache": 1550,
+        "criacao": 13254,
+        "usd": 0.072752
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

@@ -1,0 +1,45 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Rafa confessou a chave. Duas vezes.",
+            "mensagens": [
+                "m3443",
+                "m3444",
+                "m3445",
+                "m3446"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 5335,
+    "custo": {
+        "in": 447,
+        "out": 570,
+        "cache": 29907,
+        "criacao": 0,
+        "usd": 0.009584700000000002
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Pergunta de pizza, resposta de Ouro Preto",
+        "mensagens": [
+            "m1740",
+            "m1741",
+            "m1742",
+            "m1743"
+        ],
+        "stat": ""
+    }
+}

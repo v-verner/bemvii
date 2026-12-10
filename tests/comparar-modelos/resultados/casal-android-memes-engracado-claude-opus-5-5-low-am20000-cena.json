@@ -1,0 +1,36 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "narracao",
+            "texto": "E tem uma piada interna que nunca, jamais, sai de cartaz: Ouro Preto.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4581,
+    "custo": {
+        "in": 410,
+        "out": 308,
+        "cache": 15031,
+        "criacao": 0,
+        "usd": 0.0108062
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "limite": 20000,
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "narracao",
+        "texto": "E tem uma história que os dois contam e recontam sem parar. Ouro Preto nunca será esquecida.",
+        "mensagens": [],
+        "stat": ""
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada que nunca perde a graça",
+            "mensagens": [
+                "m2053",
+                "m2054"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Entre um ônibus atrasado e outro, sempre sobrava espaço pra dizer o que importa.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E cada uma delas foi sincera.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "",
+            "mensagens": [
+                "m3579",
+                "m3580"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais conversas assim.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3667,
+    "custo": {
+        "in": 18,
+        "out": 288,
+        "cache": 1550,
+        "criacao": 13347,
+        "usd": 0.072877
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Tem coisa que só se resolve de um jeito.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A receita de sempre",
+            "mensagens": [
+                "m0",
+                "m1"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E ninguém cansou de repetir.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Concordam até nisso",
+            "mensagens": [
+                "m3468",
+                "m3469"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que nunca falte assunto. Nem chocolate.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 9321,
+    "custo": {
+        "in": 18,
+        "out": 960,
+        "cache": 1550,
+        "criacao": 28251,
+        "usd": 0.160837
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

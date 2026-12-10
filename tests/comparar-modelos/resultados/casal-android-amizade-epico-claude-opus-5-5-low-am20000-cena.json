@@ -1,0 +1,40 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Episódio especial: o caos doméstico",
+            "mensagens": [
+                "m3283",
+                "m3284",
+                "m3285"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1814,
+    "custo": {
+        "in": 427,
+        "out": 66,
+        "cache": 15034,
+        "criacao": 0,
+        "usd": 0.0060348
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "limite": 20000,
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Nenhuma piada ficou sem resposta.",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

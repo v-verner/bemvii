@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: a parceria",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Uma lenda que nunca morre",
+            "mensagens": [
+                "m210",
+                "m211",
+                "m212"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Nenhuma piada saiu ilesa",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Quando o dia aperta, chega o reforço",
+            "mensagens": [
+                "m2863",
+                "m2864",
+                "m2865"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "A dona do teclado tem nome",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Em breve, mais pizza, sorvete e risada",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 9246,
+    "custo": {
+        "in": 18,
+        "out": 963,
+        "cache": 1550,
+        "criacao": 28360,
+        "usd": 0.161442
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

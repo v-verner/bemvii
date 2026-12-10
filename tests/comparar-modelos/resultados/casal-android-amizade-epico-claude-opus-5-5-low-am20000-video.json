@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: a dupla imperdível",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Uma lenda que nunca envelhece",
+            "mensagens": [
+                "m4",
+                "m0",
+                "m1"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Nenhuma piada ficou sem resposta.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Dia ruim? Já tem plano de resgate",
+            "mensagens": [
+                "m3509",
+                "m3510",
+                "m3512",
+                "m3513"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Ela fala, o mundo escuta.",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Em breve: mais uma vez perdidos em Ouro Preto.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3940,
+    "custo": {
+        "in": 18,
+        "out": 326,
+        "cache": 1550,
+        "criacao": 13484,
+        "usd": 0.074322
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "numero",
+            "texto": "Rindo junto, o tempo todo.",
+            "mensagens": [],
+            "stat": "risadas"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 2039,
+    "custo": {
+        "in": 413,
+        "out": 57,
+        "cache": 29751,
+        "criacao": 0,
+        "usd": 0.0043711
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "E a saudade nunca foi discreta.",
+        "mensagens": [],
+        "stat": "declaracoes"
+    }
+}

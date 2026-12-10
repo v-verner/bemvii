@@ -1,0 +1,67 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Pérolas da Marina e do Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Aviso: nenhuma dessas conversas faz sentido. Todas são perfeitas.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Pergunta de pizza, resposta de Ouro Preto",
+            "mensagens": [
+                "m1740",
+                "m1741",
+                "m1742",
+                "m1743"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ônibus atrasou. Duas vezes. Com ênfase.",
+            "mensagens": [
+                "m2546",
+                "m2547",
+                "m2550"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Rir é o esporte oficial da dupla.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Contexto? Nunca teve. Graça? Sempre.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8759,
+    "custo": {
+        "in": 18,
+        "out": 1192,
+        "cache": 29907,
+        "criacao": 0,
+        "usd": 0.0149467
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "video"
+}

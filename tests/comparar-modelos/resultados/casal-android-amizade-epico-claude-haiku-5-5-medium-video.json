@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "A saga da dupla que nunca se cala",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ninguém avisou que seria épico",
+            "mensagens": [
+                "m2",
+                "m3",
+                "m4"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Cada uma delas com um motivo para existir.",
+            "mensagens": [],
+            "stat": "total_mensagens"
+        },
+        {
+            "tipo": "narracao",
+            "texto": "No meio do caos, sempre tem alguém para salvar o dia.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto ainda não perdoou a gente",
+            "mensagens": [
+                "m147",
+                "m148",
+                "m149"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Algumas amizades são a melhor trama da vida.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 7241,
+    "custo": {
+        "in": 18,
+        "out": 1337,
+        "cache": 1550,
+        "criacao": 28539,
+        "usd": 0.0042531750000000005
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: as pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Sinceridade acima de tudo",
+            "mensagens": [
+                "m377",
+                "m378",
+                "m379"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E ainda acham pouco",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca será esquecida",
+            "mensagens": [
+                "m210",
+                "m211",
+                "m212"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Amor, sorvete e sono. Nessa ordem.",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Perdidos às vezes, sem graça nunca",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3481,
+    "custo": {
+        "in": 18,
+        "out": 300,
+        "cache": 29907,
+        "criacao": 0,
+        "usd": 0.012053400000000002
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video"
+}

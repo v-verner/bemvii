@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "numero",
+            "texto": "Era piada, era gato, era Ouro Preto de novo",
+            "mensagens": [],
+            "stat": "risadas"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 2638,
+    "custo": {
+        "in": 408,
+        "out": 63,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.0044546
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Rir aqui é esporte oficial",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: uma retrospectiva",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O assunto que nunca saiu de moda",
+            "mensagens": [
+                "m1764",
+                "m1765"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Quanta coisa guardada nessa conversa.",
+            "mensagens": [],
+            "stat": "total_mensagens"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Mimos, doces e sorvete de pistache",
+            "mensagens": [
+                "m1",
+                "m2",
+                "m3"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Alguém sempre puxa a conversa.",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais histórias para lembrar.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 2,
+    "ms": 5165,
+    "custo": {
+        "in": 427,
+        "out": 624,
+        "cache": 60168,
+        "criacao": 0,
+        "usd": 0.013110799999999999
+    },
+    "chamadas": 2,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

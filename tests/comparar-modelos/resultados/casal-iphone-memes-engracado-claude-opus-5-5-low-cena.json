@@ -1,0 +1,40 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Sintonia nível sorvete",
+            "mensagens": [
+                "m152",
+                "m153",
+                "m154",
+                "m155"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1879,
+    "custo": {
+        "in": 401,
+        "out": 63,
+        "cache": 29907,
+        "criacao": 0,
+        "usd": 0.008845400000000002
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "E ainda acham pouco",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

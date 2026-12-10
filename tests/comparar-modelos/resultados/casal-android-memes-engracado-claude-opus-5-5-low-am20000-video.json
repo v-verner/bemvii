@@ -1,0 +1,65 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: as pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Confissão espontânea",
+            "mensagens": [
+                "m1006",
+                "m1007"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "E tem uma história que os dois contam e recontam sem parar. Ouro Preto nunca será esquecida.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "De novo? De novo.",
+            "mensagens": [
+                "m3429",
+                "m3430"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Ninguém aqui leva nada a sério",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Chocolate resolve. O resto, kkkkkkkk.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4070,
+    "custo": {
+        "in": 18,
+        "out": 309,
+        "cache": 1550,
+        "criacao": 13481,
+        "usd": 0.073967
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

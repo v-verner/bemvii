@@ -1,0 +1,73 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Nosso jeito de se dizer as coisas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Do jeito que a gente se faz rir",
+            "mensagens": [
+                "m3",
+                "m4",
+                "m2"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Nem toda história cabe numa conversa, mas essa cabe em muitas mensagens.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Vezes em que o carinho ganhou palavras.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Coisas que só a gente entende",
+            "mensagens": [
+                "m3746",
+                "m3745",
+                "m3747"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Ainda tem muita conversa pela frente.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 6005,
+    "custo": {
+        "in": 18,
+        "out": 1185,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.0008923099999999999
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "narracao",
+        "texto": "Entre filmes, sorvete de pistache e pizza, a gente foi se escolhendo todo dia.",
+        "mensagens": [],
+        "stat": ""
+    }
+}

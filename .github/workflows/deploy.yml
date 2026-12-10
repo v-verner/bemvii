@@ -1,0 +1,123 @@
+# Publica o site na Hostinger a cada push na main (ou à mão, pela aba Actions).
+# Testa, monta o vendor/ sem pacotes de desenvolvimento e envia por rsync via SSH.
+# Nunca envia nem apaga no servidor: .env, data/ (banco, backups, e-mails) e tests/.
+#
+# Segredos do repositório (Settings > Secrets and variables > Actions > Secrets):
+#   HOSTINGER_HOST      IP ou host do SSH (hPanel > Avançado > Acesso SSH)
+#   HOSTINGER_PORT      porta do SSH (na Hostinger costuma ser 65002)
+#   HOSTINGER_USER      usuário do SSH (u123456789)
+#   HOSTINGER_SSH_KEY   chave privada cuja pública foi cadastrada no hPanel
+#   HOSTINGER_PATH      pasta do site, ex.: /home/u123456789/domains/benvii.com.br/public_html
+# Variável (aba Variables), opcional:
+#   SITE_URL            https://benvii.com.br  (liga a conferência depois do envio)
+
+name: Deploy Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Um envio por vez; um push novo não interrompe um envio no meio.
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes do núcleo (leitura da conversa, estatísticas, amostra)
+        run: node tests/nucleo.test.mjs
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, curl, mbstring
+          coverage: none
+      - name: Sintaxe do PHP
+        run: find src public -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  publicar:
+    needs: testar
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mesma versão do PHP configurada no hPanel (o composer.lock pede 8.2 ou mais).
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Dependências de produção
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: Chave SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Enviar arquivos
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          USER: ${{ secrets.HOSTINGER_USER }}
+          DEST: ${{ secrets.HOSTINGER_PATH }}
+        run: |
+          # --delete tira do servidor o que saiu do repositório; o que está em --exclude nunca é tocado.
+          rsync -rlz --delete --checksum \
+            --chmod=D755,F644 \
+            --exclude='.git/' --exclude='.github/' \
+            --exclude='.env' --exclude='/data/' \
+            --exclude='/tests/' --exclude='/design/' --exclude='/docs/' \
+            --exclude='BACKLOG.md' --exclude='node_modules/' \
+            -e "ssh -i ~/.ssh/deploy -p $PORT" \
+            ./ "$USER@$HOST:$DEST/"
+
+      - name: Preparar data/ no servidor
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          USER: ${{ secrets.HOSTINGER_USER }}
+          DEST: ${{ secrets.HOSTINGER_PATH }}
+        run: |
+          # data/ nasce vazia no servidor (o banco local nunca sobe) e fica bloqueada para a web.
+          ssh -i ~/.ssh/deploy -p "$PORT" "$USER@$HOST" "cd '$DEST' \
+            && mkdir -p data/backup data/emails && chmod 775 data data/backup data/emails \
+            && printf 'Require all denied\n' > data/.htaccess \
+            && { test -f .env || echo '::warning::.env ainda não existe no servidor'; }"
+
+      - name: Conferir no ar
+        if: ${{ vars.SITE_URL != '' }}
+        env:
+          SITE: ${{ vars.SITE_URL }}
+        run: |
+          codigo() { curl -s -o /dev/null -w '%{http_code}' "$SITE$1"; }
+          falhou=0
+          [ "$(codigo /)" = 200 ] || { echo "::error::$SITE/ não respondeu 200"; falhou=1; }
+          for p in /.env /data/benvii.sqlite /src/bootstrap.php /vendor/autoload.php /composer.json; do
+            c=$(codigo "$p")
+            [ "$c" = 403 ] || [ "$c" = 404 ] || { echo "::error::$p respondeu $c (devia ser 403/404)"; falhou=1; }
+          done
+          curl -sI "$SITE/" | grep -qi '^content-security-policy:' \
+            || echo "::warning::Sem Content-Security-Policy: conferir mod_headers na Hostinger"
+          exit $falhou
+
+      - name: Apagar chave
+        if: always()
+        run: rm -f ~/.ssh/deploy

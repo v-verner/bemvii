@@ -1,0 +1,39 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Nem o destino previu essa dupla",
+            "mensagens": [
+                "m1128",
+                "m1129",
+                "m1130"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3839,
+    "custo": {
+        "in": 413,
+        "out": 522,
+        "cache": 30089,
+        "criacao": 0,
+        "usd": 0.0006031900000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Cada uma delas com um motivo para existir.",
+        "mensagens": [],
+        "stat": "total_mensagens"
+    }
+}

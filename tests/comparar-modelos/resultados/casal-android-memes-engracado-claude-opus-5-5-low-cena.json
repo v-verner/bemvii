@@ -1,0 +1,39 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Quem trancou a porta mesmo?",
+            "mensagens": [
+                "m3471",
+                "m3472",
+                "m3473"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1977,
+    "custo": {
+        "in": 400,
+        "out": 66,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.008937200000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Ninguém aqui leva nada a sério",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Um jeito bonito de dizer que importa",
+            "mensagens": [
+                "m1",
+                "m2"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4757,
+    "custo": {
+        "in": 400,
+        "out": 693,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.00068451
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "narracao",
+        "texto": "Entre filmes, sorvete de pistache e pizza, a gente foi se escolhendo todo dia.",
+        "mensagens": [],
+        "stat": ""
+    }
+}

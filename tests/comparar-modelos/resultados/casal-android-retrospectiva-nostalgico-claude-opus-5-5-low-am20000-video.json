@@ -1,0 +1,67 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: o que ficou",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada que nunca envelhece",
+            "mensagens": [
+                "m148",
+                "m149",
+                "m150"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Rindo junto, do jeito de sempre",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Pistache, gato e muito kkkk",
+            "mensagens": [
+                "m1819",
+                "m1820",
+                "m1821"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E nunca faltou carinho",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais histórias pra lembrar rindo",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3613,
+    "custo": {
+        "in": 18,
+        "out": 297,
+        "cache": 1550,
+        "criacao": 13479,
+        "usd": 0.073717
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

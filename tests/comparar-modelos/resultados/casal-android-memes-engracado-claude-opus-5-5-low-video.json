@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: as pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Prioridades bem definidas",
+            "mensagens": [
+                "m331",
+                "m332",
+                "m333",
+                "m334"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Ninguém aqui leva nada a sério",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O drama de sempre",
+            "mensagens": [
+                "m1045",
+                "m1046"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Rafa, você tem direito de resposta",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Chocolate resolve. O resto, a gente ri junto.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3846,
+    "custo": {
+        "in": 18,
+        "out": 299,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.0120692
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video"
+}

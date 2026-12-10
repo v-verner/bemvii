@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Rafa & Marina: a saga",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Em um mundo de ônibus atrasados, uma dupla resistiu.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Toda grande aventura tem seus perrengues",
+            "mensagens": [
+                "m1045",
+                "m1046"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Risadas suficientes para abalar a cidade inteira.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Heróis de verdade sabem se elogiar",
+            "mensagens": [
+                "m3746",
+                "m3747",
+                "m3749",
+                "m3750"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Essa parceria não acaba. Aguardem a continuação.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3617,
+    "custo": {
+        "in": 18,
+        "out": 324,
+        "cache": 1550,
+        "criacao": 28539,
+        "usd": 0.0747785
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Essa amizade merece um trailer épico",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Há pessoas que transformam qualquer dia comum numa grande aventura.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Herói nenhum sobrevive sem sorvete de pistache",
+            "mensagens": [
+                "m3779",
+                "m3780",
+                "m3781"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Porque rir juntos é uma missão sagrada",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Se perder juntos também conta como aventura",
+            "mensagens": [
+                "m3705",
+                "m3706",
+                "m3708"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Há amizades que nenhum roteiro consegue inventar.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8641,
+    "custo": {
+        "in": 18,
+        "out": 1588,
+        "cache": 1550,
+        "criacao": 28360,
+        "usd": 0.0043563000000000004
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

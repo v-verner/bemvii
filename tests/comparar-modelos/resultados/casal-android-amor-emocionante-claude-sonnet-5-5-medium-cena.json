@@ -1,0 +1,39 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "A piada que nunca perde a graça",
+            "mensagens": [
+                "m1627",
+                "m1628",
+                "m1629"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1575,
+    "custo": {
+        "in": 402,
+        "out": 64,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.0044241
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Tem muito carinho em cada uma.",
+        "mensagens": [],
+        "stat": "declaracoes"
+    }
+}

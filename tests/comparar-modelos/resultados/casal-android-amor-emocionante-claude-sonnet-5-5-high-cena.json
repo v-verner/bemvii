@@ -1,0 +1,40 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Saudade e te amo, nos dois sentidos",
+            "mensagens": [
+                "m3738",
+                "m3739",
+                "m3740",
+                "m3741"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 6915,
+    "custo": {
+        "in": 407,
+        "out": 779,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.0115841
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Carinho que não cabe em poucas palavras.",
+        "mensagens": [],
+        "stat": "declaracoes"
+    }
+}

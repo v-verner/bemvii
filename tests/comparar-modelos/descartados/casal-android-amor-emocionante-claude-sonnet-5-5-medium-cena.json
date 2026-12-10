@@ -1,0 +1,73 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Rafa e Marina: nossa história",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "As piadas só deles",
+            "mensagens": [
+                "m4",
+                "m5",
+                "m6"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Quanto carinho cabe numa conversa.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O chocolate resolve tudo",
+            "mensagens": [
+                "m80",
+                "m81",
+                "m83"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E quase sempre com risada.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Do jeito de vocês, todo dia.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 2860,
+    "custo": {
+        "in": 18,
+        "out": 284,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.0058561
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Tem muito carinho em cada uma.",
+        "mensagens": [],
+        "stat": "declaracoes"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Até o dia ruim tinha remédio",
+            "mensagens": [
+                "m739",
+                "m740",
+                "m741",
+                "m742"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1912,
+    "custo": {
+        "in": 389,
+        "out": 66,
+        "cache": 14897,
+        "criacao": 0,
+        "usd": 0.005855399999999999
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "limite": 20000,
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "narracao",
+        "texto": "Entre um ônibus atrasado e outro, sempre sobrava espaço pra dizer o que importa.",
+        "mensagens": [],
+        "stat": ""
+    }
+}

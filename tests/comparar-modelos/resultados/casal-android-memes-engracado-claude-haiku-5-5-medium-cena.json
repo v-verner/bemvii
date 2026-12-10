@@ -1,0 +1,42 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Timing de comédia sem ensaio",
+            "mensagens": [
+                "m2672",
+                "m2673",
+                "m2674"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 5108,
+    "custo": {
+        "in": 410,
+        "out": 818,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.00075086
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Ninguém esquece a chave, só a gente",
+        "mensagens": [
+            "m1322",
+            "m1323"
+        ],
+        "stat": ""
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "require": {
+        "anthropic-ai/sdk": "^1.19",
+        "guzzlehttp/guzzle": "^7",
+        "phpmailer/phpmailer": "^7.5"
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Pérolas que saíram dessa conversa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Quando um combinou o mesmo sorvete",
+            "mensagens": [
+                "m153",
+                "m154",
+                "m155"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Quantas vezes a risada apareceu no meio do caos",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Sono, chave e uma risada no meio",
+            "mensagens": [
+                "m378",
+                "m379",
+                "m380"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Quem fala mais também ri mais",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Se não rir, pelo menos reconheça o timing",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 6317,
+    "custo": {
+        "in": 18,
+        "out": 1110,
+        "cache": 1550,
+        "criacao": 28357,
+        "usd": 0.004116925000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

@@ -1,0 +1,4 @@
+.env
+vendor/
+data/
+node_modules/

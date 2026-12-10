@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca mais foi a mesma",
+            "mensagens": [
+                "m243",
+                "m244",
+                "m245"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Rir aqui é esporte oficial",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Dia de caos total",
+            "mensagens": [
+                "m335",
+                "m336",
+                "m337"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Alguém aqui fala pelos cotovelos",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Quem esqueceu a chave? Não importa, o riso fica.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4230,
+    "custo": {
+        "in": 18,
+        "out": 307,
+        "cache": 1550,
+        "criacao": 28536,
+        "usd": 0.074601
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

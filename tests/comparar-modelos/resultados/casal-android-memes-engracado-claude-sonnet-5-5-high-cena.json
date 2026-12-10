@@ -1,0 +1,40 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Tô indo... só que sem a chave",
+            "mensagens": [
+                "m2673",
+                "m2674",
+                "m2675",
+                "m2676"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 5448,
+    "custo": {
+        "in": 406,
+        "out": 646,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.0102806
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Rir aqui é esporte oficial",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

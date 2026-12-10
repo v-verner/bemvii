@@ -1,0 +1,67 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa, do jeitinho de sempre",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca sai de pauta",
+            "mensagens": [
+                "m210",
+                "m211",
+                "m212"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Rir junto virou rotina",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Filme combinado, coração no lugar",
+            "mensagens": [
+                "m3089",
+                "m3090",
+                "m3091",
+                "m3092"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Sorvete, sol, sono e muito carinho",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais dias bobos e bonitos assim",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 9753,
+    "custo": {
+        "in": 18,
+        "out": 999,
+        "cache": 1550,
+        "criacao": 28355,
+        "usd": 0.162137
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

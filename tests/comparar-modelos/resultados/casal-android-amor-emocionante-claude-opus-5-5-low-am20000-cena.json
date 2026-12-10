@@ -1,0 +1,36 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "numero",
+            "texto": "Entre uma risada e outra, foi assim.",
+            "mensagens": [],
+            "stat": "risadas"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1880,
+    "custo": {
+        "in": 396,
+        "out": 59,
+        "cache": 14966,
+        "criacao": 0,
+        "usd": 0.0057572000000000005
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "limite": 20000,
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "E cada uma valeu.",
+        "mensagens": [],
+        "stat": "declaracoes"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "emojis",
+            "texto": "O brasão oficial dessa aliança",
+            "mensagens": [],
+            "stat": "emojis_top"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4717,
+    "custo": {
+        "in": 405,
+        "out": 343,
+        "cache": 29910,
+        "criacao": 0,
+        "usd": 0.014462
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Nenhuma piada saiu ilesa",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

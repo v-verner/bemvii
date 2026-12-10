@@ -1,0 +1,43 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Até o caos tem trilha sonora de risada",
+            "mensagens": [
+                "m2930",
+                "m2931",
+                "m2932"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 2101,
+    "custo": {
+        "in": 427,
+        "out": 68,
+        "cache": 29910,
+        "criacao": 0,
+        "usd": 0.004525
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Aventuras épicas também se perdem pelo caminho",
+        "mensagens": [
+            "m1023",
+            "m1024",
+            "m1026"
+        ],
+        "stat": ""
+    }
+}

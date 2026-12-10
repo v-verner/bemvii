@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "ranking",
+            "texto": "Marina no microfone, Rafa na plateia",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 6382,
+    "custo": {
+        "in": 426,
+        "out": 584,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.0194012
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Ninguém aqui leva a vida a sério",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

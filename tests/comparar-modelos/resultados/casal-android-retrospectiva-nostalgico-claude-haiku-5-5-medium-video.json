@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Nossa retrospectiva de conversas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Entre bom dia, boa noite e ônibus atrasado, a gente foi se encontrando todo dia.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Sempre com um jeito de fazer rir.",
+            "mensagens": [
+                "m3",
+                "m4"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Cada uma delas guarda um pedacinho nosso.",
+            "mensagens": [],
+            "stat": "total_mensagens"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Coisinhas pequenas que viram rotina.",
+            "mensagens": [
+                "m2509",
+                "m2510"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Cada conversa guarda um pouco de nós dois.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 7844,
+    "custo": {
+        "in": 18,
+        "out": 1379,
+        "cache": 1550,
+        "criacao": 28534,
+        "usd": 0.00427355
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

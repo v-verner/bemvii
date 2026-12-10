@@ -1,0 +1,41 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto sempre volta pra conversa",
+            "mensagens": [
+                "m1322",
+                "m1323"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4168,
+    "custo": {
+        "in": 430,
+        "out": 691,
+        "cache": 30084,
+        "criacao": 0,
+        "usd": 0.00068934
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Sempre com um jeito de fazer rir.",
+        "mensagens": [
+            "m3",
+            "m4"
+        ],
+        "stat": ""
+    }
+}

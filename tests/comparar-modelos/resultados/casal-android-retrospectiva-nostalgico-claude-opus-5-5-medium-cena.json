@@ -1,0 +1,41 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Assumir a culpa também é carinho",
+            "mensagens": [
+                "m1337",
+                "m1338"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 6415,
+    "custo": {
+        "in": 423,
+        "out": 525,
+        "cache": 30084,
+        "criacao": 0,
+        "usd": 0.0182088
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Ouro Preto nunca saiu de pauta",
+        "mensagens": [
+            "m243",
+            "m244"
+        ],
+        "stat": ""
+    }
+}

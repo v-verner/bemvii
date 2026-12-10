@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "emojis",
+            "texto": "Amor, sorvete, sol, sono e chocolate. Prioridades.",
+            "mensagens": [],
+            "stat": "emojis_top"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4500,
+    "custo": {
+        "in": 425,
+        "out": 383,
+        "cache": 29907,
+        "criacao": 0,
+        "usd": 0.015341400000000002
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "E olha que nem contamos as risadas de áudio",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

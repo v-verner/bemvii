@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "narracao",
+            "texto": "Entre ônibus atrasado e sono, sempre sobrava espaço para um bom dia.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1849,
+    "custo": {
+        "in": 418,
+        "out": 72,
+        "cache": 29905,
+        "criacao": 0,
+        "usd": 0.0045465
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Tanta conversa que virou rotina boa.",
+        "mensagens": [],
+        "stat": "total_mensagens"
+    }
+}

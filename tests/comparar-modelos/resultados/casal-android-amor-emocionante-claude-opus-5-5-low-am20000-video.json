@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada que nunca perde a graça",
+            "mensagens": [
+                "m146",
+                "m147",
+                "m148",
+                "m149"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E cada uma valeu.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Dia ruim tem remédio",
+            "mensagens": [
+                "m22",
+                "m23",
+                "m24"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Ninguém ficou surpreso.",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Ainda tem muita Ouro Preto pra se perder.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3690,
+    "custo": {
+        "in": 18,
+        "out": 295,
+        "cache": 1550,
+        "criacao": 13416,
+        "usd": 0.073362
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

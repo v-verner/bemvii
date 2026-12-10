@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: um amor em mensagens",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Carinho que não precisa de motivo",
+            "mensagens": [
+                "m56",
+                "m57",
+                "m58"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E a saudade nunca foi discreta.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada só deles",
+            "mensagens": [
+                "m2930",
+                "m2931",
+                "m2932"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Coração, sorvete e chocolate: tudo certo.",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Entre risadas e saudade, o amor mora nas coisas simples.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3185,
+    "custo": {
+        "in": 18,
+        "out": 312,
+        "cache": 1550,
+        "criacao": 28201,
+        "usd": 0.0738135
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

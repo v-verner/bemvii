@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "As piadas que só eles entendem",
+            "mensagens": [
+                "m1128",
+                "m1129",
+                "m1130"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Carinho que não cabe em poucas palavras.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Chocolate, sorvete e um jeito de cuidar",
+            "mensagens": [
+                "m80",
+                "m81",
+                "m82"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E muita risada no meio do caminho.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Entre piadas e saudade, é assim que vocês se amam.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3406,
+    "custo": {
+        "in": 18,
+        "out": 306,
+        "cache": 1550,
+        "criacao": 28251,
+        "usd": 0.0738785
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "video"
+}

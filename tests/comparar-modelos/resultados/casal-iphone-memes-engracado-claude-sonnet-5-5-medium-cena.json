@@ -1,0 +1,40 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Quando o chocolate entra em cena",
+            "mensagens": [
+                "m2861",
+                "m2862",
+                "m2863",
+                "m2864"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1656,
+    "custo": {
+        "in": 409,
+        "out": 69,
+        "cache": 29907,
+        "criacao": 0,
+        "usd": 0.0044987000000000004
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Rir, eles riem. Muito.",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

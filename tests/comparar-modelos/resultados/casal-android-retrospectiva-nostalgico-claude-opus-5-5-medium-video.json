@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Rafa e Marina, em retrospectiva",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Entre ônibus atrasado e chave esquecida, sempre sobrou espaço pra rir.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca saiu de pauta",
+            "mensagens": [
+                "m243",
+                "m244"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Quase tudo terminava em kkkk",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Nisso, os dois sempre concordaram",
+            "mensagens": [
+                "m3749",
+                "m3750"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais pizzas, filmes e sorvete de pistache",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 9983,
+    "custo": {
+        "in": 18,
+        "out": 1016,
+        "cache": 1550,
+        "criacao": 28534,
+        "usd": 0.163372
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

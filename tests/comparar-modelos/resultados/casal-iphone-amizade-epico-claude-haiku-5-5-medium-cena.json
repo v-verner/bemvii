@@ -1,0 +1,43 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Só um herói tem alguém assim do seu lado",
+            "mensagens": [
+                "m3434",
+                "m3435",
+                "m3436"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4187,
+    "custo": {
+        "in": 428,
+        "out": 620,
+        "cache": 29910,
+        "criacao": 0,
+        "usd": 0.0006519000000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Herói nenhum sobrevive sem sorvete de pistache",
+        "mensagens": [
+            "m3779",
+            "m3780",
+            "m3781"
+        ],
+        "stat": ""
+    }
+}

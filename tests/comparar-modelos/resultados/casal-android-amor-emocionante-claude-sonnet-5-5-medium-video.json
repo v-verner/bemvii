@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: nossa história",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "As piadas só deles",
+            "mensagens": [
+                "m146",
+                "m147",
+                "m148",
+                "m149"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Tem muito carinho em cada uma.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Carinho de todo dia",
+            "mensagens": [
+                "m335",
+                "m336",
+                "m337",
+                "m338"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Quem fala mais, no fim, é só amor.",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Entre risadas e saudade, a gente segue.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4022,
+    "custo": {
+        "in": 18,
+        "out": 301,
+        "cache": 0,
+        "criacao": 29801,
+        "usd": 0.0775485
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

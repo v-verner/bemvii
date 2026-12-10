@@ -1,0 +1,75 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Nossas mensagens, em retrospectiva",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Entre piadas, saudades e sorvete de pistache, tem muita coisa boa aqui.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Saudade em forma de chocolate",
+            "mensagens": [
+                "m0",
+                "m1"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Vezes em que o carinho veio em palavras.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Gratidão que vira piada e carinho.",
+            "mensagens": [
+                "m2",
+                "m3",
+                "m4"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que as próximas mensagens continuem sendo essa bagunça boa.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 7899,
+    "custo": {
+        "in": 18,
+        "out": 1561,
+        "cache": 30084,
+        "criacao": 0,
+        "usd": 0.00108314
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "Sempre com um jeito de fazer rir.",
+        "mensagens": [
+            "m3",
+            "m4"
+        ],
+        "stat": ""
+    }
+}

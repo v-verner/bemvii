@@ -1,0 +1,75 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa, em mensagens",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A solução de sempre",
+            "mensagens": [
+                "m0",
+                "m1"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E ninguém ali economiza carinho.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca sai de moda",
+            "mensagens": [
+                "m1305",
+                "m1306",
+                "m1307"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Amor, risada e sobremesa.",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais conversas. E mais chocolate.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 9419,
+    "custo": {
+        "in": 18,
+        "out": 987,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.025772200000000002
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "A receita de sempre",
+        "mensagens": [
+            "m0",
+            "m1"
+        ],
+        "stat": ""
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: as pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Sincronia nível sorvete",
+            "mensagens": [
+                "m153",
+                "m154",
+                "m155"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E olha que nem contamos as risadas de áudio",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Confissão espontânea, ninguém perguntou",
+            "mensagens": [
+                "m376",
+                "m377",
+                "m378",
+                "m379"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Chocolate, a solução oficial da casa",
+            "mensagens": [
+                "m2861",
+                "m2862",
+                "m2863",
+                "m2864"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Ônibus atrasa, chave some, e o kkkk segue firme",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 13026,
+    "custo": {
+        "in": 18,
+        "out": 1359,
+        "cache": 1550,
+        "criacao": 28357,
+        "usd": 0.169347
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

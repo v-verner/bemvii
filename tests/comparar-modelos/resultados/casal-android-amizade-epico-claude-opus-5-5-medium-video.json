@@ -1,0 +1,67 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: a saga",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Quando o dia desaba, chega o reforço",
+            "mensagens": [
+                "m331",
+                "m332",
+                "m333",
+                "m334"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Uma aliança forjada na base do kkkk",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Algumas lendas nunca morrem",
+            "mensagens": [
+                "m3428",
+                "m3429",
+                "m3430"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "ranking",
+            "texto": "Ninguém segura esse dedo no teclado",
+            "mensagens": [],
+            "stat": "quem_mais_falou"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Em breve: mais um capítulo dessa parceria",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 9094,
+    "custo": {
+        "in": 18,
+        "out": 912,
+        "cache": 1550,
+        "criacao": 28539,
+        "usd": 0.161317
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

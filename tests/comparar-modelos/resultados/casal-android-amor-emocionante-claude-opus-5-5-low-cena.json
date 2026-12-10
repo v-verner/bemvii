@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "numero",
+            "texto": "As piadas só de vocês renderam muita risada.",
+            "mensagens": [],
+            "stat": "risadas"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1830,
+    "custo": {
+        "in": 393,
+        "out": 60,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.0087322
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "E cada uma valeu a pena.",
+        "mensagens": [],
+        "stat": "total_mensagens"
+    }
+}

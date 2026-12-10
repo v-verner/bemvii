@@ -1,0 +1,63 @@
+# benvii
+
+> benvii (https://benvii.com.br/) transforma uma conversa exportada do WhatsApp em um vídeo curto, em motion graphics, para postar no Instagram. Funciona no navegador do celular ou do computador, sem instalar aplicativo. Serviço brasileiro, em português, com preços em reais.
+
+## O que é
+
+- A pessoa exporta uma conversa do WhatsApp (sem mídia, arquivo .txt ou .zip), escolhe o arquivo no site, escolhe um tema e um tom e recebe uma prévia animada do vídeo.
+- Temas: História de amor, Retrospectiva, Memes e pérolas, Amizade.
+- Tons: Emocionante, Engraçado, Nostálgico, Épico.
+- Formatos: Story (9:16) ou Feed (4:5). Duração: 20 ou 30 segundos. O download é um arquivo MP4.
+- O vídeo usa as falas e os números reais da conversa: cenas de mensagens em balões, números (total de mensagens, dia recorde, horário favorito, risadas, declarações), ranking de quem mais mandou mensagem e os emojis mais usados. Uma IA (Claude, da Anthropic) escreve o roteiro.
+- Conversas de grupo funcionam, em modo de teste; o resultado pode ser mais genérico que numa conversa a dois.
+
+## Privacidade
+
+- O arquivo da conversa é lido no navegador, no aparelho da pessoa, e não é enviado inteiro a nenhum servidor.
+- Só um trecho filtrado vai para a IA escrever o roteiro. Antes disso são removidos telefones, e-mails, endereços, documentos, valores, links e assuntos de saúde.
+- Nada da conversa fica guardado. O vídeo é montado e baixado no próprio aparelho.
+
+## Preços
+
+- 1 prévia grátis por aparelho, com 1 troca de cena grátis.
+- 1 vídeo: R$ 14,90. 3 vídeos: R$ 29,90. 6 vídeos: R$ 44,90.
+- 1 crédito = download de 1 vídeo sem marca d'água + até 3 trocas de cena.
+- Créditos não vencem e ficam associados ao e-mail da compra; para usar em outro celular, a pessoa pede um link por e-mail em "Já comprei".
+- Pagamento por Pix ou cartão de crédito à vista, processado pelo Asaas.
+
+## Como exportar a conversa do WhatsApp
+
+- Android: abrir a conversa › três pontinhos › Mais › Exportar conversa › Sem mídia › salvar no Drive ou em Arquivos.
+- iPhone: abrir a conversa › tocar no nome no topo › Exportar conversa › Sem mídia › Salvar em Arquivos.
+
+## Política de privacidade (resumo)
+
+Fonte: https://benvii.com.br/privacidade.html (versão 1.0, vigente desde 10/12/2026).
+
+- Controladora dos dados: VVerner Desenvolvimento Web (VVerner Tech Studio), CNPJ 33.791.192/0001-50, Canela (RS). Contato e encarregado de dados: contato@vverner.com.
+- A amostra filtrada da conversa vai para a Anthropic (IA Claude), nos Estados Unidos, só com o consentimento dado ao gerar a prévia. O filtro retira telefones, e-mails, CPF, CEP, endereços, valores, trechos sobre saúde e links. O benvii não guarda a amostra.
+- No servidor ficam só: e-mail de quem compra, pedidos, saldo de créditos, um código aleatório do aparelho, hash do IP, métricas técnicas do uso da IA (sem conteúdo), registros de erro e links de entrada em hash.
+- Nome, CPF e dados do cartão são digitados no ambiente do Asaas e não ficam no benvii.
+- Fornecedores: Anthropic (roteiro), Asaas (pagamento), Hostinger (hospedagem e e-mails), Cloudflare Turnstile (anti-robô).
+- Sem cookies de rastreamento, pixels de anúncio ou ferramentas de análise de audiência; só o armazenamento local "benvii-dispositivo". Não vende dados nem manda e-mail de propaganda.
+- Prazos: e-mail, créditos e pedidos por 5 anos após o último pedido; identificador do aparelho e hash do IP por 6 meses após o último uso; métricas e erros por 6 meses.
+- Direitos da LGPD (art. 18) pedidos de graça por contato@vverner.com. Serviço não direcionado a menores de 18 anos.
+
+## Termos de uso (resumo)
+
+Fonte: https://benvii.com.br/termos.html (versão 1.0, vigente desde 10/12/2026).
+
+- Para usar é preciso ter 18 anos ou mais.
+- Cada aparelho tem 1 prévia grátis, com marca d'água e 1 troca de cena grátis. Depois dela, cada vídeo novo gasta 1 crédito.
+- 1 crédito = baixar 1 vídeo sem marca d'água e fazer até 3 trocas de cena nele. Pacotes: 1 vídeo R$ 14,90, 3 vídeos R$ 29,90, 6 vídeos R$ 44,90. Créditos não vencem, ficam presos ao e-mail da compra e não podem ser revendidos.
+- Direito de arrependimento: até 7 dias após a compra, com devolução proporcional aos créditos não usados (art. 49 do CDC), pedido por contato@vverner.com.
+- Quem envia a conversa é responsável por ela: precisa participar da conversa, ter o direito de usá-la e respeitar a imagem e a privacidade das outras pessoas.
+- O roteiro é escrito por IA (Claude, da Anthropic) e pode errar; a pessoa deve conferir o vídeo antes de publicar.
+- Os vídeos pagos podem ser publicados para uso pessoal, inclusive em redes sociais; não podem ser revendidos como serviço.
+- Lei brasileira; foro de Canela (RS), ou o do domicílio do consumidor.
+
+## Páginas
+
+- [Início, upload e perguntas frequentes](https://benvii.com.br/)
+- [Política de privacidade](https://benvii.com.br/privacidade.html)
+- [Termos de uso](https://benvii.com.br/termos.html)

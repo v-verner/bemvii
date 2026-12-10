@@ -1,0 +1,24 @@
+# Serve só a pasta public/. .env, src/, vendor/, data/ e tests/ nunca ficam acessíveis.
+# Vale para o Laragon (conversaemcena.dev) e para a Hostinger.
+Options -Indexes
+
+# Endereço que não existe mostra a página 404 do benvii (com status 404, não 200).
+ErrorDocument 404 /public/404.html
+
+# A página tem checkout: não pode ser aberta dentro de outro site, e o navegador não adivinha tipo de arquivo.
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Só carrega código do próprio site, do anti-robô (Cloudflare Turnstile) e da medição (GA4 e Clarity).
+    # JSZip e fontes ficam em assets/. Estilo embutido é liberado por causa dos atributos style do HTML.
+    # Ao pôr um serviço novo na página, o domínio dele precisa entrar aqui, senão o navegador bloqueia.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms; frame-src https://challenges.cloudflare.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+</IfModule>
+RewriteEngine On
+
+RewriteRule ^(\.env|\.git|src|vendor|data|tests|composer\.(json|lock))(/|$) - [F,L]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

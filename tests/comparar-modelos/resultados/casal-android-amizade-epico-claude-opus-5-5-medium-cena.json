@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "emojis",
+            "texto": "O arsenal oficial: amor, risada e muito doce",
+            "mensagens": [],
+            "stat": "emojis_top"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4946,
+    "custo": {
+        "in": 414,
+        "out": 366,
+        "cache": 30089,
+        "criacao": 0,
+        "usd": 0.0149938
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amizade",
+    "tom": "epico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Uma aliança forjada na base do kkkk",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

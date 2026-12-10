@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Tudo que a gente diz um pro outro",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A piada que só os dois entendem.",
+            "mensagens": [
+                "m2053",
+                "m2054"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Não cabe tudo numa tela. Então escolhemos alguns momentos.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Vezes em que um disse o que o outro já sabia.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Um te amo, e um convite pro filme.",
+            "mensagens": [
+                "m3580",
+                "m3581"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Cada mensagem, um pedacinho de nós.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8220,
+    "custo": {
+        "in": 18,
+        "out": 1438,
+        "cache": 1550,
+        "criacao": 28201,
+        "usd": 0.004261425000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

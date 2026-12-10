@@ -1,0 +1,64 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Memes e pérolas da nossa conversa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "narracao",
+            "texto": "Algumas falas não precisam de contexto para dar risada.",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ninguém esquece a chave, só a gente",
+            "mensagens": [
+                "m1322",
+                "m1323"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Em todas elas, alguém riu primeiro.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Quando o ônibus vira desculpa oficial",
+            "mensagens": [
+                "m3202",
+                "m3203"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Porque rir junto é a melhor parte da conversa.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 7505,
+    "custo": {
+        "in": 18,
+        "out": 1446,
+        "cache": 1550,
+        "criacao": 28536,
+        "usd": 0.004307300000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-haiku-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

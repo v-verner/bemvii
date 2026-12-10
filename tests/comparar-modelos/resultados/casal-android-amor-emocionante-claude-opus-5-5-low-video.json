@@ -1,0 +1,67 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Tem lembrança que vira piada interna",
+            "mensagens": [
+                "m146",
+                "m147",
+                "m148",
+                "m149"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "E cada uma valeu a pena.",
+            "mensagens": [],
+            "stat": "total_mensagens"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A resposta pra tudo",
+            "mensagens": [
+                "m22",
+                "m23",
+                "m24"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Dito e repetido, sem cansar.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Ainda a melhor pessoa do mundo.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3851,
+    "custo": {
+        "in": 18,
+        "out": 292,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.011872200000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video"
+}

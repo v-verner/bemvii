@@ -1,0 +1,41 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca sai de pauta",
+            "mensagens": [
+                "m3444",
+                "m3445",
+                "m3446",
+                "m3447"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1797,
+    "custo": {
+        "in": 406,
+        "out": 72,
+        "cache": 14804,
+        "criacao": 0,
+        "usd": 0.0060248
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "limite": 20000,
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Ninguém aqui leva nada a sério",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

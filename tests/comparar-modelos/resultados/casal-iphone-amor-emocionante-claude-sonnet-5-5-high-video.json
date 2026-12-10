@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Rafa e Marina",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Pizza, risada e um te amo",
+            "mensagens": [
+                "m33",
+                "m34",
+                "m35"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Entre uma pizza e outra, carinho não falta.",
+            "mensagens": [],
+            "stat": "declaracoes"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Declaração e pizza, tudo junto",
+            "mensagens": [
+                "m3481",
+                "m3482",
+                "m3483"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Coração, sorvete e chocolate. Dá pra entender.",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Entre pizza e saudade, é isso: vocês dois.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8596,
+    "custo": {
+        "in": 18,
+        "out": 1060,
+        "cache": 29751,
+        "criacao": 0,
+        "usd": 0.013611100000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "video"
+}

@@ -1,0 +1,68 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: as pérolas",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Terapia de casal: gato e chocolate",
+            "mensagens": [
+                "m331",
+                "m332",
+                "m333",
+                "m334"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Ninguém aqui leva a vida a sério",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Pontualidade não é o forte da dupla",
+            "mensagens": [
+                "m3449",
+                "m3450",
+                "m3451",
+                "m3452"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Amor, ironia e sobremesa. Nessa ordem",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Quem esqueceu a chave? Spoiler: os dois",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8492,
+    "custo": {
+        "in": 18,
+        "out": 846,
+        "cache": 1550,
+        "criacao": 28536,
+        "usd": 0.159982
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

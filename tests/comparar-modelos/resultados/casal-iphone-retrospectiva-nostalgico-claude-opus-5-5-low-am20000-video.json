@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: o que ficou",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "A história que nunca cansa",
+            "mensagens": [
+                "m210",
+                "m211",
+                "m212"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Quase sempre com um kkkk no meio",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Dias comuns, do jeito de vocês",
+            "mensagens": [
+                "m1742",
+                "m1743"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Amor, sorvete, bom dia e sono",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais sorvetes de pistache",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 3560,
+    "custo": {
+        "in": 18,
+        "out": 296,
+        "cache": 1550,
+        "criacao": 13252,
+        "usd": 0.072562
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "video",
+    "limite": 20000
+}

@@ -1,0 +1,66 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Marina e Rafa: um jeito só de vocês",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "O assunto que sempre volta",
+            "mensagens": [
+                "m2930",
+                "m2931",
+                "m2932"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Tanta conversa que virou rotina boa.",
+            "mensagens": [],
+            "stat": "total_mensagens"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Cuidado e carinho no meio da correria",
+            "mensagens": [
+                "m3713",
+                "m3714",
+                "m3715"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Entre risadas, o carinho nunca faltou.",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Que venham mais conversas assim, com sorvete e risada.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 4311,
+    "custo": {
+        "in": 18,
+        "out": 317,
+        "cache": 1550,
+        "criacao": 28355,
+        "usd": 0.0742485
+    },
+    "chamadas": 1,
+    "fixture": "casal-iphone",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "medium",
+    "modo": "video"
+}

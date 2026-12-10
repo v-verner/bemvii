@@ -1,0 +1,67 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "abertura",
+            "texto": "Memes e pérolas da dupla",
+            "mensagens": [],
+            "stat": ""
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Timing de comédia puro",
+            "mensagens": [
+                "m3442",
+                "m3443",
+                "m3444",
+                "m3445"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "numero",
+            "texto": "Rir aqui é esporte oficial",
+            "mensagens": [],
+            "stat": "risadas"
+        },
+        {
+            "tipo": "conversa",
+            "texto": "Ouro Preto nunca sai de cartaz",
+            "mensagens": [
+                "m3174",
+                "m3175",
+                "m3176"
+            ],
+            "stat": ""
+        },
+        {
+            "tipo": "emojis",
+            "texto": "Coração, riso e sorvete: combinação perfeita",
+            "mensagens": [],
+            "stat": "emojis_top"
+        },
+        {
+            "tipo": "encerramento",
+            "texto": "Piada interna é amor com timing.",
+            "mensagens": [],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 8251,
+    "custo": {
+        "in": 18,
+        "out": 1036,
+        "cache": 30086,
+        "criacao": 0,
+        "usd": 0.013404600000000001
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "memes",
+    "tom": "engracado",
+    "modelo": "claude-sonnet-5-5",
+    "esforco": "high",
+    "modo": "video"
+}

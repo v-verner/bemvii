@@ -1,0 +1,315 @@
+/* VOICE occasion: festa entre amigos, alegre e colorido, de impulso, no celular
+   IDEA um adesivo de figurinha: cartões brancos de borda grossa colados sobre um fundo vibrante, balões de conversa voando
+   PICTURE o celular tocando o vídeo, cercado por balões coloridos com falas típicas ("kkkkk", "te amo", "lembra?")
+   COLOUR rosa-choque dominante em faixa cheia, amarelo-sol de apoio, azul-elétrico e menta como acentos; tinta quase preta
+   TYPE Baloo 2 800 nos títulos (redonda, sorridente) + Nunito no texto
+   LAYOUT laptop: cartão do formulário à esquerda, celular com balões à direita, tudo sobre a faixa rosa; celular: título, cartão, prévia */
+
+:root{color-scheme:light dark;--fundo:light-dark(#ff3d8b,#3a0d2c);--fundo2:light-dark(#ff6fa8,#561340);--bg:light-dark(#fff7fb,#1d0b18);--ink:#1a0f1c;--cartao:light-dark(#ffffff,#fff8fc);--muted:#5d4a5e;--line:#1a0f1c;--sol:#ffd23f;--azul:#2f5bff;--menta:#3ddc97;--laranja:#ff7a1a;--lilas:#b28dff;--claro:light-dark(#ffffff,#ffe9f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+/* a faixa colorida estica até o rodapé: sem sobra branca embaixo em página curta */
+body{min-height:100svh;display:flex;flex-direction:column}
+body>.festa{flex:1 0 auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0;font-weight:800}
+h1{font-size:clamp(42px,6.4vw,68px);color:var(--claro)}
+h2{font-size:24px}
+h3{font-size:19px;margin-bottom:4px}
+button,input,textarea{font:inherit;color:inherit}
+
+/* faixa vibrante que segura a página inteira */
+.festa{background:radial-gradient(circle at 12% 18%,var(--fundo2) 0 18%,transparent 19%),radial-gradient(circle at 92% 78%,var(--fundo2) 0 22%,transparent 23%),var(--fundo);padding-bottom:clamp(32px,5vw,72px)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px)}
+.marca{font:800 34px/1 "Baloo 2",sans-serif;letter-spacing:-.03em;color:var(--claro);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.marca i{display:inline-block;width:30px;height:24px;background:var(--sol);border:3px solid var(--ink);border-radius:14px 14px 14px 4px;transform:rotate(-8deg)}
+.topo-nota{font-weight:800;font-size:15px;background:var(--sol);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);transform:rotate(1.5deg)}
+
+.palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,72px);max-width:1200px;margin:0 auto;padding:clamp(12px,3vw,32px) max(5vw,16px) 0}
+.painel{display:grid;gap:22px;align-content:start}
+.lead{font-size:20px;font-weight:700;margin:0;color:var(--claro)}
+.cartao{background:var(--cartao);color:var(--ink);border:3px solid var(--ink);border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:7px 7px 0 var(--ink)}
+.passo{display:grid;gap:22px}
+
+.soltar{position:relative;display:grid;gap:6px;place-items:center;text-align:center;padding:30px 20px;border:3px dashed var(--ink);border-radius:22px;background:var(--sol);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.soltar:hover,.soltar.sobre{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:5px 5px 0 var(--ink)}
+.soltar input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.soltar .bolha{font:800 15px/1 Nunito,sans-serif;background:var(--azul);color:#fff;padding:8px 14px;border-radius:18px 18px 18px 4px}
+.soltar strong{font:800 24px/1.1 "Baloo 2",sans-serif}
+.soltar span{font-size:15px;font-weight:600}
+.erro{margin:0;padding:12px 14px;border-radius:16px;background:#ffe1dc;border:2px solid #c2260b;color:#8f1a06;font-size:15px;font-weight:600}
+.como{border:3px solid var(--ink);border-radius:20px;padding:4px 16px;background:#eef2ff}
+.como summary{cursor:pointer;font-weight:800;padding:10px 0}
+.como-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:12px}
+.como ol{margin:0;padding-left:20px;font-size:15px}
+.privacidade{background:#e3fbef;border:3px solid var(--ink);border-radius:20px;padding:16px 18px}
+.privacidade h2{font-size:20px}
+.privacidade ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+
+.resumo{display:grid;gap:2px;padding:14px 18px;border-radius:20px;background:var(--sol);border:3px solid var(--ink)}
+.resumo b{font:800 22px/1.1 "Baloo 2",sans-serif}
+.resumo span{font-size:15px;font-weight:600}
+.aviso-grupo{margin:0;padding:12px 14px;border-radius:16px;background:#f1eaff;border:2px solid var(--ink);font-size:15px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font:800 18px/1.2 "Baloo 2",sans-serif;padding:0;margin-bottom:10px}
+.opcional{font:600 14px Nunito,sans-serif;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.chips button{min-height:46px;padding:8px 18px;border-radius:999px;border:3px solid var(--ink);background:#fff;cursor:pointer;font-weight:800;font-size:16px;transition:transform .12s,box-shadow .12s}
+.chips button:hover{transform:translate(-1px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.chips button[aria-pressed=true]{background:var(--c,var(--azul));color:var(--t,#fff);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}
+/* cada tema chega com a cor que vai ter no vídeo */
+[data-v=amor]{--c:#c2185b}[data-v=retrospectiva]{--c:#0f5f57}[data-v=memes]{--c:#ffd23f;--t:#1a0f1c}[data-v=amizade]{--c:#ff7a1a}
+[data-v=emocionante]{--c:#b28dff;--t:#1a0f1c}[data-v=engracado]{--c:#3ddc97;--t:#1a0f1c}[data-v=nostalgico]{--c:#ff9ec7;--t:#1a0f1c}[data-v=epico]{--c:#1a0f1c}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.datas{display:flex;flex-wrap:wrap;gap:12px}
+.datas label{display:grid;gap:4px;font-size:14px;font-weight:700}
+input[type=date],textarea{font-size:16px;padding:10px 12px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink)}
+textarea{width:100%;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:4px solid var(--azul);outline-offset:2px}
+.dica{margin:0;font-size:14px;color:var(--muted);font-weight:600}
+.consentimento{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
+.consentimento input{width:22px;height:22px;margin-top:2px;accent-color:var(--fundo);flex:none}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.primario,.secundario{min-height:56px;padding:12px 26px;border-radius:999px;font-weight:800;font-size:18px;cursor:pointer;border:3px solid var(--ink);transition:transform .12s,box-shadow .12s}
+.primario{background:#ff3d8b;color:#fff;flex:1 1 220px;box-shadow:5px 5px 0 var(--ink)}
+.primario:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.primario:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.primario:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
+.secundario{background:#fff}
+.secundario:hover{background:var(--sol)}
+
+/* o celular e os balões em volta */
+.tela{position:sticky;top:24px;align-self:start;display:grid;justify-items:center;padding:24px 0}
+.celular{position:relative;z-index:1;width:min(100%,340px);aspect-ratio:9/19.5;border-radius:48px;padding:12px;background:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(26,15,28,.85);display:grid;place-items:center;transform:rotate(2deg)}
+.celular canvas{width:100%;height:auto;max-height:100%;border-radius:36px;background:#2a1030;display:block}
+.celular.feed canvas{border-radius:16px}
+.estado{position:absolute;inset:12px;border-radius:36px;display:grid;place-items:center;padding:28px;text-align:center;color:var(--ink);background:linear-gradient(165deg,var(--sol) 0 45%,#ff9ec7 45% 72%,var(--menta) 72%)}
+.estado p{margin:0;font:800 22px/1.15 "Baloo 2",sans-serif;max-width:14ch;background:#fff;border:3px solid var(--ink);border-radius:22px 22px 22px 6px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
+.estado.carregando p::after{content:"";display:block;width:56px;height:8px;margin:12px auto 0;border-radius:8px;background:repeating-linear-gradient(90deg,#ff3d8b 0 14px,var(--azul) 14px 28px,var(--menta) 28px 42px,var(--sol) 42px 56px);animation:pula .5s ease-in-out infinite alternate}
+@keyframes pula{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.play{position:absolute;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--sol);color:var(--ink);cursor:pointer;font-size:15px;font-weight:800}
+.balao{position:absolute;z-index:2;font:800 17px/1 Nunito,sans-serif;padding:12px 16px;border:3px solid var(--ink);border-radius:22px 22px 22px 6px;box-shadow:4px 4px 0 var(--ink);white-space:nowrap;animation:flutua 3.4s ease-in-out infinite alternate}
+.balao.direita{border-radius:22px 22px 6px 22px}
+.b1{top:6%;left:-4%;background:var(--sol);transform:rotate(-8deg)}
+.b2{top:30%;right:-8%;background:var(--menta);animation-delay:-1.2s}
+.b3{bottom:22%;left:-10%;background:#fff;animation-delay:-2s}
+.b4{bottom:4%;right:-2%;background:var(--azul);color:#fff;animation-delay:-.6s}
+@keyframes flutua{from{translate:0 0}to{translate:0 -10px}}
+
+.titulo-previa{font-size:clamp(32px,5vw,44px)}
+.passo-previa-lead{margin:0;font-weight:700;color:var(--muted)}
+.lista-cenas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-cenas li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:3px solid var(--ink);border-radius:18px;cursor:pointer;background:#fff;transition:transform .12s}
+.lista-cenas li:hover{transform:translateX(3px)}
+.lista-cenas li.atual{background:var(--sol);box-shadow:4px 4px 0 var(--ink)}
+.lista-cenas .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ff3d8b;color:#fff;font:800 17px/1 "Baloo 2",sans-serif;border:2px solid var(--ink)}
+.lista-cenas li:nth-child(4n+2) .num{background:var(--azul)}
+.lista-cenas li:nth-child(4n+3) .num{background:var(--menta);color:var(--ink)}
+.lista-cenas li:nth-child(4n) .num{background:var(--laranja)}
+.lista-cenas .desc{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista-cenas .tipo{display:block;font-size:13px;font-weight:800;color:var(--muted)}
+.lista-cenas button{min-height:42px;padding:6px 16px;border-radius:999px;border:3px solid var(--ink);background:#fff;cursor:pointer;font-size:15px;font-weight:800;white-space:nowrap}
+.lista-cenas button:hover{background:var(--menta)}
+.lista-cenas button:disabled{opacity:.5;cursor:wait}
+
+.rodape{display:flex;gap:20px;flex-wrap:wrap;padding:24px max(5vw,16px);font-size:15px;font-weight:700;color:var(--muted)}
+.rodape a{color:inherit}
+[hidden]{display:none!important}
+
+/* Celular: é onde quase todo mundo vai usar. Uma coisa por tela, polegar na parte de baixo. */
+@media(max-width:860px){
+  body{font-size:16px}
+  .topo{padding:12px 16px}
+  .marca{font-size:28px}
+  .topo-nota{font-size:13px;padding:5px 11px}
+  .palco{grid-template-columns:minmax(0,1fr);gap:18px;padding:8px 16px 0}
+  .painel{gap:16px}
+  h1{font-size:clamp(40px,11vw,54px)}
+  .lead{font-size:17px}
+  .cartao{padding:18px;border-radius:22px;box-shadow:5px 5px 0 var(--ink)}
+  .soltar{padding:26px 16px}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips button{min-height:50px;padding:8px 10px}
+  .chips button{white-space:nowrap}
+  /* Formato e Duração empilhados: lado a lado os botões ficavam espremidos */
+  .duas{grid-template-columns:minmax(0,1fr);gap:16px}
+  /* o botão principal fica sempre ao alcance do polegar */
+  .acoes{position:sticky;bottom:0;z-index:5;margin:0 -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--cartao);border-top:3px solid var(--ink);border-radius:0 0 19px 19px;flex-wrap:nowrap}
+  .acoes .secundario{flex:0 0 auto;padding:12px 16px;font-size:16px}
+  .acoes .primario{flex:1 1 auto;font-size:17px;padding:12px 16px;white-space:nowrap}
+  .com-previa .balao{display:none}
+  /* prévia: o vídeo ocupa a tela, sem moldura de celular (a pessoa já está num celular) */
+  .tela{position:static;order:-1;padding:4px 0 0}
+  .palco:not(.com-previa) .tela{display:none}
+  .celular{width:auto;height:min(68svh,660px);max-width:100%;padding:0;border-radius:24px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:none;background:#2a1030}
+  .celular canvas{width:auto;height:100%;max-width:100%;border-radius:20px}
+  .celular.feed{height:auto;width:100%;aspect-ratio:4/5}
+  .celular.feed canvas{width:100%;height:auto}
+  .estado{inset:0;border-radius:20px}
+  .play{right:14px;bottom:14px}
+  .balao{font-size:13px;padding:8px 11px;box-shadow:3px 3px 0 var(--ink)}
+  .b1{top:2%;left:0}.b4{bottom:3%;right:0}.b2,.b3{display:none}
+  .titulo-previa{font-size:30px}
+  .lista-cenas li{padding:8px 10px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.balao,.estado.carregando p::after{animation:none}}
+/* chama atenção para o que falta, sem modal */
+.chamar{animation:chacoalha .45s ease-in-out 2;border-radius:16px;outline:3px solid #ff3d8b;outline-offset:6px}
+@keyframes chacoalha{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.chamar{animation:none}}
+
+/* ---- revisão da experiência (10/12/2026) ---- */
+.como{padding:14px 16px}
+.abas{display:flex;gap:8px;margin-bottom:10px}
+.abas button{flex:1;min-height:44px;border:3px solid var(--ink);border-radius:999px;background:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.abas button[aria-selected=true]{background:var(--ink);color:#fff}
+.como ol{line-height:1.5;display:grid;gap:6px}
+.dica-como{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.privacidade{margin:0;font-size:14px;font-weight:700;line-height:1.45;padding:12px 14px}
+.progresso{display:flex;gap:6px}
+.progresso i{flex:1;height:6px;border-radius:3px;background:#f1d3e1}
+.progresso i.feito{background:var(--fundo)}
+legend.pergunta{font:800 24px/1.1 "Baloo 2",sans-serif;margin-bottom:10px}
+.chips.cartoes button{border-radius:18px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;white-space:normal}
+.chips.cartoes small{font-weight:600;font-size:13px;opacity:.85}
+.ajustes{border:3px dashed var(--ink);border-radius:18px;padding:4px 14px}
+.ajustes summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;min-height:24px}
+.ajustes summary em{font-style:normal;color:#c4126a}
+.ajustes[open] summary em{display:none}
+.ajustes>fieldset,.ajustes>.duas{margin-bottom:14px}
+p.consentimento{display:block;margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.cabeca-previa{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.selo{background:#3ddc97;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.centro{text-align:center}
+.chips.cartoes button{font-size:15px;line-height:1.2}.chips.cartoes small{font-size:12px}
+
+/* ---------- conta e loja de créditos ---------- */
+.topo{flex-wrap:wrap}
+.conta-chip{font:800 15px Nunito,sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.conta-chip.com-saldo{background:var(--menta)}
+.link{background:none;border:0;padding:6px 0;font:800 15px Nunito,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+.loja{width:min(460px,100%);max-height:92svh;margin:auto;padding:0;border:3px solid var(--ink);border-radius:28px;background:var(--cartao);color:var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:auto}
+.loja::backdrop{background:rgba(26,15,28,.55)}
+.loja-cabeca{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 10px;background:var(--cartao)}
+.loja-cabeca h2{margin:0;font:800 26px/1.1 "Baloo 2",sans-serif}
+.loja-fechar{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-weight:800;cursor:pointer}
+.loja-motivo{margin:0 20px 8px;padding:10px 14px;border-radius:16px;background:var(--sol);border:2px solid var(--ink);font-weight:700;font-size:15px}
+.tela-loja{display:grid;gap:14px;padding:4px 20px 22px}
+.tela-loja.centro{justify-items:center;text-align:center}
+.tela-loja label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.tela-loja input{font:600 17px Nunito,sans-serif;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.tela-loja input[aria-invalid=true]{border-color:#e0004d;outline:3px solid #ffc2d6}
+.tela-loja small{font-weight:600}
+.pacotes{display:grid;gap:12px}
+.pacote{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:left;padding:14px 18px;border:3px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s}
+.pacote:hover,.pacote:focus-visible{transform:translate(-2px,-2px) rotate(-.5deg)}
+.pacote:nth-child(2){background:#fff3c4}
+.pacote-nome{font:800 20px "Baloo 2",sans-serif}
+.pacote-preco{grid-row:span 2;font:800 22px "Baloo 2",sans-serif}
+.pacote-cada{font-size:14px;font-weight:700;color:var(--muted)}
+.pacote-selo{position:absolute;top:-12px;right:16px;background:var(--azul);color:#fff;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;border:2px solid var(--ink)}
+.resumo-loja{margin:0;font-weight:800}
+.metodo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loja-cartao{display:grid;gap:12px;margin:0;padding:0;border:0}
+.duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.erro{margin:0;padding:10px 14px;border-radius:14px;background:#ffe1ea;border:2px solid #e0004d;font-weight:700;font-size:15px}
+.pix-valor{margin:0;font:800 30px "Baloo 2",sans-serif}
+.pix-qr{width:220px;height:220px;border:3px solid var(--ink);border-radius:16px;background:#fff}
+#pix-copia{display:grid;gap:10px;width:100%}
+#pix-texto{font:600 13px ui-monospace,monospace;word-break:break-all}
+.aguardando::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--menta);animation:pulsa 1s infinite alternate}
+@keyframes pulsa{to{opacity:.2}}
+.pronto-emoji{font-size:56px;margin:0}
+.loja .primario{width:100%;flex:none}
+.aviso-topo{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:20;max-width:min(92vw,440px);padding:12px 18px;border-radius:18px;border:3px solid var(--ink);background:var(--menta);box-shadow:4px 4px 0 var(--ink);font-weight:800}
+@media(max-width:860px){
+  .topo-nota{display:none}
+  /* folha que sobe de baixo, ao alcance do polegar */
+  .loja{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0;border-width:3px 0 0;box-shadow:none;max-height:94svh;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .loja[open]{animation:sobe .22s ease-out}
+}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.loja[open]{animation:none}.aguardando::before{animation:none}}
+
+/* anti-robô: o quadro da Cloudflare só aparece quando ela pede um toque */
+.robo{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30}
+.robo:empty{display:none}
+
+/* ---------- venda: conteúdo abaixo do fluxo (como funciona, cenas, temas, privacidade, preços, FAQ) ---------- */
+.venda{max-width:820px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 8px;display:grid;gap:clamp(36px,6vw,64px)}
+.v-sec{display:grid;gap:16px}
+.v-sec>h2{font-size:clamp(30px,8vw,44px);color:var(--ink)}
+.v-sec>p{margin:0}
+.v-sec a{color:#c4126a;font-weight:800}
+.v-lead{font-size:18px;font-weight:700}
+.v-nota{font-size:14px;font-weight:600;color:var(--muted)}
+.v-sub{font-size:22px;margin:6px 0 -6px}
+.v-cta{justify-self:start;display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border-radius:999px;border:3px solid var(--ink);background:#ff3d8b;color:#fff!important;text-decoration:none;font-weight:800;font-size:17px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.v-cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.v-cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.v-passos{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:vp}
+.v-passos li{counter-increment:vp;position:relative;padding:14px 16px 14px 64px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);font-weight:600;color:var(--ink)}
+.v-passos li::before{content:counter(vp);position:absolute;left:14px;top:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:#ff3d8b;color:#fff;font:800 19px/1 "Baloo 2",sans-serif}
+.v-passos li:nth-child(2)::before{background:var(--azul)}
+.v-passos li:nth-child(3)::before{background:var(--menta);color:var(--ink)}
+.v-cenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.v-cena{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:4px 4px 0 var(--ink);display:grid;gap:6px;align-content:start}
+.v-cena p{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
+.v-mock{height:96px;border-radius:14px;border:2px solid var(--ink);display:grid;align-content:center;gap:6px;padding:10px;margin-bottom:4px;overflow:hidden}
+.v-cena-conversa .v-mock{background:#2a1030}
+.v-b{justify-self:start;max-width:90%;background:#fff;color:var(--ink);font-size:13px;font-weight:800;padding:5px 10px;border-radius:14px 14px 14px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-b-dir{justify-self:end;background:var(--menta);border-radius:14px 14px 4px 14px}
+.v-cena-numero .v-mock{background:var(--sol);justify-items:center;text-align:center;gap:0}
+.v-cena-numero strong{font:800 26px/1 "Baloo 2",sans-serif}
+.v-cena-numero small{font-weight:700;font-size:13px}
+.v-cena-ranking .v-mock{background:#eef2ff}
+.v-cena-ranking i{display:block;height:14px;width:var(--w);border-radius:8px;border:2px solid var(--ink);background:var(--azul)}
+.v-cena-ranking i:nth-child(2){background:#ff3d8b}.v-cena-ranking i:nth-child(3){background:var(--laranja)}
+.v-cena-emojis .v-mock{background:#f1eaff;grid-auto-flow:column;justify-content:center;font-size:34px;line-height:1}
+.v-temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.v-tema{border:3px solid var(--ink);border-radius:20px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);background:var(--tc,#fff);color:var(--tt,#fff)}
+.v-tema p{margin:0;font-size:15px;font-weight:600}
+.v-tema[data-tema=amor]{--tc:#c2185b}.v-tema[data-tema=retrospectiva]{--tc:#0f5f57}.v-tema[data-tema=memes]{--tc:#ffd23f;--tt:#1a0f1c}.v-tema[data-tema=amizade]{--tc:#ff7a1a;--tt:#1a0f1c}
+.v-priv{background:#e3fbef;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:clamp(18px,4vw,28px);box-shadow:6px 6px 0 var(--ink)}
+.v-priv>h2{font-size:clamp(28px,7vw,40px)}
+.v-lista{margin:0;padding-left:20px;display:grid;gap:8px;font-weight:600}
+.v-lista-curta{font-size:15px}
+.v-precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding-top:10px}
+.v-preco{position:relative;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);display:grid;gap:2px}
+.v-preco h3{font-size:22px;margin:0}
+.v-preco p{margin:0}
+.v-valor{font:800 30px/1.1 "Baloo 2",sans-serif}
+.v-cada{font-size:14px;font-weight:700;color:var(--muted)}
+.v-destaque{background:#fff3c4;transform:rotate(-1deg)}
+.v-faq{display:grid;gap:10px}
+.v-faq details{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink)}
+.v-faq summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;min-height:52px}
+.v-faq summary::-webkit-details-marker{display:none}
+.v-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--sol);font:800 20px/1 Nunito,sans-serif}
+.v-faq details[open] summary::after{content:"–"}
+.v-faq summary h3{font-size:18px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.v-faq details p{margin:0;padding:0 16px 16px;font-size:16px;font-weight:600}
+.v-faq summary:focus-visible{outline:4px solid var(--azul);outline-offset:2px;border-radius:14px}
+/* o fundo escuro do tema dark não deixa o título legível: cartões continuam claros, os títulos soltos acompanham */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .venda>.v-sec:not(.v-priv)>h2,:root:not([data-theme=light]) .venda>.v-sec:not(.v-priv)>p,:root:not([data-theme=light]) .venda>.v-sec:not(.v-priv)>.v-lista,:root:not([data-theme=light]) .venda>.v-sec>.v-sub{color:#ffe9f4}}
+:root[data-theme=dark] .venda>.v-sec:not(.v-priv)>h2,:root[data-theme=dark] .venda>.v-sec:not(.v-priv)>p,:root[data-theme=dark] .venda>.v-sec:not(.v-priv)>.v-lista,:root[data-theme=dark] .venda>.v-sec>.v-sub{color:#ffe9f4}
+@media(max-width:860px){
+  .venda{padding:32px 16px 4px;gap:40px}
+  .v-lead{font-size:17px}
+  .v-cenas{grid-template-columns:1fr 1fr;gap:12px}
+  .v-cena{padding:10px;border-radius:18px}
+  .v-cena h3{font-size:17px}
+  .v-cena p{font-size:14px}
+  .v-mock{height:80px}
+  .v-temas{grid-template-columns:1fr}
+  .v-precos{grid-template-columns:1fr}
+  .v-preco{grid-template-columns:1fr auto;align-items:baseline;gap:0 12px}
+  .v-valor{grid-row:span 2;font-size:26px}
+  .v-cta{justify-self:stretch;justify-content:center}
+}
+
+/* Confirmação de uso de crédito, na própria tela (no lugar do confirm() do navegador) */
+.confirmar{padding:14px;border-radius:16px;border:3px solid var(--ink);background:var(--sol);color:var(--ink);font-weight:700}
+.confirmar p{margin:0 0 12px}
+.confirmar .acoes{position:static;margin:0;padding:0;border:0;border-radius:0;background:none;flex-wrap:wrap}

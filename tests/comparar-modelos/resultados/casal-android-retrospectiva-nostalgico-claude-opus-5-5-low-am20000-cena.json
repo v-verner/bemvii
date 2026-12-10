@@ -1,0 +1,36 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "emojis",
+            "texto": "Coração, risada e um docinho pra adoçar",
+            "mensagens": [],
+            "stat": "emojis_top"
+        }
+    ],
+    "tentativas": 1,
+    "ms": 1884,
+    "custo": {
+        "in": 398,
+        "out": 63,
+        "cache": 15029,
+        "criacao": 0,
+        "usd": 0.0058578
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "retrospectiva",
+    "tom": "nostalgico",
+    "modelo": "claude-opus-5-5",
+    "esforco": "low",
+    "modo": "cena",
+    "limite": 20000,
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "numero",
+        "texto": "Rindo junto, do jeito de sempre",
+        "mensagens": [],
+        "stat": "risadas"
+    }
+}

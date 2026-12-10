@@ -1,0 +1,42 @@
+{
+    "ok": true,
+    "erro": null,
+    "cenas": [
+        {
+            "tipo": "conversa",
+            "texto": "A solução pra qualquer dia ruim",
+            "mensagens": [
+                "m331",
+                "m332",
+                "m333"
+            ],
+            "stat": ""
+        }
+    ],
+    "tentativas": 1,
+    "ms": 6513,
+    "custo": {
+        "in": 379,
+        "out": 525,
+        "cache": 29801,
+        "criacao": 0,
+        "usd": 0.0179762
+    },
+    "chamadas": 1,
+    "fixture": "casal-android",
+    "tema": "amor",
+    "tom": "emocionante",
+    "modelo": "claude-opus-5-5",
+    "esforco": "medium",
+    "modo": "cena",
+    "indice": 2,
+    "cena_antiga": {
+        "tipo": "conversa",
+        "texto": "A receita de sempre",
+        "mensagens": [
+            "m0",
+            "m1"
+        ],
+        "stat": ""
+    }
+}
