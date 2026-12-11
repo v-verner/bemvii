@@ -30,5 +30,9 @@ RewriteRule ^(\.env|\.git|src|vendor|data|tests|composer\.(json|lock))(/|$) - [F
 # Se ele não estiver ativo, o pedido cai aqui: redireciona sem passar pelo PHP e sem ler nem guardar o corpo.
 RewriteRule ^compartilhar/?$ /?compartilhado=sem-app [R=303,L]
 
+# JS e CSS versionados pelo caminho: /v/<commit>/assets/... é o mesmo arquivo de public/assets/...
+# A versão vai no caminho (não em ?v=) porque a CDN da Hostinger, na frente do servidor, ignora a query no cache.
+RewriteRule ^v/[0-9a-z]+/(assets/.*)$ public/$1 [L]
+
 RewriteCond %{REQUEST_URI} !^/public/
 RewriteRule ^(.*)$ public/$1 [L]

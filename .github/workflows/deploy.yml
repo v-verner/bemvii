@@ -75,13 +75,18 @@ jobs:
           ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Versionar JS e CSS
-        # Cada deploy troca o ?v=dev das URLs pelo commit: navegador e Cloudflare buscam o arquivo novo na hora,
-        # mesmo guardando JS e CSS por dias. Local continua ?v=dev.
+        # Cada deploy põe o commit no caminho dos arquivos (/v/<commit>/assets/...; o .htaccess aponta para assets/).
+        # Navegador e caches veem um endereço novo e buscam o arquivo na hora. A versão vai no caminho, não em ?v=,
+        # porque a CDN da Hostinger ignora a query no cache. Os módulos importados com './x.js' herdam o caminho
+        # versionado de quem importou. Local continua ?v=dev, que não faz nada.
         run: |
           v="${GITHUB_SHA::8}"
-          find public -name '*.html' -o -name '*.js' -o -name '*.php' | grep -v '^public/assets/vendor/' \
-            | xargs sed -i "s/?v=dev/?v=$v/g"
-          ! grep -rn '?v=dev' public --include=*.html --include=*.js --include=*.php
+          find public \( -name '*.html' -o -name '*.php' \) -print0 \
+            | xargs -0 sed -E -i "s#(href|src)=\"(/?)assets/([^\"?]+)\?v=dev\"#\1=\"\2v/$v/assets/\3\"#g"
+          find public/assets/js -name '*.js' -print0 \
+            | xargs -0 sed -E -i "s#'\./([^'?]+)\?v=dev'#'./\1'#g; s#'assets/([^'?]+)\?v=dev'#'v/$v/assets/\1'#g"
+          ! grep -rn 'v=dev' public --include=*.html --include=*.js --include=*.php
+          grep -q "src=\"v/$v/assets/js/app.js\"" public/index.html
 
       - name: Enviar arquivos
         env:
@@ -126,7 +131,8 @@ jobs:
             [ "$c" = 403 ] || [ "$c" = 404 ] || { echo "::error::$p respondeu $c (devia ser 403/404)"; falhou=1; }
           done
           # Bibliotecas carregadas sob demanda (.zip e vídeo): sem elas o envio do .zip e o MP4 quebram.
-          for p in /assets/vendor/jszip.min.js /assets/vendor/mp4-muxer.js /sw.js; do
+          v="${GITHUB_SHA::8}"
+          for p in /assets/vendor/jszip.min.js /assets/vendor/mp4-muxer.js /sw.js "/v/$v/assets/js/app.js" "/v/$v/assets/js/parser.js"; do
             curl -sI "$SITE$p" | grep -qi '^content-type:.*javascript' || { echo "::error::$p não respondeu como JavaScript"; falhou=1; }
           done
           curl -sI "$SITE/manifest.webmanifest" | grep -qi '^content-type:.*manifest+json' || { echo "::error::manifest.webmanifest sem o tipo certo"; falhou=1; }
