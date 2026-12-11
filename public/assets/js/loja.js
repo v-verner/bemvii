@@ -262,7 +262,19 @@ async function pedirLink(e) {
 
 /** Link do e-mail (?entrar=...): liga este aparelho à conta e limpa a URL. */
 export async function entrarPeloLink() {
-  const token = new URLSearchParams(location.search).get('entrar');
+  const busca = new URLSearchParams(location.search);
+  const convite = busca.get('convite');
+  if (convite) {
+    history.replaceState(null, '', location.pathname);
+    try {
+      const j = await api('conta.php', { acao: 'convite', token: convite });
+      medir('invite_used', { credits: j.ganhou });
+      return `Você ganhou ${j.ganhou} ${j.ganhou === 1 ? 'vídeo' : 'vídeos'} de presente! Envie a conversa e gere o seu. Os créditos ficam neste celular.`;
+    } catch (err) {
+      return err.message;
+    }
+  }
+  const token = busca.get('entrar');
   if (!token) return null;
   history.replaceState(null, '', location.pathname);
   try {

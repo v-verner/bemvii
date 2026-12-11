@@ -30,6 +30,9 @@ Ordem de trabalho. Marque `[x]` ao terminar. Detalhes de cada item em `BACKLOG.m
 - [ ] Webhook no painel do Asaas: `https://bemvii.com.br/api/asaas.php`, eventos de cobrança, mesmo token
 - [ ] Senha do painel: gerar o hash com `php src/admin-senha.php` e pôr em `ADMIN_SENHA_HASH`
 
+## 4b. Clientes de teste
+- [ ] Depois do `ADMIN_SENHA_HASH`: criar os convites em `/admin/convites.php` e mandar do próprio WhatsApp
+
 ## 5. Testes no ar (dinheiro de verdade, valor baixo)
 - [ ] Prévia grátis (números) e vídeo pago no iPhone e no Android
 - [ ] Pix de R$ 6,90: crédito entra, e-mail de compra chega (caixa de entrada, não spam)

@@ -23,6 +23,8 @@ $existe = fn(string $tabela): bool => (bool) $db->query("SELECT 1 FROM sqlite_ma
 
 $apagados = [];
 $apagados['entradas'] = $db->exec("DELETE FROM entradas WHERE expira < datetime('now', '-30 days')");
+// Convites: o apelido de quem foi convidado sai 6 meses depois de usado, vencido ou cancelado.
+$apagados['convites'] = $existe('convites') ? $db->exec("DELETE FROM convites WHERE COALESCE(usado_em, expira) < datetime('now', '-6 months') OR (cancelado = 1 AND ts < datetime('now', '-6 months'))") : 0;
 $apagados['erros'] = $existe('erros') ? $db->exec("DELETE FROM erros WHERE ts < datetime('now', '-90 days')") : 0;
 $apagados['pedidos sem cobrança'] = $db->exec("DELETE FROM pedidos WHERE status IN ('criando', 'falhou') AND COALESCE(asaas_id, '') = '' AND ts < datetime('now', '-30 days')");
 

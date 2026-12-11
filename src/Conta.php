@@ -48,6 +48,11 @@ final class Conta
             $db->exec('ALTER TABLE pedidos ADD COLUMN medido INTEGER DEFAULT 0');
             $db->exec("UPDATE pedidos SET medido = 1 WHERE status = 'pago'");
         }
+        // Convites de clientes de teste: link de uso único que dá créditos sem pagar (criados no painel).
+        // Guarda só o hash do código e um apelido; o WhatsApp de quem recebe não fica no servidor.
+        $db->exec('CREATE TABLE IF NOT EXISTS convites (
+            id INTEGER PRIMARY KEY, ts TEXT, token_hash TEXT UNIQUE, nome TEXT, creditos INTEGER,
+            expira TEXT, usado_em TEXT, dispositivo TEXT, cancelado INTEGER DEFAULT 0)');
         $db->exec('CREATE TABLE IF NOT EXISTS entradas (token_hash TEXT PRIMARY KEY, conta_id INTEGER, expira TEXT, usado INTEGER DEFAULT 0, ip_hash TEXT, ts TEXT)');
     }
 
@@ -193,6 +198,37 @@ final class Conta
     {
         $this->db->prepare("INSERT INTO creditos (ts, dispositivo, conta_id, delta, motivo, asaas_id) VALUES (datetime('now'), ?, ?, ?, ?, ?)")
             ->execute([$this->dispositivo, $this->contaId, $qtd, $motivo, $asaasId]);
+    }
+
+    /**
+     * Resgata um convite neste aparelho. Uso único e um convite por aparelho.
+     * Devolve os créditos ganhos ou a mensagem do problema.
+     */
+    public function resgatarConvite(string $token): int|string
+    {
+        if (!preg_match('/^[a-f0-9]{32,64}$/', $token)) return 'Esse convite não é válido.';
+        $hash = hash('sha256', $token);
+        $q = $this->db->prepare("SELECT COUNT(*) FROM creditos WHERE dispositivo = ? AND motivo = 'convite'");
+        $q->execute([$this->dispositivo]);
+        $jaTem = (int) $q->fetchColumn() > 0;
+        $u = $this->db->prepare("UPDATE convites SET usado_em = datetime('now'), dispositivo = ?
+            WHERE token_hash = ? AND usado_em IS NULL AND cancelado = 0 AND expira >= datetime('now')");
+        $this->db->beginTransaction();
+        if ($jaTem) { $this->db->rollBack(); return 'Este celular já usou um convite. Os vídeos de presente continuam no seu saldo.'; }
+        $u->execute([$this->dispositivo, $hash]);
+        if ($u->rowCount() !== 1) {
+            $this->db->rollBack();
+            $q = $this->db->prepare('SELECT dispositivo FROM convites WHERE token_hash = ?');
+            $q->execute([$hash]);
+            $dono = $q->fetchColumn();
+            return $dono === $this->dispositivo ? 'Você já usou este convite.' : 'Esse convite expirou ou já foi usado.';
+        }
+        $q = $this->db->prepare('SELECT creditos FROM convites WHERE token_hash = ?');
+        $q->execute([$hash]);
+        $n = (int) $q->fetchColumn();
+        $this->adicionar($n, 'convite');
+        $this->db->commit();
+        return $n;
     }
 
     /**

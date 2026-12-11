@@ -6,6 +6,7 @@ declare(strict_types=1);
 //   acao=usar      { dispositivo, video_id }  gasta 1 crédito no vídeo
 //   acao=recuperar { dispositivo, email }     manda o link de entrada (resposta igual exista ou não a conta)
 //   acao=entrar    { dispositivo, token }     liga este aparelho à conta do link
+//   acao=convite   { dispositivo, token }     resgata um convite de cliente de teste (créditos de presente)
 //   acao=medido    { dispositivo, pedidos: [código, ...] }  o navegador mediu essas compras (docs/MEDICAO.md, seção 4)
 //   acao=teste     só com MODO_TESTE=1: 3 créditos sem pagar
 require __DIR__ . '/../../src/bootstrap.php';
@@ -65,6 +66,10 @@ if ($acao === 'usar') {
     $q->execute([$hash]);
     $conta->vincular((int) $q->fetchColumn());
     $db->commit();
+} elseif ($acao === 'convite') {
+    $r = $conta->resgatarConvite((string) ($p['token'] ?? ''));
+    if (is_string($r)) responderJson(['erro' => 'convite', 'mensagem' => $r] + $conta->estado(), 400);
+    responderJson(['ok' => true, 'ganhou' => $r] + $conta->estado() + ['robo' => Robo::chaveSite()]);
 } elseif ($acao === 'medido') {
     $conta->marcarMedidos((array) ($p['pedidos'] ?? []));
 } elseif ($acao === 'teste') {

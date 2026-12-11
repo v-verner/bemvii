@@ -574,8 +574,10 @@ function atualizarConta(j) {
   definirChaveRobo(j.robo);
   estado.conta = { saldo: j.saldo, email: j.email, video: j.video || estado.conta.video };
   const chip = $('conta-chip');
-  chip.textContent = j.email ? `${j.saldo} ${j.saldo === 1 ? 'crédito' : 'créditos'}` : 'Já comprei';
-  chip.classList.toggle('com-saldo', !!j.email);
+  // Com saldo (comprado ou de convite) o chip mostra os créditos; sem e-mail e sem saldo, é a entrada de quem já comprou.
+  const temSaldo = !!j.email || j.saldo > 0;
+  chip.textContent = temSaldo ? `${j.saldo} ${j.saldo === 1 ? 'crédito' : 'créditos'}` : 'Já comprei';
+  chip.classList.toggle('com-saldo', temSaldo);
   atualizarBotoes();
   // Compras pagas e ainda não medidas (inclusive as confirmadas com a aba fechada): um purchase por pedido.
   medirCompras(j.a_medir);

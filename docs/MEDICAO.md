@@ -118,6 +118,7 @@ Item único por pacote: `item_id` = `pack_1`, `pack_3` ou `pack_6`; `item_name` 
 | `video_saved` | `entregarArquivo()` devolveu `compartilhado` ou `baixado` | clique de `#baixar` | `method`: `share` ou `download` |
 | `login_link_request` | Pedido de link em "Já comprei" | `pedirLink()` | — |
 | `login_link_used` | Entrada pelo link deu certo | `entrarPeloLink()` | — |
+| `invite_used` | Convite de cliente de teste resgatado (créditos de presente) | `entrarPeloLink()` | `credits` |
 
 ### 3.6 Conversões (eventos-chave no GA4)
 
