@@ -36,6 +36,8 @@ jobs:
           node-version: 22
       - name: Testes do núcleo (leitura da conversa, estatísticas, amostra)
         run: node tests/nucleo.test.mjs
+      - name: Leitura do .zip do WhatsApp
+        run: node tests/zip.test.mjs
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
@@ -113,6 +115,10 @@ jobs:
           for p in /.env /data/benvii.sqlite /src/bootstrap.php /vendor/autoload.php /composer.json; do
             c=$(codigo "$p")
             [ "$c" = 403 ] || [ "$c" = 404 ] || { echo "::error::$p respondeu $c (devia ser 403/404)"; falhou=1; }
+          done
+          # Bibliotecas carregadas sob demanda (.zip e vídeo): sem elas o envio do .zip e o MP4 quebram.
+          for p in /assets/vendor/jszip.min.js /assets/vendor/mp4-muxer.js; do
+            curl -sI "$SITE$p" | grep -qi '^content-type:.*javascript' || { echo "::error::$p não respondeu como JavaScript"; falhou=1; }
           done
           curl -sI "$SITE/" | grep -qi '^content-security-policy:' \
             || echo "::warning::Sem Content-Security-Policy: conferir mod_headers na Hostinger"

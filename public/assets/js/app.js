@@ -8,6 +8,7 @@ import { tokenRobo, definirChaveRobo, aoFaltarChaveRobo } from './robo.js';
 import { ocupar, etapa } from './botao.js';
 import { guardarVideo, lerVideo, apagarVideo } from './guardar.js';
 import { medir, etiqueta, iniciarMedicao, aoConsentir } from './medir.js';
+import { lerConversaDoZip, MENSAGENS_ZIP } from './zip.js';
 
 const $ = id => document.getElementById(id);
 // Identifica o aparelho para a regra de 1 prévia grátis (não é pessoal: é só um número aleatório).
@@ -48,11 +49,10 @@ async function ehZip(arquivo) {
 
 async function lerArquivo(arquivo) {
   if (await ehZip(arquivo)) {
-    if (!window.JSZip) await carregarScript('assets/vendor/jszip.min.js');
-    const zip = await window.JSZip.loadAsync(arquivo).catch(e => { throw Object.assign(e, { motivo: 'zip_load' }); });
-    const txt = Object.values(zip.files).find(f => !f.dir && /\.txt$/i.test(f.name));
-    if (!txt) throw Object.assign(new Error('Não achamos a conversa dentro do .zip. Exporte de novo escolhendo "Sem mídia".'), { motivo: 'zip_no_txt' });
-    return txt.async('string');
+    return lerConversaDoZip(arquivo, async () => {
+      if (!window.JSZip) await carregarScript('assets/vendor/jszip.min.js');
+      return window.JSZip;
+    });
   }
   return arquivo.text();
 }
@@ -60,7 +60,7 @@ async function lerArquivo(arquivo) {
 function carregarScript(src) {
   return new Promise((ok, falha) => {
     const s = document.createElement('script');
-    s.src = src; s.onload = ok; s.onerror = () => falha(Object.assign(new Error('Não conseguimos abrir o .zip. Tente enviar o .txt.'), { motivo: 'zip_load' }));
+    s.src = src; s.onload = ok; s.onerror = () => falha(Object.assign(new Error(MENSAGENS_ZIP.ERRO_ABRIR), { motivo: 'zip_load' }));
     document.head.appendChild(s);
   });
 }
