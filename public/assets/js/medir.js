@@ -80,7 +80,7 @@ export function iniciarMedicao() {
     });
     if (!LIGADO) return;
     const l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'assets/css/medir.css';
+    l.rel = 'stylesheet'; l.href = 'assets/css/medir.css?v=dev';
     document.head.append(l);
     ligarPagina();
     if (escolha === 'sim') carregar();

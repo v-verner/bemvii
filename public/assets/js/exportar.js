@@ -1,7 +1,7 @@
 // Gera o MP4 final no próprio aparelho, com o mesmo motor da prévia.
 // Formato pensado para o Instagram aceitar sem conversão: H.264 (yuv420p), 30 fps,
 // moov no começo do arquivo (fast start) e uma faixa de áudio AAC muda.
-import { desenharQuadro, FORMATOS } from './render.js';
+import { desenharQuadro, FORMATOS } from './render.js?v=dev';
 
 const FPS = 30;
 const TAXA_AUDIO = 48000;
@@ -13,7 +13,7 @@ function carregarMuxer() {
   if (window.Mp4Muxer) return Promise.resolve();
   muxerPronto ??= new Promise((ok, falha) => {
     const s = document.createElement('script');
-    s.src = 'assets/vendor/mp4-muxer.js';
+    s.src = 'assets/vendor/mp4-muxer.js?v=dev';
     s.onload = ok;
     s.onerror = () => falha(new Error('Não conseguimos preparar o vídeo. Verifique a internet e tente de novo.'));
     document.head.appendChild(s);

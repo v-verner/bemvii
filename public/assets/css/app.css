@@ -329,3 +329,12 @@ button.ocupado::before{content:"";display:inline-block;width:.9em;height:.9em;ma
 .instalar{margin:0 0 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff4c2;font-size:15px}
 .instalar p{margin:0 0 10px}
 .instalar button{min-height:44px;width:100%}
+
+/* O cartão amarelo precisa parecer um botão: "toque aqui" em pílula escura, com um leve pulo. */
+.soltar .acao{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:4px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font:800 16px/1 Nunito,sans-serif;box-shadow:3px 3px 0 #fff;animation:chamar 2.4s ease-in-out infinite}
+.soltar .acao::after{content:"›";font-size:20px;line-height:0}
+.soltar:hover .acao,.soltar.sobre .acao{animation:none}
+.soltar.lendo .acao{display:none}
+@keyframes chamar{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-4px)}90%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.soltar .acao{animation:none}}
+.instalar-manual{margin:10px 0 0 !important;font-size:14px}

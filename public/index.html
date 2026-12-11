@@ -113,8 +113,8 @@
 </script>
 <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fontes.css">
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/fontes.css?v=dev">
+<link rel="stylesheet" href="assets/css/app.css?v=dev">
 </head>
 <body>
 <div class="festa">
@@ -137,6 +137,7 @@
         <input type="file" id="arquivo" multiple>
         <span class="bolha">kkkkk olha isso</span>
         <strong>Escolher a conversa exportada</strong>
+        <span class="acao" aria-hidden="true">Toque aqui para escolher</span>
         <span>Arquivo .txt ou .zip do WhatsApp</span>
       </label>
       <p class="erro" id="erro-arquivo" hidden></p>
@@ -149,6 +150,7 @@
         <div class="instalar" id="instalar" hidden>
           <p><b>Mais fácil:</b> instale o bemvii no celular. Aí, ao exportar, é só tocar em <b>bemvii</b> no menu do WhatsApp.</p>
           <button type="button" class="secundario" id="instalar-app">Instalar o bemvii</button>
+          <p class="instalar-manual" id="instalar-manual" hidden>No menu do navegador (<b>⋮</b>, no canto de cima), toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
         </div>
         <ol data-so="android">
           <li>No WhatsApp, abra a conversa e toque nos <b>três pontinhos</b> › <b>Mais</b> › <b>Exportar conversa</b> › <b>Sem mídia</b>.</li>
@@ -466,6 +468,6 @@
   <button type="button" data-cookies hidden>Preferências de cookies</button>
 </footer>
 
-<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/app.js?v=dev"></script>
 </body>
 </html>

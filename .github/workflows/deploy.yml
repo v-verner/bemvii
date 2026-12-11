@@ -74,6 +74,15 @@ jobs:
           chmod 600 ~/.ssh/deploy
           ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
+      - name: Versionar JS e CSS
+        # Cada deploy troca o ?v=dev das URLs pelo commit: navegador e Cloudflare buscam o arquivo novo na hora,
+        # mesmo guardando JS e CSS por dias. Local continua ?v=dev.
+        run: |
+          v="${GITHUB_SHA::8}"
+          find public -name '*.html' -o -name '*.js' -o -name '*.php' | grep -v '^public/assets/vendor/' \
+            | xargs sed -i "s/?v=dev/?v=$v/g"
+          ! grep -rn '?v=dev' public --include=*.html --include=*.js --include=*.php
+
       - name: Enviar arquivos
         env:
           HOST: ${{ secrets.HOSTINGER_HOST }}

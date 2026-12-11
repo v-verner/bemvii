@@ -68,6 +68,7 @@ Regra para todos: os parâmetros são só opções fixas e números. Nunca nome,
 | `file_parsed` | Conversa lida | depois de `mostrarEscolhas()` | `messages_bucket` (`<500`, `500-2k`, `2k-10k`, `10k+`), `people`: `2` ou `3+`, `chat_format`: `android` ou `iphone` |
 | `file_error` | Falha na leitura | `catch` de `receberArquivo()` | `reason`: `wrong_type`, `not_whatsapp`, `zip_no_txt`, `zip_load`, `other` |
 | `pwa_install_shown` | Cartão "Instalar o bemvii" apareceu (só Chrome Android) | `beforeinstallprompt` | — |
+| `pwa_install_manual` | Tocou em "Instalar o bemvii" sem o convite do navegador (viu o caminho pelo menu ⋮) | clique em `#instalar-app` | — |
 | `pwa_install_choice` | Respondeu ao convite de instalar | depois de `prompt()` | `outcome`: `accepted` ou `dismissed` |
 | `pwa_installed` | App instalado | `appinstalled` | — |
 | `app_open` | Site aberto como app instalado | carregamento, `display-mode: standalone` | — |

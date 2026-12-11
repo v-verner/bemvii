@@ -84,7 +84,7 @@ function pagina(string $titulo, string $css, string $corpo): never
 {
     echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<meta name="robots" content="noindex,nofollow"><title>' . htmlspecialchars($titulo) . '</title>'
-        . '<link rel="stylesheet" href="/assets/css/fontes.css"><style>' . $css . '</style></head><body>' . $corpo . '</body></html>';
+        . '<link rel="stylesheet" href="/assets/css/fontes.css?v=dev"><style>' . $css . '</style></head><body>' . $corpo . '</body></html>';
     exit;
 }
 

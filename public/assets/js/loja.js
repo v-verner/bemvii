@@ -1,8 +1,8 @@
 // Loja de créditos: pacotes → dados → Pix (ou cartão) → créditos na conta. E "Já comprei" (link por e-mail).
 // O preço mostrado aqui é só vitrine: quem cobra é o servidor.
-import { tokenRobo } from './robo.js';
-import { ocupar, etapa } from './botao.js';
-import { medir, etiqueta } from './medir.js';
+import { tokenRobo } from './robo.js?v=dev';
+import { ocupar, etapa } from './botao.js?v=dev';
+import { medir, etiqueta } from './medir.js?v=dev';
 export const PACOTES = [
   { id: 1, creditos: 1, valor: 14.90, nome: '1 vídeo' },
   { id: 3, creditos: 3, valor: 29.90, nome: '3 vídeos', selo: 'mais pedido' },

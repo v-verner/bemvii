@@ -1,14 +1,14 @@
-import { parseConversa, participantes, nomeExibicao } from './parser.js';
-import { calcularStats, statsParaIA } from './stats.js';
-import { montarAmostra, filtrarPeriodo, idsDoPeriodo, idsDaAmostra } from './amostra.js';
-import { desenharQuadro, FORMATOS } from './render.js';
-import { exportarMP4, entregarArquivo, suportaExportacao } from './exportar.js';
-import { iniciarLoja, abrirLoja, entrarPeloLink, medirCompras, PACOTES } from './loja.js';
-import { tokenRobo, definirChaveRobo, aoFaltarChaveRobo } from './robo.js';
-import { ocupar, etapa } from './botao.js';
-import { guardarVideo, lerVideo, apagarVideo } from './guardar.js';
-import { medir, etiqueta, iniciarMedicao, aoConsentir } from './medir.js';
-import { lerConversaDoZip, MENSAGENS_ZIP } from './zip.js';
+import { parseConversa, participantes, nomeExibicao } from './parser.js?v=dev';
+import { calcularStats, statsParaIA } from './stats.js?v=dev';
+import { montarAmostra, filtrarPeriodo, idsDoPeriodo, idsDaAmostra } from './amostra.js?v=dev';
+import { desenharQuadro, FORMATOS } from './render.js?v=dev';
+import { exportarMP4, entregarArquivo, suportaExportacao } from './exportar.js?v=dev';
+import { iniciarLoja, abrirLoja, entrarPeloLink, medirCompras, PACOTES } from './loja.js?v=dev';
+import { tokenRobo, definirChaveRobo, aoFaltarChaveRobo } from './robo.js?v=dev';
+import { ocupar, etapa } from './botao.js?v=dev';
+import { guardarVideo, lerVideo, apagarVideo } from './guardar.js?v=dev';
+import { medir, etiqueta, iniciarMedicao, aoConsentir } from './medir.js?v=dev';
+import { lerConversaDoZip, MENSAGENS_ZIP } from './zip.js?v=dev';
 
 const $ = id => document.getElementById(id);
 // Identifica o aparelho para a regra de 1 prévia grátis (não é pessoal: é só um número aleatório).
@@ -50,7 +50,7 @@ async function ehZip(arquivo) {
 async function lerArquivo(arquivo) {
   if (await ehZip(arquivo)) {
     return lerConversaDoZip(arquivo, async () => {
-      if (!window.JSZip) await carregarScript('assets/vendor/jszip.min.js');
+      if (!window.JSZip) await carregarScript('assets/vendor/jszip.min.js?v=dev');
       return window.JSZip;
     });
   }
@@ -533,6 +533,10 @@ const ehAndroid = /Android/i.test(navigator.userAgent);
 const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 function marcarApp() { $('como').classList.add('com-app'); $('instalar').hidden = true; }
 if (instalado()) { marcarApp(); medir('app_open'); }
+// No Android o convite aparece sempre: o Chrome só libera o botão de instalar depois de a pessoa
+// mexer na página por um tempo, e outros navegadores (Samsung, Firefox) nunca liberam. Sem ele, o
+// botão mostra o caminho pelo menu do navegador.
+else if (ehAndroid) $('instalar').hidden = false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(e => registrarErro(e, 'sw'));
 let pedidoInstalar = null;
 window.addEventListener('beforeinstallprompt', e => {
@@ -541,7 +545,11 @@ window.addEventListener('beforeinstallprompt', e => {
   if (ehAndroid && !instalado()) { $('instalar').hidden = false; medir('pwa_install_shown'); }
 });
 $('instalar-app').addEventListener('click', async () => {
-  if (!pedidoInstalar) return;
+  if (!pedidoInstalar) {
+    $('instalar-manual').hidden = false;
+    medir('pwa_install_manual');
+    return;
+  }
   const p = pedidoInstalar; pedidoInstalar = null;
   p.prompt();
   const { outcome } = await p.userChoice.catch(() => ({ outcome: 'dismissed' }));

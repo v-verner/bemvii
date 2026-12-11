@@ -1,5 +1,5 @@
 // Escolhe o trecho da conversa que vai para a IA. Só esse trecho sai do aparelho.
-import { ehMensagemDeJogo } from './stats.js';
+import { ehMensagemDeJogo } from './stats.js?v=dev';
 
 // Nada disso entra na amostra, mesmo que o direcionamento peça.
 const SENSIVEL = [

@@ -9,7 +9,8 @@ ErrorDocument 404 /public/404.html
 # A página tem checkout: não pode ser aberta dentro de outro site, e o navegador não adivinha tipo de arquivo.
 <IfModule mod_headers.c>
     # O service worker e o manifesto precisam chegar sempre atualizados (nem o navegador nem a Cloudflare guardam).
-    <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+    # Páginas também: senão o celular fica dias com a versão antiga (JS e CSS têm ?v= que muda a cada deploy).
+    <FilesMatch "^(sw\.js|manifest\.webmanifest)$|\.(html|php)$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
     Header always set X-Frame-Options "DENY"
