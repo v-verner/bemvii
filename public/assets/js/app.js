@@ -267,8 +267,9 @@ $('passo-escolhas').addEventListener('submit', async e => {
   }
   avisarEscolhas('');
   // Quem já tem crédito vai direto para o vídeo com IA; quem não tem vê antes a prévia grátis.
+  // Pedido de "Gerar novo vídeo" também passa pela prévia: o crédito só sai quando a pessoa confirmar.
   estado.fixas = null;
-  if (estado.conta.saldo > 0) gerarVideo($('gerar'));
+  if (estado.conta.saldo > 0 && !estado.novoVideo) gerarVideo($('gerar'));
   else mostrarAmostraGratis();
 });
 
@@ -318,13 +319,15 @@ function soltarChaveGeracao() {
 
 // Vídeo com IA: gasta 1 crédito (sem saldo, abre a loja antes). bt é o botão que a pessoa tocou.
 async function gerarVideo(bt) {
+  const daAmostra = estado.modo === 'amostra' && !$('passo-previa').hidden;
   if (estado.conta.saldo < 1) {
     medir('unlock_click', { has_credit: 'nao' });
     const comprou = await abrirLoja({ origem: 'generate', motivo: 'Escolha um pacote para gerar a história completa de vocês.' });
     if (!comprou) return;
+  } else if (daAmostra && !(await confirmarCredito())) {
+    return; // crédito que já tinha: pergunta antes de gastar
   }
   const medidas = { ...escolhasMedidas(), paid: 'sim' }, comecou = performance.now();
-  const daAmostra = estado.modo === 'amostra' && !$('passo-previa').hidden;
   medir('generate_start', medidas);
   const soltar = ocupar(bt, 'Escrevendo o roteiro…');
   avisarPrevia('');
@@ -335,6 +338,8 @@ async function gerarVideo(bt) {
     const r = await pedirRoteiro({ ...corpoBase(), modo: 'video', fixas: estado.fixas || [], chave: chaveGeracao() });
     soltarChaveGeracao();
     estado.modo = 'video';
+    estado.novoVideo = false;
+    estado.salvo = false;
     estado.roteiro = idsDoPeriodo(r.cenas, estado.amostra.mapa);
     estado.videoId = r.video_id;
     estado.video = null;
@@ -514,6 +519,23 @@ $('voltar-escolhas').addEventListener('click', () => {
   $('passo-previa').hidden = true;
   // Prévia que voltou do aparelho depois de recarregar: a conversa inteira não está mais na memória, então ajustar pede o arquivo.
   $(estado.todas.length ? 'passo-escolhas' : 'passo-arquivo').hidden = false;
+});
+
+// Outro vídeo sem gastar crédito na hora: volta às escolhas (mesma conversa; "Voltar" troca o arquivo)
+// e passa pela prévia grátis. O vídeo atual só vive neste aparelho: se ainda não foi salvo, pede um segundo toque.
+$('novo-video').addEventListener('click', () => {
+  const bt = $('novo-video');
+  if (estado.conta.video?.pago && !estado.salvo && !bt.dataset.confirmar) {
+    bt.dataset.confirmar = '1';
+    bt.textContent = 'Este vídeo sai da tela. Já salvou? Toque de novo';
+    return;
+  }
+  medir('new_video_click', { saved: simNao(estado.salvo) });
+  estado.novoVideo = true;
+  atualizarBotoes();
+  $('passo-previa').hidden = true;
+  $(estado.todas.length ? 'passo-escolhas' : 'passo-arquivo').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // Aviso dentro do passo da prévia (troca de cena, crédito, vídeo), no lugar de janelas do navegador.
@@ -697,13 +719,17 @@ const PRECO_1 = 'R$ ' + PACOTES[0].valor.toFixed(2).replace('.', ',');
 // Rótulos que dependem do saldo: o botão do formulário e, com a prévia aberta, os de baixo dela.
 function atualizarBotoes() {
   const gerar = $('gerar');
-  if (!gerar.classList.contains('ocupado')) gerar.textContent = estado.conta.saldo > 0 ? 'Gerar vídeo · 1 crédito' : 'Ver prévia grátis';
+  if (!gerar.classList.contains('ocupado')) gerar.textContent = estado.conta.saldo > 0 && !estado.novoVideo ? 'Gerar vídeo · 1 crédito' : 'Ver prévia grátis';
   if (estado.roteiro) desenharRegras();
 }
 
 function desenharRegras() {
   const selo = $('selo-trocas');
   $('aviso-ia').hidden = estado.modo !== 'amostra';
+  const novo = $('novo-video');
+  novo.hidden = estado.modo === 'amostra';
+  delete novo.dataset.confirmar;
+  novo.textContent = 'Gerar novo vídeo';
   if (estado.modo === 'amostra') {
     selo.hidden = true;
     $('trocas-restantes').hidden = true;
@@ -740,7 +766,11 @@ const nomeArquivo = () => `bemvii-${estado.escolhas.tema}-${estado.escolhas.form
 
 // Para a medição: o perfil do H.264 em palavras (o código cru tem números demais) e como o vídeo foi salvo.
 const PERFIL_H264 = { 64: 'h264_high', '4d': 'h264_main', 42: 'h264_baseline' };
-const medirSalvo = r => { if (r !== 'cancelado') medir('video_saved', { method: r === 'compartilhado' ? 'share' : 'download' }); };
+const medirSalvo = r => {
+  if (r === 'cancelado') return;
+  estado.salvo = true;
+  medir('video_saved', { method: r === 'compartilhado' ? 'share' : 'download' });
+};
 
 // Pergunta na própria tela antes de gastar crédito que a pessoa já tinha. Resolve true se ela confirmar.
 function confirmarCredito() {

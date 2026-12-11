@@ -89,6 +89,7 @@ Desde 11/12/2026 toda geração com IA é paga: a conversão intermediária prin
 | `scene_swap_blocked` | Servidor recusou por limite | `catch` de `trocarCena()` com `codigo` = `trocas` | `paid` |
 | `scene_add` | Cena extra adicionada (até 2 por vídeo) | `adicionarCena()` | `scene_type`, `add_number` |
 | `preview_back` | Voltar para as escolhas | `#voltar-escolhas` | — |
+| `new_video_click` | Gerar novo vídeo depois de um vídeo pronto (volta às escolhas e passa pela prévia grátis) | `#novo-video` | `saved` (sim/não: se o vídeo atual já tinha sido salvo) |
 | `unlock_click` | Clique em Gerar a história completa sem saldo (abre a loja), ou em Liberar num vídeo antigo ainda não pago | `gerarVideo()` e clique de `#baixar` | `has_credit` (sim/não) |
 
 ### 3.4 Compra (eventos de comércio do GA4)
