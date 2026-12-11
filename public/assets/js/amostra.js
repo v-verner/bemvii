@@ -89,7 +89,9 @@ export function montarAmostra(mensagens, { tema = 'retrospectiva', limite = 4500
   }
 
   // 2. Divide o período em fatias de tempo e distribui o orçamento de caracteres.
-  const t0 = +mensagens[0].data, t1 = +mensagens[n - 1].data;
+  // Menor e maior horário, não a primeira e a última linha: o iPhone às vezes grava as falas fora de ordem.
+  let t0 = Infinity, t1 = -Infinity;
+  for (const m of mensagens) { const t = +m.data; if (t < t0) t0 = t; if (t > t1) t1 = t; }
   const passo = Math.max(1, (t1 - t0) / fatias);
   const grupos = Array.from({ length: fatias }, () => []);
   for (let i = 0; i < n; i++) grupos[Math.min(fatias - 1, Math.floor((+mensagens[i].data - t0) / passo))].push(i);

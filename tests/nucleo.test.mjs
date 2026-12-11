@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { parseConversa, participantes, nomeExibicao } from '../public/assets/js/parser.js';
 import { calcularStats, ehMensagemDeJogo } from '../public/assets/js/stats.js';
-import { montarAmostra, ehSensivel, enxugar, idsDoPeriodo, idsDaAmostra } from '../public/assets/js/amostra.js';
+import { montarAmostra, filtrarPeriodo, ehSensivel, enxugar, idsDoPeriodo, idsDaAmostra } from '../public/assets/js/amostra.js';
 
 for (const arq of ['casal-android.txt', 'casal-iphone.txt']) {
   const txt = readFileSync(new URL('./fixtures/' + arq, import.meta.url), 'utf8');
@@ -57,6 +57,18 @@ for (const arq of ['casal-android.txt', 'casal-iphone.txt']) {
   assert.deepEqual(ida[0].mensagens, [`m${mapa[3]}`, `m${mapa[4]}`, '99999']);
   assert.deepEqual(idsDaAmostra(ida, mapa)[0].mensagens, ['3', '4', '99999']);
   assert.deepEqual(idsDoPeriodo([{ mensagens: ['m12'] }], null)[0].mensagens, ['m12']); // prévia antiga, sem mapa
+}
+
+// iPhone grava segundos e às vezes fora de ordem (mensagem que chegou atrasada): o período pode
+// começar por uma fala com horário depois da seguinte. A amostra não pode quebrar por isso.
+{
+  let t = '[03/05/2026, 10:00:05] Ana: oi amor tudo bem com voce hoje\n[03/05/2026, 10:00:03] Bia: tudo sim e voce como esta\n';
+  for (let i = 0; i < 60; i++) t += `[0${4 + (i % 5)}/05/2026, 11:${String(i).padStart(2, '0')}:00] ${i % 2 ? 'Ana' : 'Bia'}: mensagem de teste numero ${i} bem legal\n`;
+  t += '[08/05/2026, 09:00:00] Ana: essa chegou atrasada e ficou no fim\n';
+  const periodo = filtrarPeriodo(parseConversa(t).mensagens, '2026-05-03', '2026-05-30');
+  assert.equal(periodo.length, 63);
+  const am = montarAmostra(periodo);
+  assert.ok(am.mapa.length > 30, 'amostra vazia com horários fora de ordem');
 }
 
 assert.equal(enxugar('kkkkkkkkkk nãooooo 😂😂😂 😂!!!!'), 'kk nãoo 😂!!');
