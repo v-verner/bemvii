@@ -8,7 +8,7 @@ Documento para o agente que vai aplicar as melhorias. Cada item diz o problema, 
 
 - PHP fino + JS puro, sem build. `public/` é a raiz servida; `.htaccess` da raiz bloqueia `.env`, `src/`, `vendor/`, `data/`, `tests/`.
 - Tudo da conversa acontece no navegador (`public/assets/js`): leitura do arquivo, números, amostra filtrada, prévia em canvas e MP4. Só a amostra (até 45 mil caracteres, em formato compacto) vai para `public/api/roteiro.php`, que chama a Anthropic e não guarda texto.
-- Regras comerciais em `src/Conta.php`: 1 prévia grátis por aparelho com 1 troca; 1 crédito libera o vídeo (3 trocas no total e download); vídeo novo depois da grátis já gasta 1 crédito.
+- Regras comerciais em `src/Conta.php`. Desde 11/12/2026: a prévia grátis é montada no aparelho, só com números, sem IA; cada vídeo com IA gasta 1 crédito ao ser gerado, com 5 trocas, até 2 cenas extras e download. Os cards de números da prévia entram iguais no vídeo pago.
 - Pagamento em `public/api/compra.php` + `src/Asaas.php`; webhook em `public/api/asaas.php`. Créditos são da conta (e-mail); o aparelho se liga à conta quando o pagamento confirma ou pelo link do e-mail.
 - Anti-robô (Turnstile) em `src/Robo.php` e `public/assets/js/robo.js`.
 - Banco: SQLite em `data/benvii.sqlite`.

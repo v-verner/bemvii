@@ -93,6 +93,9 @@ TXT;
     /** @return array{cenas: array, uso: array, tentativas: int} */
     public function gerar(array $p): array
     {
+        // Cards de números prontos (da prévia grátis): a IA escreve as outras cenas, e o código encaixa esses no meio.
+        $fixas = $p['modo'] === 'video' ? ($p['fixas'] ?? []) : [];
+        $p['numCenas'] -= count($fixas);
         $idsValidos = self::idsDaAmostra($p['amostra']);
         $pedido = $this->montarPedido($p);
         $mensagens = [['role' => 'user', 'content' => $pedido]];
@@ -131,7 +134,7 @@ TXT;
             unset($cena);
 
             $erros = self::validar($cenas, $p, $idsValidos);
-            if (!$erros) return ['cenas' => $cenas, 'uso' => $uso, 'tentativas' => $tentativa];
+            if (!$erros) return ['cenas' => self::intercalar($cenas, $fixas), 'uso' => $uso, 'tentativas' => $tentativa];
 
             // Uma segunda chance, dizendo o que quebrou.
             $mensagens[] = ['role' => 'assistant', 'content' => $texto];
@@ -161,7 +164,13 @@ TXT;
             . ":\n<conversa>\n{$p['amostra']}\n</conversa>";
         $base = '';
 
-        if ($p['modo'] === 'cena') {
+        if ($p['modo'] === 'extra') {
+            $atual = json_encode($p['roteiro'], JSON_UNESCAPED_UNICODE);
+            $i = (int) $p['indice'];
+            $base .= "Roteiro atual:\n{$atual}\n\nCrie 1 cena nova para entrar na posição {$i} (começando em 0), entre a cena que está nessa posição e a anterior. "
+                . 'Ela não pode ser abertura nem encerramento, não pode repetir mensagens já usadas no roteiro e deve trazer um momento que o vídeo ainda não mostra (de preferência uma conversa). '
+                . "Devolva \"cenas\" com exatamente 1 cena.\n";
+        } elseif ($p['modo'] === 'cena') {
             $atual = json_encode($p['roteiro'], JSON_UNESCAPED_UNICODE);
             $i = (int) $p['indice'];
             $tipo = $p['roteiro'][$i]['tipo'] ?? 'narracao';
@@ -170,13 +179,33 @@ TXT;
                 : 'A nova cena não pode ser abertura nem encerramento, e não pode repetir mensagens já usadas no roteiro.';
             $base .= "Roteiro atual:\n{$atual}\n\nTroque só a cena de índice {$i} (começando em 0) por uma alternativa diferente e melhor. {$regra} Devolva \"cenas\" com exatamente 1 cena.\n";
         } else {
-            $base .= "Número de cenas: exatamente {$p['numCenas']}.\n";
+            if (!empty($p['fixas'])) {
+                $prontas = implode(', ', array_map(fn($c) => "{$c['tipo']} ({$c['stat']})", $p['fixas']));
+                $base .= "O vídeo já tem estas cenas de números prontas, que entram entre as suas: {$prontas}. "
+                    . "Não repita esses números em outras cenas; você não precisa escrever cena de número, ranking ou emojis.\n";
+            }
+            $base .= "Número de cenas que você escreve: exatamente {$p['numCenas']}.\n";
         }
 
         return [
             ['type' => 'text', 'text' => $contexto, 'cacheControl' => ['type' => 'ephemeral']],
             ['type' => 'text', 'text' => $base],
         ];
+    }
+
+    /** Abertura, depois uma cena da IA e um card pronto, alternando; o encerramento fecha. */
+    public static function intercalar(array $cenas, array $fixas): array
+    {
+        if (!$fixas || count($cenas) < 2) return $cenas;
+        $fim = array_pop($cenas);
+        $out = [array_shift($cenas)];
+        foreach ($cenas as $i => $c) {
+            $out[] = $c;
+            if (isset($fixas[$i])) $out[] = $fixas[$i];
+        }
+        for ($i = count($cenas); $i < count($fixas); $i++) $out[] = $fixas[$i];
+        $out[] = $fim;
+        return $out;
     }
 
     public static function idsDaAmostra(string $amostra): array
@@ -189,24 +218,26 @@ TXT;
     public static function validar(array $cenas, array $p, array $ids): array
     {
         $erros = [];
-        $esperado = $p['modo'] === 'cena' ? 1 : (int) $p['numCenas'];
+        $umaCena = $p['modo'] !== 'video';
+        $esperado = $umaCena ? 1 : (int) $p['numCenas'];
         if (count($cenas) !== $esperado) $erros[] = "eram {$esperado} cenas, vieram " . count($cenas);
-        if ($p['modo'] !== 'cena' && $cenas) {
+        if (!$umaCena && $cenas) {
             if ($cenas[0]['tipo'] !== 'abertura') $erros[] = 'a primeira cena precisa ser abertura';
             if (end($cenas)['tipo'] !== 'encerramento') $erros[] = 'a última cena precisa ser encerramento';
         }
         $proibido = '/come[çc]ou|come[çc]o d[ao]|in[íi]cio|primeira (mensagem|conversa|vez que)|desde (o dia|que|janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)|h[áa] \w+ anos/iu';
         $limites = ['abertura' => 40, 'narracao' => 90, 'conversa' => 50, 'numero' => 60, 'ranking' => 60, 'emojis' => 60, 'encerramento' => 60];
         $usadas = [];
-        if ($p['modo'] === 'cena' && $cenas) {
+        if ($umaCena && $cenas) {
             // Na troca, a cena nova segue o lugar da antiga e não repete falas das outras cenas.
-            $antiga = $p['roteiro'][(int) $p['indice']]['tipo'] ?? '';
+            // Na cena extra, ela fica no meio do vídeo e não repete nenhuma fala.
+            $antiga = $p['modo'] === 'cena' ? ($p['roteiro'][(int) $p['indice']]['tipo'] ?? '') : '';
             $ponta = in_array($antiga, ['abertura', 'encerramento'], true);
             $novo = $cenas[0]['tipo'] ?? '';
             if ($ponta && $novo !== $antiga) $erros[] = "a cena nova precisa ser {$antiga}";
             if (!$ponta && in_array($novo, ['abertura', 'encerramento'], true)) $erros[] = 'a cena nova não pode ser abertura nem encerramento';
             foreach ($p['roteiro'] as $n => $c) {
-                if ($n !== (int) $p['indice']) foreach ((array) ($c['mensagens'] ?? []) as $mid) $usadas[$mid] = true;
+                if ($p['modo'] === 'extra' || $n !== (int) $p['indice']) foreach ((array) ($c['mensagens'] ?? []) as $mid) $usadas[$mid] = true;
             }
         }
         foreach ($cenas as $n => $c) {
@@ -233,7 +264,7 @@ TXT;
                 if ($c['tipo'] === 'numero' && in_array($s, ['quem_mais_falou', 'emojis_top'], true)) $erros[] = "{$rotulo}: use ranking ou emojis para {$s}";
             }
         }
-        if ($p['modo'] !== 'cena' && count(array_filter($cenas, fn($c) => $c['tipo'] === 'conversa')) < 2) $erros[] = 'faltam cenas de conversa (mínimo 2)';
+        if (!$umaCena && count(array_filter($cenas, fn($c) => $c['tipo'] === 'conversa')) < 2) $erros[] = 'faltam cenas de conversa (mínimo 2)';
         return $erros;
     }
 }

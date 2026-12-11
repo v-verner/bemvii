@@ -54,7 +54,7 @@ function db(): PDO
         ms INTEGER, tentativas INTEGER, ok INTEGER, erro TEXT)');
     // Colunas novas em bancos já criados.
     $cols = array_column($pdo->query('PRAGMA table_info(geracoes)')->fetchAll(PDO::FETCH_ASSOC), 'name');
-    foreach (['dispositivo' => 'TEXT', 'video_id' => 'INTEGER', 'gratis' => 'INTEGER'] as $c => $tipo) {
+    foreach (['dispositivo' => 'TEXT', 'video_id' => 'INTEGER', 'gratis' => 'INTEGER', 'chave' => 'TEXT'] as $c => $tipo) {
         if (!in_array($c, $cols, true)) $pdo->exec("ALTER TABLE geracoes ADD COLUMN {$c} {$tipo}");
     }
     // A tabela compras deixou de ser usada (os pedidos ficam em pedidos): sai dos bancos antigos, se estiver vazia.

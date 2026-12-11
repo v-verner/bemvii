@@ -19,9 +19,9 @@
 
 ## Preços
 
-- 1 prévia grátis por aparelho, com 1 troca de cena grátis.
-- 1 vídeo: R$ 14,90. 3 vídeos: R$ 29,90. 6 vídeos: R$ 44,90.
-- 1 crédito = download de 1 vídeo sem marca d'água + até 3 trocas de cena.
+- Prévia grátis: os números da conversa animados (com marca d'água), montados no próprio celular, sem IA.
+- 1 vídeo: R$ 6,90. 3 vídeos: R$ 14,90. 6 vídeos: R$ 24,90.
+- 1 crédito = 1 vídeo com IA, 5 trocas de cena, até 2 cenas extras e download sem marca d'água. Os cards de números da prévia entram iguais no vídeo.
 - Créditos não vencem e ficam associados ao e-mail da compra; para usar em outro celular, a pessoa pede um link por e-mail em "Já comprei".
 - Pagamento por Pix ou cartão de crédito à vista, processado pelo Asaas.
 
@@ -32,10 +32,10 @@
 
 ## Política de privacidade (resumo)
 
-Fonte: https://bemvii.com.br/privacidade.html (versão 1.0, vigente desde 10/12/2026).
+Fonte: https://bemvii.com.br/privacidade.html (versão 1.3, vigente desde 11/12/2026).
 
 - Controladora dos dados: VVerner Desenvolvimento Web (VVerner Tech Studio), CNPJ 33.791.192/0001-50, Canela (RS). Contato e encarregado de dados: contato@vverner.com.
-- A amostra filtrada da conversa vai para a Anthropic (IA Claude), nos Estados Unidos, só com o consentimento dado ao gerar a prévia. O filtro retira telefones, e-mails, CPF, CEP, endereços, valores, trechos sobre saúde e links. O bemvii não guarda a amostra.
+- A amostra filtrada da conversa vai para a Anthropic (IA Claude), nos Estados Unidos, só com o consentimento dado ao gerar o vídeo completo; a prévia grátis não envia nada. O filtro retira telefones, e-mails, CPF, CEP, endereços, valores, trechos sobre saúde e links. O bemvii não guarda a amostra.
 - No servidor ficam só: e-mail de quem compra, pedidos, saldo de créditos, um código aleatório do aparelho, hash do IP, métricas técnicas do uso da IA (sem conteúdo), registros de erro e links de entrada em hash.
 - Nome, CPF e dados do cartão são digitados no ambiente do Asaas e não ficam no bemvii.
 - Fornecedores: Anthropic (roteiro), Asaas (pagamento), Hostinger (hospedagem e e-mails), Cloudflare Turnstile (anti-robô) e, só com permissão, Google Analytics e Microsoft Clarity (medição).
@@ -45,11 +45,11 @@ Fonte: https://bemvii.com.br/privacidade.html (versão 1.0, vigente desde 10/12/
 
 ## Termos de uso (resumo)
 
-Fonte: https://bemvii.com.br/termos.html (versão 1.0, vigente desde 10/12/2026).
+Fonte: https://bemvii.com.br/termos.html (versão 1.1, vigente desde 11/12/2026).
 
 - Para usar é preciso ter 18 anos ou mais.
-- Cada aparelho tem 1 prévia grátis, com marca d'água e 1 troca de cena grátis. Depois dela, cada vídeo novo gasta 1 crédito.
-- 1 crédito = baixar 1 vídeo sem marca d'água e fazer até 3 trocas de cena nele. Pacotes: 1 vídeo R$ 14,90, 3 vídeos R$ 29,90, 6 vídeos R$ 44,90. Créditos não vencem, ficam presos ao e-mail da compra e não podem ser revendidos.
+- A prévia grátis mostra só os números da conversa, montada no aparelho, sem IA. Cada vídeo com IA gasta 1 crédito ao ser gerado; se a geração falhar, o crédito volta.
+- 1 crédito = 1 vídeo com IA, 5 trocas de cena, até 2 cenas extras e download sem marca d'água. Pacotes: 1 vídeo R$ 6,90, 3 vídeos R$ 14,90, 6 vídeos R$ 24,90. Créditos não vencem, ficam presos ao e-mail da compra e não podem ser revendidos.
 - Direito de arrependimento: até 7 dias após a compra, com devolução proporcional aos créditos não usados (art. 49 do CDC), pedido por contato@vverner.com.
 - Quem envia a conversa é responsável por ela: precisa participar da conversa, ter o direito de usá-la e respeitar a imagem e a privacidade das outras pessoas.
 - O roteiro é escrito por IA (Claude, da Anthropic) e pode errar; a pessoa deve conferir o vídeo antes de publicar.

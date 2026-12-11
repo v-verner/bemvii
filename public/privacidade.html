@@ -40,7 +40,7 @@
 <main class="legal">
   <h1>Política de privacidade</h1>
   <p class="sub">O que acontece com a sua conversa e com os seus dados no bemvii.</p>
-  <p class="vigencia">Versão 1.2 · vigente desde 11/12/2026</p>
+  <p class="vigencia">Versão 1.3 · vigente desde 11/12/2026</p>
 
   <article class="cartao">
 
@@ -93,7 +93,7 @@
       <li>links.</li>
     </ul>
     <p>A amostra filtrada vai por conexão criptografada (HTTPS) para a <strong>Anthropic</strong>, empresa dos Estados Unidos que fornece a IA Claude, só para escrever o roteiro. O bemvii repassa a amostra e devolve o roteiro, mas <strong>não guarda a amostra</strong> no servidor. Do uso da IA registramos apenas métricas técnicas, como quantidade de texto processado, custo e tempo de resposta, sem o conteúdo da conversa.</p>
-    <p>Esse envio só acontece com o seu <strong>consentimento</strong>, que você dá na tela ao tocar no botão que gera a prévia, onde o aviso aparece logo junto do botão. Se não quiser que nenhum trecho vá para a IA, basta não gerar o vídeo.</p>
+    <p>Esse envio só acontece com o seu <strong>consentimento</strong>, que você dá na tela ao tocar no botão que gera o vídeo com IA, onde o aviso aparece logo junto do botão. A prévia grátis, só com os números, é montada no seu aparelho e não envia nada. Se não quiser que nenhum trecho vá para a IA, basta não gerar o vídeo completo.</p>
     <h3>2.3 Dados de outras pessoas e dados sensíveis</h3>
     <p>Sendo franco: uma conversa tem sempre pelo menos mais uma pessoa, e pode falar de assuntos íntimos, como saúde, religião, política ou vida sexual, que a LGPD chama de <strong>dados sensíveis</strong> (art. 5º, II, e art. 11). Por isso:</p>
     <ul>
@@ -110,8 +110,8 @@
       <li><strong>E-mail</strong> de quem compra créditos. Ele identifica a sua conta: os créditos ficam presos a ele.</li>
       <li><strong>Pedidos</strong>: pacote, valor, forma de pagamento, situação do pagamento e o código do pedido no Asaas.</li>
       <li><strong>Saldo de créditos</strong> da conta.</li>
-      <li><strong>Identificador do aparelho</strong>: um código aleatório criado no seu navegador e guardado no armazenamento local (<code>localStorage</code>). Ele não tem o seu nome nem o seu número; serve para controlar a prévia grátis e as trocas de cena.</li>
-      <li><strong>Hash do endereço IP</strong>: uma versão embaralhada do IP, que não mostra o IP original, usada para limitar abusos (por exemplo, muitas prévias grátis seguidas).</li>
+      <li><strong>Identificador do aparelho</strong>: um código aleatório criado no seu navegador e guardado no armazenamento local (<code>localStorage</code>). Ele não tem o seu nome nem o seu número; serve para controlar os créditos, as trocas de cena e as cenas extras.</li>
+      <li><strong>Hash do endereço IP</strong>: uma versão embaralhada do IP, que não mostra o IP original, usada para limitar abusos (por exemplo, muitos pedidos seguidos à IA).</li>
       <li><strong>Métricas técnicas do uso da IA</strong>: quantidade de texto processado, custo e tempo, sem o conteúdo da conversa.</li>
       <li><strong>Registros de erros do navegador</strong>: a mensagem do erro e o identificador do navegador (user-agent), para corrigirmos falhas.</li>
       <li><strong>Links de entrada por e-mail</strong>: quando você pede para entrar na conta, mandamos um link. Guardamos só uma versão embaralhada (hash) do link, que expira em 30 minutos ou em 7 dias, conforme o tipo de link.</li>
@@ -126,7 +126,7 @@
           <tr><td data-r="Finalidade">Escrever o roteiro do vídeo com IA</td><td data-r="Dados">Amostra filtrada de trechos da conversa</td><td data-r="Base legal">Consentimento (art. 7º, I). Para eventuais dados sensíveis, consentimento específico e destacado (art. 11, I)</td></tr>
           <tr><td data-r="Finalidade">Vender e entregar créditos, liberar downloads e trocas de cena</td><td data-r="Dados">E-mail, pedidos, saldo de créditos, identificador do aparelho</td><td data-r="Base legal">Execução de contrato a seu pedido (art. 7º, V)</td></tr>
           <tr><td data-r="Finalidade">Mandar a confirmação de pagamento e o link de entrada</td><td data-r="Dados">E-mail, link de entrada (em hash)</td><td data-r="Base legal">Execução de contrato (art. 7º, V)</td></tr>
-          <tr><td data-r="Finalidade">Controlar a prévia grátis e evitar abuso e fraude</td><td data-r="Dados">Identificador do aparelho, hash do IP, sinais do Cloudflare Turnstile</td><td data-r="Base legal">Legítimo interesse (art. 7º, IX)</td></tr>
+          <tr><td data-r="Finalidade">Evitar abuso e fraude</td><td data-r="Dados">Identificador do aparelho, hash do IP, sinais do Cloudflare Turnstile</td><td data-r="Base legal">Legítimo interesse (art. 7º, IX)</td></tr>
           <tr><td data-r="Finalidade">Manter o serviço funcionando, corrigir erros e controlar o custo da IA</td><td data-r="Dados">Registros de erro, métricas técnicas da IA</td><td data-r="Base legal">Legítimo interesse (art. 7º, IX)</td></tr>
           <tr><td data-r="Finalidade">Guardar pedidos e registros exigidos por lei (fiscais e de acesso)</td><td data-r="Dados">Pedidos, registros de acesso</td><td data-r="Base legal">Obrigação legal (art. 7º, II; Marco Civil da Internet, art. 15)</td></tr>
           <tr><td data-r="Finalidade">Medir o uso do site e achar pontos de travamento</td><td data-r="Dados">Dados de navegação sem identificação direta: telas e botões usados, opções escolhidas, etapas da compra, tipo de aparelho e identificadores em cookies</td><td data-r="Base legal">Consentimento (art. 7º, I), dado no aviso de cookies e revogável a qualquer momento em “Preferências de cookies”</td></tr>
@@ -164,7 +164,8 @@
       <table>
         <thead><tr><th>Nome</th><th>De quem</th><th>Para que</th><th>Duração</th></tr></thead>
         <tbody>
-          <tr><td data-r="Nome"><code>benvii-dispositivo</code></td><td data-r="De quem">bemvii</td><td data-r="Para que">Código aleatório do aparelho, para controlar a prévia grátis e as trocas de cena</td><td data-r="Duração">Até você limpar os dados do site no navegador</td></tr>
+          <tr><td data-r="Nome"><code>benvii-dispositivo</code></td><td data-r="De quem">bemvii</td><td data-r="Para que">Código aleatório do aparelho, para controlar os créditos, as trocas de cena e as cenas extras</td><td data-r="Duração">Até você limpar os dados do site no navegador</td></tr>
+          <tr><td data-r="Nome"><code>benvii-geracao</code></td><td data-r="De quem">bemvii</td><td data-r="Para que">Código aleatório do pedido de vídeo em andamento, para não gastar outro crédito se a conexão cair no meio</td><td data-r="Duração">Até o vídeo chegar</td></tr>
           <tr><td data-r="Nome"><code>benvii-pedido</code></td><td data-r="De quem">bemvii</td><td data-r="Para que">Código do pedido que está esperando pagamento, para confirmar a compra se a página recarregar</td><td data-r="Duração">Até o pagamento ser confirmado ou cancelado; no máximo 24 horas de uso</td></tr>
           <tr><td data-r="Nome"><code>benvii</code> (IndexedDB)</td><td data-r="De quem">bemvii</td><td data-r="Para que">Prévia atual: roteiro, escolhas, números e o trecho da conversa usado no vídeo, para a prévia voltar se a página recarregar</td><td data-r="Duração">7 dias, ou até você escolher outro arquivo</td></tr>
           <tr><td data-r="Nome"><code>benvii-medicao</code></td><td data-r="De quem">bemvii</td><td data-r="Para que">Guarda a sua escolha no aviso de cookies (aceitar ou recusar)</td><td data-r="Duração">Até você mudar a escolha ou limpar os dados do site</td></tr>
@@ -232,7 +233,7 @@
 
     <h2 id="mudancas">12. Mudanças nesta política</h2>
     <p>Podemos atualizar esta política quando mudarmos o serviço ou os fornecedores. A versão e a data de vigência ficam no topo da página. Se a mudança for relevante, avisaremos no site e, para quem comprou, por e-mail; se ela depender de um novo consentimento, pediremos antes.</p>
-    <p><strong>Histórico</strong>: versão 1.0, de 10/12/2026: primeira versão. Versão 1.1, de 10/12/2026: inclusão dos cookies de medição (Google Analytics e Microsoft Clarity), ativados só com consentimento. Versão 1.2, de 11/12/2026: como funciona o recebimento da conversa pelo app instalado no Android.</p>
+    <p><strong>Histórico</strong>: versão 1.0, de 10/12/2026: primeira versão. Versão 1.1, de 10/12/2026: inclusão dos cookies de medição (Google Analytics e Microsoft Clarity), ativados só com consentimento. Versão 1.2, de 11/12/2026: como funciona o recebimento da conversa pelo app instalado no Android. Versão 1.3, de 11/12/2026: a prévia grátis passa a ser montada só no aparelho, sem enviar nada da conversa; a amostra vai para a IA só quando você gera o vídeo completo.</p>
 
     <h2 id="contato">13. Contato</h2>
     <p>VVerner Desenvolvimento Web · CNPJ 33.791.192/0001-50<br>

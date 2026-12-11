@@ -145,7 +145,7 @@ function avisarPagamento(PDO $db, int $pedidoId): void
         'destaque' => $cred,
         'paragrafos' => [
             "Recebemos seu pagamento de R$ {$valor}. " . ($n === 1 ? 'O crédito já está' : 'Os créditos já estão') . ' na conta deste e-mail.',
-            "Cada crédito libera um vídeo: download sem marca d'água e até 3 trocas de cena.",
+            "Cada crédito gera um vídeo com IA, com 5 trocas de cena, até 2 cenas extras e download sem marca d'água.",
             'Vai usar em outro celular? Toque no botão nele.',
         ],
         'botao' => ['Usar meus créditos', $link],

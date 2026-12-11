@@ -15,7 +15,7 @@ Ideias a avaliar:
 
 A marca virou **bemvii** em tudo que a pessoa vê (logo, títulos, páginas, og.png, marca d'água, nome do arquivo, e-mails, cobrança). Ficaram `benvii` de propósito, porque trocar quebraria o que já está gravado:
 
-- chaves do navegador `benvii-dispositivo`, `benvii-pedido`, `benvii-medicao`, `benvii-medicao-teste` e o IndexedDB `benvii` (trocar zera a prévia grátis registrada, os pedidos esperando pagamento e a escolha de cookies);
+- chaves do navegador `benvii-dispositivo`, `benvii-pedido`, `benvii-geracao`, `benvii-medicao`, `benvii-medicao-teste` e o IndexedDB `benvii` (trocar zera a prévia grátis registrada, os pedidos esperando pagamento e a escolha de cookies);
 - o valor padrão de `SAL_IP` (trocar muda todos os hashes de IP já guardados);
 - o banco `benvii.sqlite`, as cópias `benvii-AAAAMMDD.sqlite` e a chave de deploy `benvii_deploy`;
 - mensagens de log, a função `__benviiTurnstile` e o User-Agent `benvii/1.0` nas chamadas ao Asaas.
@@ -38,7 +38,7 @@ No `.env` da Hostinger:
 - `ASAAS_TELEFONE`: telefone real da empresa. O Asaas exige telefone do titular no cartão; usamos o da empresa, como o CEP e o número fixos.
 - `URL_BASE=https://bemvii.com.br` (os links dos e-mails usam isso).
 - `SMTP_HOST=smtp.hostinger.com`, `SMTP_USER`, `SMTP_PASS` e `EMAIL_DE` da caixa criada na Hostinger. Sem SMTP, os e-mails vão para `data/emails/`.
-- Tirar `MODO_TESTE` e pôr `PREVIAS_IP_DIA=3`.
+- Tirar `MODO_TESTE` (o limite de prévias por IP não existe mais: a prévia grátis não passa pelo servidor).
 - `SAL_IP` com um valor aleatório próprio (o hash de IP usa isso) e `LIMITE_GERACOES_DIA` pelo orçamento (teto de gerações por dia, cada vídeo custa perto de US$ 0,13; no local está 500). `TENTATIVAS_HORA` é opcional (padrão 15 por aparelho).
 - Não subir a pasta `data/` local: criar vazia no servidor.
 - Com `URL_BASE=https://bemvii.com.br`, a API responde 503 enquanto `MODO_TESTE=1` estiver ligado ou faltar `TURNSTILE_SECRET`, `ASAAS_WEBHOOK_TOKEN`, `SAL_IP` ou `SMTP_HOST` (`src/checagem.php`). O log diz o que falta.

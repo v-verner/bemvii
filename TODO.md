@@ -14,7 +14,7 @@ Ordem de trabalho. Marque `[x]` ao terminar. Detalhes de cada item em `BACKLOG.m
   - [ ] `ANTHROPIC_API_KEY`, `CLAUDE_MODEL`, `CLAUDE_EFFORT=low`
   - [ ] `URL_BASE=https://bemvii.com.br`
   - [ ] `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_DE`
-  - [ ] `SAL_IP` (aleatório novo), `PREVIAS_IP_DIA=3`, `LIMITE_GERACOES_DIA` (sugestão: 100)
+  - [ ] `SAL_IP` (aleatório novo), `TROCAS_POR_VIDEO=5`, `CENAS_EXTRAS=2`, `LIMITE_GERACOES_DIA` (sugestão: 100)
   - [ ] `ADMIN_SENHA_HASH` do painel (ver item 4)
 - [ ] Cron diário de `src/limpeza.php`
 - [ ] Cloudflare na frente do domínio
@@ -31,8 +31,8 @@ Ordem de trabalho. Marque `[x]` ao terminar. Detalhes de cada item em `BACKLOG.m
 - [ ] Senha do painel: gerar o hash com `php src/admin-senha.php` e pôr em `ADMIN_SENHA_HASH`
 
 ## 5. Testes no ar (dinheiro de verdade, valor baixo)
-- [ ] Prévia grátis no iPhone e no Android
-- [ ] Pix de R$ 14,90: crédito entra, e-mail de compra chega (caixa de entrada, não spam)
+- [ ] Prévia grátis (números) e vídeo pago no iPhone e no Android
+- [ ] Pix de R$ 6,90: crédito entra, e-mail de compra chega (caixa de entrada, não spam)
 - [ ] Cartão de verdade: aprova e credita
 - [ ] Fechar a aba antes de pagar o Pix e voltar: crédito aparece
 - [ ] "Já comprei" em outro celular: e-mail de login chega e o link entra

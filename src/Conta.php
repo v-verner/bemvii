@@ -2,16 +2,17 @@
 declare(strict_types=1);
 
 // Regras comerciais, num lugar só:
-// - quem chega tem 1 prévia grátis e 1 troca de cena grátis nela;
-// - 1 crédito libera um vídeo: até 3 trocas de cena no total e o download;
-// - cada vídeo novo depois da prévia grátis já sai pagando 1 crédito, com as 3 trocas liberadas.
+// - a prévia grátis é montada no aparelho, só com os números da conversa: não passa pelo servidor nem gasta IA;
+// - cada vídeo com IA gasta 1 crédito ao ser gerado, com até 5 trocas de cena, até 2 cenas extras e o download;
+// - vídeos gerados de graça antes dessa regra (11/12/2026) ainda podem ser liberados com 1 crédito.
+// Trocas e cenas extras: TROCAS_POR_VIDEO e CENAS_EXTRAS no .env.
 // Os créditos são do e-mail da compra (tabela contas). Um aparelho sem compra guarda créditos só de teste.
 final class Conta
 {
     public const PACOTES = [
-        1 => ['creditos' => 1, 'valor' => 14.90, 'nome' => '1 vídeo'],
-        3 => ['creditos' => 3, 'valor' => 29.90, 'nome' => '3 vídeos'],
-        6 => ['creditos' => 6, 'valor' => 44.90, 'nome' => '6 vídeos'],
+        1 => ['creditos' => 1, 'valor' => 6.90, 'nome' => '1 vídeo'],
+        3 => ['creditos' => 3, 'valor' => 14.90, 'nome' => '3 vídeos'],
+        6 => ['creditos' => 6, 'valor' => 24.90, 'nome' => '6 vídeos'],
     ];
 
     // Um pedido em andamento (ok ainda vazio) conta como usado por 3 minutos: dois pedidos ao mesmo tempo não ganham em dobro.
@@ -89,14 +90,6 @@ final class Conta
         return (int) $q->fetchColumn();
     }
 
-    public function previaGratisDisponivel(): bool
-    {
-        // Conta os vídeos que nasceram grátis, mesmo que depois tenham sido pagos.
-        $q = $this->db->prepare("SELECT COUNT(*) FROM geracoes WHERE modo = 'video' AND " . self::VALE . " AND gratis = 1 AND dispositivo = ?");
-        $q->execute([$this->dispositivo]);
-        return (int) $q->fetchColumn() < (int) cfg('PREVIAS_GRATIS', '1');
-    }
-
     public function videoPago(int $videoId): bool
     {
         $q = $this->db->prepare('SELECT COUNT(*) FROM creditos WHERE video_id = ? AND delta < 0');
@@ -120,8 +113,23 @@ final class Conta
 
     public function limiteTrocas(int $videoId): int
     {
-        return $this->videoPago($videoId) ? (int) cfg('TROCAS_POR_VIDEO', '3') : (int) cfg('TROCAS_GRATIS', '1');
+        return $this->videoPago($videoId) ? self::trocasPorVideo() : 0;
     }
+
+    public function extrasUsadas(int $videoId): int
+    {
+        $q = $this->db->prepare("SELECT COUNT(*) FROM geracoes WHERE modo = 'extra' AND " . self::VALE . " AND video_id = ?");
+        $q->execute([$videoId]);
+        return (int) $q->fetchColumn();
+    }
+
+    public function limiteExtras(int $videoId): int
+    {
+        return $this->videoPago($videoId) ? self::cenasExtras() : 0;
+    }
+
+    public static function trocasPorVideo(): int { return (int) cfg('TROCAS_POR_VIDEO', '5'); }
+    public static function cenasExtras(): int { return (int) cfg('CENAS_EXTRAS', '2'); }
 
     /** Gasta 1 crédito num vídeo. Devolve false se não houver saldo. Idempotente por vídeo. */
     public function gastarNoVideo(int $videoId): bool
@@ -140,6 +148,23 @@ final class Conta
             if ($fora) self::soltar($this->db, false);
             throw $e;
         }
+    }
+
+    /**
+     * Devolve créditos presos: vídeos deste aparelho cuja geração falhou ou morreu no meio
+     * (linha sem resultado há mais de 10 minutos; o pedido mais longo dura uns 3).
+     */
+    public function devolverPresos(): void
+    {
+        $this->db->prepare("DELETE FROM creditos WHERE delta < 0 AND motivo = 'video' AND dispositivo = ? AND video_id IN (
+            SELECT id FROM geracoes WHERE modo = 'video' AND dispositivo = ? AND (ok = 0 OR (ok IS NULL AND ts < datetime('now', '-10 minutes'))))")
+            ->execute([$this->dispositivo, $this->dispositivo]);
+    }
+
+    /** Passa o crédito de um vídeo para outro (vídeo refeito porque o primeiro não chegou ao aparelho). */
+    public function moverCredito(int $de, int $para): void
+    {
+        $this->db->prepare("UPDATE creditos SET video_id = ? WHERE video_id = ? AND delta < 0 AND motivo = 'video'")->execute([$para, $de]);
     }
 
     /** Devolve o crédito de um vídeo que não chegou a ser gerado. */
@@ -199,12 +224,15 @@ final class Conta
 
     public function estado(?int $videoId = null): array
     {
-        $e = ['saldo' => $this->saldo(), 'previa_gratis' => $this->previaGratisDisponivel(), 'email' => self::mascarar($this->email()), 'a_medir' => $this->aMedir()];
+        $this->devolverPresos();
+        $e = ['saldo' => $this->saldo(), 'email' => self::mascarar($this->email()), 'a_medir' => $this->aMedir()];
         if ($videoId && $this->videoEhMeu($videoId)) {
             $e['video'] = [
                 'pago' => $this->videoPago($videoId),
                 'trocas_usadas' => $this->trocasUsadas($videoId),
                 'trocas_limite' => $this->limiteTrocas($videoId),
+                'extras_usadas' => $this->extrasUsadas($videoId),
+                'extras_limite' => $this->limiteExtras($videoId),
             ];
         }
         return $e;

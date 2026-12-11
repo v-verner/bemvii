@@ -4,9 +4,9 @@ import { tokenRobo } from './robo.js?v=dev';
 import { ocupar, etapa } from './botao.js?v=dev';
 import { medir, etiqueta } from './medir.js?v=dev';
 export const PACOTES = [
-  { id: 1, creditos: 1, valor: 14.90, nome: '1 vídeo' },
-  { id: 3, creditos: 3, valor: 29.90, nome: '3 vídeos', selo: 'mais pedido' },
-  { id: 6, creditos: 6, valor: 44.90, nome: '6 vídeos', selo: 'melhor preço' },
+  { id: 1, creditos: 1, valor: 6.90, nome: '1 vídeo' },
+  { id: 3, creditos: 3, valor: 14.90, nome: '3 vídeos', selo: 'mais pedido' },
+  { id: 6, creditos: 6, valor: 24.90, nome: '6 vídeos', selo: 'melhor preço' },
 ];
 const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 // Pacote no formato dos eventos de comércio do GA4.

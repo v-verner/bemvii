@@ -4,14 +4,14 @@ import { montarAmostra, filtrarPeriodo, idsDoPeriodo, idsDaAmostra } from './amo
 import { desenharQuadro, FORMATOS } from './render.js?v=dev';
 import { exportarMP4, entregarArquivo, suportaExportacao } from './exportar.js?v=dev';
 import { iniciarLoja, abrirLoja, entrarPeloLink, medirCompras, PACOTES } from './loja.js?v=dev';
-import { tokenRobo, definirChaveRobo, aoFaltarChaveRobo } from './robo.js?v=dev';
-import { ocupar, etapa } from './botao.js?v=dev';
+import { definirChaveRobo, aoFaltarChaveRobo } from './robo.js?v=dev';
+import { ocupar } from './botao.js?v=dev';
 import { guardarVideo, lerVideo, apagarVideo } from './guardar.js?v=dev';
 import { medir, etiqueta, iniciarMedicao, aoConsentir } from './medir.js?v=dev';
 import { lerConversaDoZip, MENSAGENS_ZIP } from './zip.js?v=dev';
 
 const $ = id => document.getElementById(id);
-// Identifica o aparelho para a regra de 1 prévia grátis (não é pessoal: é só um número aleatório).
+// Identifica o aparelho para os créditos e as trocas de cena (não é pessoal: é só um número aleatório).
 // Navegador com armazenamento bloqueado (modo privado, cookies desligados): segue com um número só desta visita.
 const DISPOSITIVO = (() => {
   try { const salvo = localStorage.getItem('benvii-dispositivo'); if (salvo) return salvo; } catch { /* bloqueado */ }
@@ -27,6 +27,8 @@ const estado = {
   escolhas: { tema: 'retrospectiva', tom: 'emocionante', formato: 'story', duracao: 20 },
   periodo: [], amostra: null, stats: null,
   roteiro: null, trocas: 0, tocando: true, t0: 0, pausaEm: 0,
+  // 'amostra': prévia grátis montada aqui, só com números (sem IA). 'video': roteiro da IA, pago com 1 crédito.
+  modo: 'amostra',
 };
 
 // ---------- passo 1: arquivo ----------
@@ -179,7 +181,7 @@ const CAMPO_MEDIDO = { tema: 'theme', tom: 'tone', formato: 'format', duracao: '
 const simNao = v => (v ? 'sim' : 'nao');
 const escolhasMedidas = () => ({
   theme: estado.escolhas.tema, tone: estado.escolhas.tom, format: estado.escolhas.formato, duration: estado.escolhas.duracao,
-  has_direction: simNao($('direcionamento').value.trim()), paid: simNao(!estado.conta.previa_gratis),
+  has_direction: simNao($('direcionamento').value.trim()), paid: simNao(estado.conta.saldo > 0),
 });
 
 document.querySelectorAll('.chips').forEach(grupo => {
@@ -258,34 +260,99 @@ $('passo-escolhas').addEventListener('submit', async e => {
     return;
   }
   avisarEscolhas('');
-  const medidas = escolhasMedidas(), comecou = performance.now();
-  medir('generate_start', medidas);
+  // Quem já tem crédito vai direto para o vídeo com IA; quem não tem vê antes a prévia grátis.
+  estado.fixas = null;
+  if (estado.conta.saldo > 0) gerarVideo($('gerar'));
+  else mostrarAmostraGratis();
+});
 
-  const soltarGerar = ocupar($('gerar'), 'Verificando…');
+// Prévia grátis: montada aqui no aparelho, só com os números da conversa. Não vai nada ao servidor nem gasta IA.
+// Os cards de números dela entram iguais no vídeo pago (o servidor encaixa entre as cenas da IA), para o
+// vídeo final não quebrar o que a pessoa já viu. Abertura e encerramento são só a moldura da amostra.
+// 6 cards: 2 de números; 8 cards: 3. Sobra lugar para abertura, encerramento e pelo menos 2 conversas.
+function cenasDeNumeros() {
+  const c = (tipo, stat) => ({ tipo, texto: '', mensagens: [], stat });
+  const lista = [c('numero', 'total_mensagens'), c('ranking', 'quem_mais_falou')];
+  if ((CARDS[estado.escolhas.duracao] || 6) >= 8) lista.push(estado.stats.emojis_top.valor.length ? c('emojis', 'emojis_top') : c('numero', 'dia_recorde'));
+  return lista;
+}
+
+function mostrarAmostraGratis() {
+  estado.modo = 'amostra';
+  estado.fixas = cenasDeNumeros();
+  estado.roteiro = [
+    { tipo: 'abertura', texto: 'Vocês em números', mensagens: [], stat: '' },
+    ...estado.fixas.map(c => ({ ...c })),
+    { tipo: 'encerramento', texto: 'A história de vocês vem aí', mensagens: [], stat: '' },
+  ];
+  estado.videoId = null;
+  estado.conta.video = null;
+  estado.video = null;
   document.querySelector('.palco').classList.add('com-previa');
   window.scrollTo({ top: 0, behavior: 'smooth' }); // no celular, a prévia fica no topo
+  mostrarPrevia();
+  medir('teaser_view', escolhasMedidas());
+  etiqueta('etapa', 'previa');
+  guardarAtual(); // fica no aparelho: pagar o Pix no app do banco costuma recarregar a página
+}
+
+// Chave do pedido de vídeo: fica guardada até a resposta chegar. Se a conexão cair no meio,
+// o toque seguinte manda a mesma chave e o servidor refaz o vídeo sem cobrar outro crédito.
+function chaveGeracao() {
+  try {
+    let c = localStorage.getItem('benvii-geracao');
+    if (!c) { c = (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now() + String(Math.random()).slice(2)).replace(/[^a-z0-9]/gi, ''); localStorage.setItem('benvii-geracao', c); }
+    return c;
+  } catch { return (estado.chaveGeracao ||= String(Math.random()).slice(2) + Date.now() + String(Math.random()).slice(2)); }
+}
+function soltarChaveGeracao() {
+  try { localStorage.removeItem('benvii-geracao'); } catch { /* bloqueado */ }
+  estado.chaveGeracao = null;
+}
+
+// Vídeo com IA: gasta 1 crédito (sem saldo, abre a loja antes). bt é o botão que a pessoa tocou.
+async function gerarVideo(bt) {
+  if (estado.conta.saldo < 1) {
+    medir('unlock_click', { has_credit: 'nao' });
+    const comprou = await abrirLoja({ origem: 'generate', motivo: 'Escolha um pacote para gerar a história completa de vocês.' });
+    if (!comprou) return;
+  }
+  const medidas = { ...escolhasMedidas(), paid: 'sim' }, comecou = performance.now();
+  const daAmostra = estado.modo === 'amostra' && !$('passo-previa').hidden;
+  medir('generate_start', medidas);
+  const soltar = ocupar(bt, 'Escrevendo o roteiro…');
+  avisarPrevia('');
+  document.querySelector('.palco').classList.add('com-previa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
   mostrarEstado('Escrevendo o roteiro de vocês… uns 20 segundos', true);
   try {
-    const robo = await tokenRobo('previa');
-    etapa($('gerar'), 'Escrevendo o roteiro…');
-    const r = await pedirRoteiro({ ...corpoBase(), modo: 'video', robo });
+    const r = await pedirRoteiro({ ...corpoBase(), modo: 'video', fixas: estado.fixas || [], chave: chaveGeracao() });
+    soltarChaveGeracao();
+    estado.modo = 'video';
     estado.roteiro = idsDoPeriodo(r.cenas, estado.amostra.mapa);
     estado.videoId = r.video_id;
+    estado.video = null;
     atualizarConta(r);
     mostrarPrevia();
     medir('generate_success', { ...medidas, seconds: Math.round((performance.now() - comecou) / 1000) });
-    etiqueta('etapa', 'previa');
+    medir('credit_used', { balance_after: estado.conta.saldo });
+    etiqueta('etapa', 'video');
     guardarAtual();
   } catch (err) {
-    medir('generate_error', { code: ['sem_credito', 'limite', 'robo', 'falha'].includes(err.codigo) ? err.codigo : err.codigo ? 'falha' : 'rede' });
+    medir('generate_error', { code: ['sem_credito', 'limite', 'falha'].includes(err.codigo) ? err.codigo : err.codigo ? 'falha' : 'rede' });
     if (err.conta) atualizarConta(err.conta); else registrarErro(err, 'gerar');
-    mostrarEstado(err.message || 'Algo deu errado. Tente de novo.', false);
-    // Sem crédito para um vídeo novo: a loja abre ali mesmo; comprando, é só tocar em Gerar de novo.
-    if (err.codigo === 'sem_credito') abrirLoja({ origem: 'no_credit', motivo: 'Você já usou sua prévia grátis. Cada vídeo novo usa 1 crédito, com 3 trocas incluídas.' });
+    // A chave do pedido só sai quando o vídeo chega: se o servidor gerou e a resposta se perdeu
+    // (conexão caiu), o próximo toque manda a mesma chave e não cobra de novo.
+    const msg = err.codigo ? (err.message || 'Algo deu errado. Tente de novo.')
+      : 'Não deu para receber o vídeo (a conexão pode ter caído). Toque de novo: seu crédito não é cobrado outra vez.';
+    // Na prévia grátis, o aviso fica embaixo e a amostra continua tocando.
+    if (daAmostra) { $('estado').hidden = true; avisarPrevia(msg); } else mostrarEstado(msg, false);
+    if (err.codigo === 'sem_credito') abrirLoja({ origem: 'no_credit', motivo: msg });
   } finally {
-    soltarGerar(estado.conta.previa_gratis ? 'Gerar prévia grátis' : 'Gerar vídeo · 1 crédito');
+    soltar();
+    atualizarBotoes();
   }
-});
+}
 
 // ---------- passo 3: prévia ----------
 
@@ -327,15 +394,43 @@ function desenharLista() {
     li.addEventListener('click', () => irParaCena(i));
     li.append(num, desc);
     const v = estado.conta.video;
-    if (v && v.trocas_usadas < v.trocas_limite) {
+    if (estado.modo === 'video' && v && v.trocas_usadas < v.trocas_limite) {
       const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = 'Trocar';
       bt.addEventListener('click', ev => { ev.stopPropagation(); trocarCena(i, bt); });
       li.append(bt);
     }
     ol.append(li);
   });
+  const v = estado.conta.video;
+  const extras = estado.modo === 'video' && v ? Math.max(0, (v.extras_limite || 0) - (v.extras_usadas || 0)) : 0;
+  const add = $('adicionar-cena');
+  add.hidden = !extras;
+  add.textContent = `+ Adicionar uma cena (${extras === 1 ? 'resta 1' : `restam ${extras}`})`;
   desenharRegras();
 }
+
+// Cena extra: a IA escreve uma cena nova, que entra antes do encerramento.
+async function adicionarCena() {
+  const bt = $('adicionar-cena');
+  const soltarAdd = ocupar(bt, 'Escrevendo a cena nova…');
+  avisarPrevia('');
+  const pos = estado.roteiro.length - 1;
+  try {
+    const r = await pedirRoteiro({ ...corpoBase(), modo: 'extra', indice: pos, roteiro: idsDaAmostra(estado.roteiro, estado.amostra.mapa), video_id: estado.videoId });
+    estado.roteiro.splice(pos, 0, idsDoPeriodo(r.cenas, estado.amostra.mapa)[0]);
+    atualizarConta(r);
+    soltarAdd();
+    desenharLista();
+    irParaCena(pos);
+    medir('scene_add', { scene_type: r.cenas[0].tipo, add_number: estado.conta.video?.extras_usadas ?? 0 });
+    guardarAtual();
+  } catch (err) {
+    soltarAdd();
+    if (err.conta) { atualizarConta(err.conta); desenharLista(); }
+    avisarPrevia(err.message || 'Não conseguimos adicionar a cena. Tente de novo.');
+  }
+}
+$('adicionar-cena').addEventListener('click', adicionarCena);
 
 async function trocarCena(i, bt) {
   const soltarTroca = ocupar(bt, 'Trocando a cena…');
@@ -357,7 +452,9 @@ async function trocarCena(i, bt) {
   }
 }
 
-function duracaoCena() { return estado.escolhas.duracao / estado.roteiro.length; }
+// Cada card dura o mesmo que na duração escolhida (20 s / 6 ou 30 s / 8): cena extra deixa o vídeo mais longo.
+function duracaoTotal() { return estado.roteiro.length * estado.escolhas.duracao / (CARDS[estado.escolhas.duracao] || 6); }
+function duracaoCena() { return duracaoTotal() / estado.roteiro.length; }
 function irParaCena(i) { estado.t0 = performance.now() - i * duracaoCena() * 1000; estado.pausaEm = i * duracaoCena(); if (!estado.tocando) quadro(); }
 
 function mostrarPrevia() {
@@ -369,6 +466,11 @@ function mostrarPrevia() {
   $('play').hidden = false;
   $('passo-escolhas').hidden = true;
   $('passo-previa').hidden = false;
+  const amostra = estado.modo === 'amostra';
+  $('titulo-previa').textContent = amostra ? 'Sua prévia grátis' : 'Seu vídeo';
+  $('lead-previa').textContent = amostra
+    ? 'Uma amostra com os números de vocês. Eles entram no vídeo completo, junto com as falas que a IA escolhe e o roteiro que ela escreve.'
+    : 'Toque numa cena para ver. Não curtiu? Troque só ela.';
   desenharLista();
   estado.t0 = performance.now();
   estado.tocando = true;
@@ -379,7 +481,7 @@ let ultimaCena = -1;
 function quadro() {
   estado.loop = null;
   if (!estado.roteiro) return;
-  const dur = estado.escolhas.duracao;
+  const dur = duracaoTotal();
   const t = estado.tocando ? ((performance.now() - estado.t0) / 1000) % dur : estado.pausaEm;
   const [W, H] = FORMATOS[estado.escolhas.formato];
   const i = desenharQuadro(ctx, { W, H, roteiro: estado.roteiro, dados: dadosRender(), tema: estado.escolhas.tema, duracao: dur, t, previa: true });
@@ -392,7 +494,7 @@ function quadro() {
 
 $('play').addEventListener('click', () => {
   if (estado.tocando) {
-    estado.pausaEm = ((performance.now() - estado.t0) / 1000) % estado.escolhas.duracao;
+    estado.pausaEm = ((performance.now() - estado.t0) / 1000) % duracaoTotal();
     estado.tocando = false; $('play').textContent = '▶'; $('play').setAttribute('aria-label', 'Tocar');
   } else {
     estado.t0 = performance.now() - estado.pausaEm * 1000;
@@ -428,6 +530,7 @@ function guardarAtual() {
   }
   guardarVideo({
     roteiro: estado.roteiro, escolhas: { ...estado.escolhas }, videoId: estado.videoId, stats: estado.stats,
+    modo: estado.modo, fixas: estado.fixas || null,
     amostra: estado.amostra.texto, mapa: estado.amostra.mapa || null, mensagens, pessoas: estado.pessoas, nomes: estado.nomes,
     direcionamento: $('direcionamento').value,
   });
@@ -435,7 +538,9 @@ function guardarAtual() {
 
 async function restaurarVideo() {
   const v = await lerVideo();
-  if (!v || !Array.isArray(v.roteiro) || !v.roteiro.length || !v.videoId || !v.stats || !v.mensagens) return false;
+  // A prévia grátis também volta (sem número de vídeo): quem saiu para pagar o Pix retoma de onde parou.
+  const amostra = v?.modo === 'amostra';
+  if (!v || !Array.isArray(v.roteiro) || !v.roteiro.length || (!v.videoId && !amostra) || !v.stats || !v.mensagens) return false;
   Object.assign(estado.escolhas, v.escolhas);
   estado.pessoas = v.pessoas || [];
   estado.nomes = v.nomes || {};
@@ -444,7 +549,9 @@ async function restaurarVideo() {
   for (const [i, m] of Object.entries(v.mensagens)) estado.periodo[+i] = m;
   estado.amostra = { texto: v.amostra || '', ids: new Set(Object.keys(v.mensagens).map(Number)), mapa: v.mapa || null };
   estado.roteiro = v.roteiro;
-  estado.videoId = v.videoId;
+  estado.videoId = v.videoId || null;
+  estado.modo = amostra ? 'amostra' : 'video';
+  estado.fixas = v.fixas || null;
   $('direcionamento').value = v.direcionamento || '';
   document.querySelectorAll('.chips').forEach(g => g.querySelectorAll('button').forEach(b =>
     b.setAttribute('aria-pressed', String(b.dataset.v === String(estado.escolhas[g.dataset.campo])))));
@@ -459,19 +566,17 @@ document.fonts?.load('800 40px "Baloo 2"');
 document.fonts?.load('700 20px Nunito');
 
 // ---------- créditos ----------
-// Regras (o servidor é quem decide; aqui só mostramos):
-// prévia grátis com 1 troca grátis; 1 crédito libera o vídeo (3 trocas no total e o download);
-// vídeo novo depois da prévia grátis já sai usando 1 crédito, com as trocas liberadas.
-estado.conta = { saldo: 0, previa_gratis: true };
+// Regras (o servidor é quem decide; aqui só mostramos): a prévia grátis é só números, montada aqui;
+// cada vídeo com IA gasta 1 crédito e vem com 5 trocas, até 2 cenas extras e o download.
+estado.conta = { saldo: 0 };
 
 function atualizarConta(j) {
   definirChaveRobo(j.robo);
-  estado.conta = { saldo: j.saldo, previa_gratis: j.previa_gratis, email: j.email, video: j.video || estado.conta.video };
+  estado.conta = { saldo: j.saldo, email: j.email, video: j.video || estado.conta.video };
   const chip = $('conta-chip');
   chip.textContent = j.email ? `${j.saldo} ${j.saldo === 1 ? 'crédito' : 'créditos'}` : 'Já comprei';
   chip.classList.toggle('com-saldo', !!j.email);
-  if (estado.roteiro) desenharRegras();
-  $('gerar').textContent = estado.conta.previa_gratis ? 'Gerar prévia grátis' : 'Gerar vídeo · 1 crédito';
+  atualizarBotoes();
   // Compras pagas e ainda não medidas (inclusive as confirmadas com a aba fechada): um purchase por pedido.
   medirCompras(j.a_medir);
 }
@@ -581,22 +686,41 @@ function avisoTopo(texto) {
 // Preço do menor pacote, mostrado no botão.
 const PRECO_1 = 'R$ ' + PACOTES[0].valor.toFixed(2).replace('.', ',');
 
+// Rótulos que dependem do saldo: o botão do formulário e, com a prévia aberta, os de baixo dela.
+function atualizarBotoes() {
+  const gerar = $('gerar');
+  if (!gerar.classList.contains('ocupado')) gerar.textContent = estado.conta.saldo > 0 ? 'Gerar vídeo · 1 crédito' : 'Ver prévia grátis';
+  if (estado.roteiro) desenharRegras();
+}
+
 function desenharRegras() {
-  const v = estado.conta.video || { pago: false, trocas_usadas: 0, trocas_limite: 1 };
-  const resta = Math.max(0, v.trocas_limite - v.trocas_usadas);
   const selo = $('selo-trocas');
+  $('aviso-ia').hidden = estado.modo !== 'amostra';
+  if (estado.modo === 'amostra') {
+    selo.hidden = true;
+    $('trocas-restantes').hidden = true;
+    if (!botaoBaixar.classList.contains('ocupado')) {
+      botaoBaixar.textContent = `Gerar vídeo · ${estado.conta.saldo > 0 ? "1 crédito" : PRECO_1}`;
+    }
+    $('sub-baixar').textContent = 'O vídeo completo, com as falas de vocês: 5 trocas de cena, até 2 cenas extras e download sem marca d’água.';
+    botaoBaixar.disabled = botaoBaixar.classList.contains('ocupado');
+    botaoBaixar.title = '';
+    return;
+  }
+  const v = estado.conta.video || { pago: false, trocas_usadas: 0, trocas_limite: 0 };
+  const resta = Math.max(0, v.trocas_limite - v.trocas_usadas);
   selo.hidden = !resta;
-  selo.textContent = v.pago ? `${resta} ${resta === 1 ? 'troca' : 'trocas'}` : '1 troca grátis';
+  selo.textContent = `${resta} ${resta === 1 ? 'troca' : 'trocas'}`;
   $('trocas-restantes').textContent = v.pago
     ? (resta ? '' : 'As trocas deste vídeo acabaram.')
-    : (resta ? '' : 'A troca grátis já foi. Liberando o vídeo, você ganha mais trocas.');
+    : 'Libere o vídeo para trocar cenas e baixar.';
   $('trocas-restantes').hidden = !$('trocas-restantes').textContent;
   // Durante liberar/gerar, o botão mostra a etapa: não volta para o rótulo parado no meio.
   if ((!estado.video || estado.video.chave !== chaveVideo()) && !botaoBaixar.classList.contains('ocupado')) {
     botaoBaixar.textContent = v.pago ? 'Baixar vídeo'
       : estado.conta.saldo > 0 ? `Liberar · 1 crédito` : `Liberar · ${PRECO_1}`;
   }
-  $('sub-baixar').textContent = v.pago ? 'Sem marca d’água, pronto para o Instagram.' : 'Sem marca d’água + 3 trocas de cena';
+  $('sub-baixar').textContent = v.pago ? 'Sem marca d’água, pronto para o Instagram.' : 'Sem marca d’água + 5 trocas de cena';
   botaoBaixar.disabled = !suportaExportacao();
   botaoBaixar.title = suportaExportacao() ? '' : 'Este navegador não gera vídeo. Tente no Chrome ou no Safari atualizado.';
 }
@@ -613,7 +737,7 @@ const medirSalvo = r => { if (r !== 'cancelado') medir('video_saved', { method: 
 // Pergunta na própria tela antes de gastar crédito que a pessoa já tinha. Resolve true se ela confirmar.
 function confirmarCredito() {
   const caixa = $('confirmar-credito');
-  $('confirmar-credito-texto').textContent = `${estado.conta.saldo === 1 ? 'Usar seu crédito' : `Usar 1 dos seus ${estado.conta.saldo} créditos`} neste vídeo? Libera o download e até 3 trocas de cena.`;
+  $('confirmar-credito-texto').textContent = `${estado.conta.saldo === 1 ? 'Usar seu crédito' : `Usar 1 dos seus ${estado.conta.saldo} créditos`} neste vídeo? Libera o download, 5 trocas e até 2 cenas extras.`;
   caixa.hidden = false;
   caixa.scrollIntoView({ behavior: 'smooth', block: 'center' });
   $('confirmar-credito-sim').focus();
@@ -640,6 +764,7 @@ async function abrirCompra() {
 }
 
 botaoBaixar.addEventListener('click', async () => {
+  if (estado.modo === 'amostra') { gerarVideo(botaoBaixar); return; }
   // O vídeo já está pronto: este toque é o gesto que o celular exige para abrir "Salvar vídeo".
   if (estado.video && estado.video.chave === chaveVideo()) {
     const r = await entregarArquivo(estado.video.blob, nomeArquivo());
@@ -658,10 +783,10 @@ botaoBaixar.addEventListener('click', async () => {
     }
     exportando = true;
     botaoBaixar.textContent = 'Preparando o vídeo…';
-    medir('export_start', { format: estado.escolhas.formato, duration: estado.escolhas.duracao });
+    medir('export_start', { format: estado.escolhas.formato, duration: Math.round(duracaoTotal()) });
     const r = await exportarMP4({
       roteiro: estado.roteiro, dados: dadosRender(), tema: estado.escolhas.tema,
-      formato: estado.escolhas.formato, duracao: estado.escolhas.duracao, previa: false,
+      formato: estado.escolhas.formato, duracao: duracaoTotal(), previa: false,
       aoProgredir: p => { botaoBaixar.textContent = `Gerando vídeo… ${Math.round(p * 100)}%`; },
     });
     estado.video = { ...r, chave: chaveVideo() };

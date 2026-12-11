@@ -23,15 +23,15 @@ A página é uma só (`public/index.html`). As "telas" são blocos que aparecem 
 | 3 | Instruções de exportação | Abas Android/iPhone | `#como`, `mostrarSO()` em `app.js` | Troca de aba |
 | 4 | Envio do arquivo | Seletor ou arrastar | `receberArquivo()` em `app.js` | Arquivo lido ou erro |
 | 5 | Escolhas | Tema, tom, ajustes, pedido livre | `#passo-escolhas`, `.chips` | Clique em Gerar |
-| 6 | Geração | "Escrevendo o roteiro…" | envio de `#passo-escolhas` em `app.js` | Prévia pronta, erro, limite ou sem crédito |
-| 7 | Prévia | Vídeo tocando, lista de cenas | `mostrarPrevia()`, `trocarCena()` | Troca de cena, clique em Liberar |
+| 6 | Prévia grátis | Cards de números, montados no aparelho (sem IA) | `mostrarAmostraGratis()` em `app.js` | Clique em "Gerar a história completa" |
+| 7 | Geração paga | Loja (sem saldo), depois "Escrevendo o roteiro…" | `gerarVideo()` em `app.js` | Vídeo pronto, erro ou sem crédito |
 | 8 | Loja: pacotes | 3 pacotes | `abrirLoja()`, `desenharPacotes()` em `loja.js` | Pacote escolhido |
 | 9 | Loja: dados | Nome, e-mail, CPF, Pix ou cartão | `pagar()` em `loja.js` | Envio aceito ou erro de campo |
 | 10 | Loja: Pix | QR e código | tela `pix`, `copiarPix()`, `vigiar()` | Código copiado, pagamento confirmado |
 | 11 | Pagamento confirmado | "Pronto!" | `concluir()` em `loja.js` | Compra |
-| 12 | Liberar e baixar | Barra de progresso, "Salvar vídeo" | `abrirCompra()` e clique de `#baixar` em `app.js` | Vídeo gerado, vídeo salvo |
+| 12 | Ajustar e baixar | Trocas, cenas extras, barra de progresso, "Salvar vídeo" | `trocarCena()`, `adicionarCena()` e clique de `#baixar` em `app.js` | Vídeo gerado, vídeo salvo |
 | 13 | Volta | "Já comprei", link do e-mail | tela `entrar`, `entrarPeloLink()` | Link pedido, entrada feita |
-| 14 | Segundo vídeo | Gerar com crédito | mesmo envio do passo 6, com `previa_gratis` falso | Vídeo pago gerado |
+| 14 | Segundo vídeo | Gerar com crédito | envio de `#passo-escolhas` com saldo: vai direto a `gerarVideo()`, sem a prévia grátis | Vídeo pago gerado |
 
 Pontos onde se espera perder gente (olhar primeiro no funil e nas gravações):
 
@@ -74,11 +74,12 @@ Regra para todos: os parâmetros são só opções fixas e números. Nunca nome,
 | `app_open` | Site aberto como app instalado | carregamento, `display-mode: standalone` | — |
 | `share_error` | Compartilhou pelo app mas o arquivo não chegou | `receberCompartilhado()` | `reason`: `no_worker`, `empty`, `error`, `lost` |
 | `options_changed` | Clique em chip | ouvinte de `.chips` | `field`, `value` |
-| `generate_start` | Clique em Gerar, depois das validações | envio de `#passo-escolhas` | `theme`, `tone`, `format`, `duration`, `has_direction` (sim/não), `paid` (sim/não) |
-| `generate_success` | Prévia pronta | depois de `mostrarPrevia()` | os mesmos + `seconds` (inteiro) |
+| `teaser_view` | Prévia grátis (só números) aberta | `mostrarAmostraGratis()` | os mesmos de `generate_start` |
+| `generate_start` | Geração do vídeo com IA começou (crédito garantido) | `gerarVideo()` | `theme`, `tone`, `format`, `duration`, `has_direction` (sim/não), `paid` (sim/não) |
+| `generate_success` | Vídeo com IA pronto (1 crédito gasto) | depois de `mostrarPrevia()` em `gerarVideo()` | os mesmos + `seconds` (inteiro) |
 | `generate_error` | Erro na geração | `catch` | `code`: `sem_credito`, `limite`, `robo`, `falha`, `rede` |
 
-`generate_success` com `paid` = não é a conversão intermediária principal ("fez a prévia grátis").
+Desde 11/12/2026 toda geração com IA é paga: a conversão intermediária principal passou a ser `teaser_view` ("viu a prévia grátis"), e `generate_success` vem depois da compra.
 
 ### 3.3 Prévia
 
@@ -86,8 +87,9 @@ Regra para todos: os parâmetros são só opções fixas e números. Nunca nome,
 |---|---|---|---|
 | `scene_swap` | Troca de cena concluída | `trocarCena()` | `scene_type`, `swap_number`, `paid` |
 | `scene_swap_blocked` | Servidor recusou por limite | `catch` de `trocarCena()` com `codigo` = `trocas` | `paid` |
+| `scene_add` | Cena extra adicionada (até 2 por vídeo) | `adicionarCena()` | `scene_type`, `add_number` |
 | `preview_back` | Voltar para as escolhas | `#voltar-escolhas` | — |
-| `unlock_click` | Clique em Liberar/Baixar com vídeo ainda não pago | clique de `#baixar`, antes de `abrirCompra()` | `has_credit` (sim/não) |
+| `unlock_click` | Clique em Gerar a história completa sem saldo (abre a loja), ou em Liberar num vídeo antigo ainda não pago | `gerarVideo()` e clique de `#baixar` | `has_credit` (sim/não) |
 
 ### 3.4 Compra (eventos de comércio do GA4)
 
@@ -123,7 +125,7 @@ Marcar como evento-chave: `purchase`, `generate_success`, `video_saved`.
 
 ### 3.7 Funis para montar no GA4 (Explorar → Funil)
 
-1. Produto: `page_view` → `file_selected` → `file_parsed` → `generate_start` → `generate_success` → `unlock_click` → `purchase` → `video_saved`.
+1. Produto: `page_view` → `file_selected` → `file_parsed` → `teaser_view` → `unlock_click` → `purchase` → `generate_success` → `video_saved`.
 2. Checkout: `view_item_list` → `select_item` → `begin_checkout` → `add_payment_info` → `purchase`, quebrado por `payment_type` e por aparelho.
 3. Arquivo: `file_picker_open` → `file_selected` → `file_parsed`, quebrado por `os`. Muito `file_picker_cancel` = a pessoa não acha o arquivo (problema de onde salvar); muito `file_error` com `wrong_type` ou `zip_*` = escolheu o arquivo errado ou ele não abriu. Quem chega sem `file_picker_open` nem `file_selected` desistiu antes, no WhatsApp.
 4. App (Android): `pwa_install_shown` → `pwa_install_choice` (`accepted`) → `pwa_installed` → `file_selected` com `via` = `share`.
