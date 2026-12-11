@@ -27,8 +27,8 @@
 
 ## Como exportar a conversa do WhatsApp
 
-- Android: abrir a conversa › três pontinhos › Mais › Exportar conversa › Sem mídia › salvar no Drive ou em Arquivos.
-- iPhone: abrir a conversa › tocar no nome no topo › Exportar conversa › Sem mídia › Salvar em Arquivos.
+- Android: abrir a conversa › três pontinhos › Mais › Exportar conversa › Sem mídia › Drive. No bemvii, Escolher a conversa exportada › menu ☰ › Drive. Com o bemvii instalado (PWA), basta tocar em bemvii no menu de compartilhar.
+- iPhone: abrir a conversa › tocar no nome no topo › Exportar conversa › Sem mídia › Salvar em Arquivos › No Meu iPhone. No bemvii, o arquivo aparece em Recentes. Exportação com mídia também funciona.
 
 ## Política de privacidade (resumo)
 

@@ -65,6 +65,27 @@ function carregarScript(src) {
   });
 }
 
+// Tipos que a pessoa às vezes escolhe por engano: mensagem que diz o que fazer.
+const TIPO_ERRADO = [
+  [/^image\/|\.(jpe?g|png|heic|webp|gif)$/i, 'Isso é uma foto.'],
+  [/^video\/|\.(mp4|mov)$/i, 'Isso é um vídeo.'],
+  [/^audio\/|\.(opus|ogg|m4a|mp3)$/i, 'Isso é um áudio.'],
+  [/pdf$/i, 'Isso é um PDF.'],
+];
+function tipoErrado(arquivo) {
+  const achado = TIPO_ERRADO.find(([re]) => re.test(arquivo.type) || re.test(arquivo.name));
+  return achado ? achado[1] : '';
+}
+
+// Várias de uma vez (o .zip e as fotos, por exemplo): fica com o .zip ou .txt; entre eles, o maior.
+async function escolherArquivo(lista) {
+  const arquivos = [...lista];
+  if (arquivos.length < 2) return arquivos[0];
+  const candidatos = [];
+  for (const a of arquivos) if (/\.(zip|txt)$/i.test(a.name) || await ehZip(a)) candidatos.push(a);
+  return (candidatos.length ? candidatos : arquivos).sort((a, b) => b.size - a.size)[0];
+}
+
 async function receberArquivo(arquivo, via) {
   const erro = $('erro-arquivo');
   erro.hidden = true;
@@ -72,8 +93,11 @@ async function receberArquivo(arquivo, via) {
   soltarEl.classList.add('lendo'); soltarEl.setAttribute('aria-busy', 'true');
   titulo.textContent = 'Lendo a conversa…';
   try {
-    medir('file_selected', { file_kind: (await ehZip(arquivo)) ? 'zip' : 'txt', via });
+    const zip = await ehZip(arquivo);
+    const errado = zip ? '' : tipoErrado(arquivo);
+    medir('file_selected', { file_kind: zip ? 'zip' : errado ? 'other' : 'txt', via });
     etiqueta('etapa', 'arquivo');
+    if (errado) throw Object.assign(new Error(`${errado} A conversa é um arquivo .zip ou .txt que o WhatsApp cria em Exportar conversa. Veja o passo a passo logo abaixo.`), { motivo: 'wrong_type' });
     const texto = await lerArquivo(arquivo);
     const { mensagens, formato } = parseConversa(texto);
     if (mensagens.length < 30) throw Object.assign(new Error('Não reconhecemos esse arquivo como uma conversa exportada do WhatsApp, ou ela é curta demais.'), { motivo: 'not_whatsapp' });
@@ -99,11 +123,19 @@ async function receberArquivo(arquivo, via) {
   }
 }
 
-$('arquivo').addEventListener('change', e => e.target.files[0] && receberArquivo(e.target.files[0], 'picker'));
+// Medição do funil do arquivo: abriu o seletor, desistiu nele, ou escolheu.
+let seletorAberto = false;
+$('arquivo').addEventListener('click', () => { seletorAberto = true; medir('file_picker_open', { os: /iPhone|iPad/i.test(navigator.userAgent) ? 'iphone' : /Android/i.test(navigator.userAgent) ? 'android' : 'computador' }); });
+$('arquivo').addEventListener('cancel', () => { if (seletorAberto) medir('file_picker_cancel'); seletorAberto = false; });
+$('arquivo').addEventListener('change', async e => {
+  seletorAberto = false;
+  if (e.target.files.length) receberArquivo(await escolherArquivo(e.target.files), 'picker');
+  e.target.value = ''; // escolher o mesmo arquivo de novo também dispara
+});
 const soltar = $('soltar');
 ['dragenter', 'dragover'].forEach(ev => soltar.addEventListener(ev, e => { e.preventDefault(); soltar.classList.add('sobre'); }));
 ['dragleave', 'drop'].forEach(ev => soltar.addEventListener(ev, () => soltar.classList.remove('sobre')));
-soltar.addEventListener('drop', e => { e.preventDefault(); e.dataTransfer.files[0] && receberArquivo(e.dataTransfer.files[0], 'drop'); });
+soltar.addEventListener('drop', async e => { e.preventDefault(); if (e.dataTransfer.files.length) receberArquivo(await escolherArquivo(e.dataTransfer.files), 'drop'); });
 
 // ---------- passo 2: escolhas ----------
 
@@ -196,7 +228,7 @@ function avisarEscolhas(texto, alvo) {
 // Abas Android/iPhone das instruções: abre na do aparelho da pessoa.
 function mostrarSO(so) {
   document.querySelectorAll('#como .abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.so === so)));
-  document.querySelectorAll('#como ol').forEach(ol => { ol.hidden = ol.dataset.so !== so; });
+  document.querySelectorAll('#como ol[data-so], #como .dica-como[data-so]').forEach(el => { el.hidden = el.dataset.so !== so; });
 }
 document.querySelectorAll('#como .abas button').forEach(b => b.addEventListener('click', () => { mostrarSO(b.dataset.so); medir('export_help_tab', { os: b.dataset.so }); etiqueta('so_ajuda', b.dataset.so); }));
 mostrarSO(/iPhone|iPad/i.test(navigator.userAgent) ? 'iphone' : 'android');
@@ -460,7 +492,8 @@ aoFaltarChaveRobo(() => chamarConta({}));
 $('conta-chip').addEventListener('click', () => abrirLoja({ origem: 'chip', tela: estado.conta.email ? 'pacotes' : 'entrar' }));
 // Primeiro a prévia guardada no aparelho (se houver), depois o saldo e as regras desse vídeo no servidor.
 // A medição só liga depois que entrarPeloLink() tirou o token da URL.
-restaurarVideo().catch(() => false).then(() => entrarPeloLink()).then(msg => {
+// Conversa compartilhada pelo app instalado vem antes: ela substitui a prévia guardada.
+receberCompartilhado().catch(() => false).then(veio => veio || restaurarVideo().catch(() => false)).then(() => entrarPeloLink()).then(msg => {
   iniciarMedicao();
   if (msg) avisoTopo(msg);
   return chamarConta({ video_id: estado.videoId });
@@ -468,6 +501,54 @@ restaurarVideo().catch(() => false).then(() => entrarPeloLink()).then(msg => {
 
 // Quem aceita a medição depois de comprar: busca o estado de novo para medir a compra que ficou esperando.
 aoConsentir(() => chamarConta({ video_id: estado.videoId }).catch(() => {}));
+
+// ---------- app instalado (PWA, Android) ----------
+// O bemvii pode ser instalado; aí aparece no menu de compartilhar do WhatsApp ao exportar a conversa.
+// O arquivo compartilhado é recebido pelo service worker (sw.js), no aparelho, e lido aqui.
+async function receberCompartilhado() {
+  // (dentro da função: ela roda antes desta parte do arquivo ser avaliada)
+  const COMPARTILHADO = { vazio: 'empty', erro: 'error', 'sem-app': 'no_worker' };
+  const sinal = new URLSearchParams(location.search).get('compartilhado');
+  if (!sinal) return false;
+  history.replaceState(null, '', location.pathname);
+  let arquivo = null;
+  if (sinal === '1' && 'caches' in window) {
+    const caixa = await caches.open('bemvii-compartilhado');
+    const r = await caixa.match('/_compartilhado');
+    await caixa.delete('/_compartilhado'); // não fica nada guardado depois de lido
+    if (r) arquivo = new File([await r.blob()], decodeURIComponent(r.headers.get('X-Nome') || 'conversa'), { type: r.headers.get('Content-Type') || '' });
+  }
+  if (!arquivo) {
+    medir('share_error', { reason: COMPARTILHADO[sinal] || 'lost' });
+    const erro = $('erro-arquivo');
+    erro.textContent = 'Não deu para receber a conversa pelo app. Toque em “Escolher a conversa exportada” e escolha o arquivo.';
+    erro.hidden = false;
+    return false;
+  }
+  await receberArquivo(arquivo, 'share');
+  return true;
+}
+
+const ehAndroid = /Android/i.test(navigator.userAgent);
+const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function marcarApp() { $('como').classList.add('com-app'); $('instalar').hidden = true; }
+if (instalado()) { marcarApp(); medir('app_open'); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(e => registrarErro(e, 'sw'));
+let pedidoInstalar = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); // o convite aparece no nosso cartão, junto do passo a passo
+  pedidoInstalar = e;
+  if (ehAndroid && !instalado()) { $('instalar').hidden = false; medir('pwa_install_shown'); }
+});
+$('instalar-app').addEventListener('click', async () => {
+  if (!pedidoInstalar) return;
+  const p = pedidoInstalar; pedidoInstalar = null;
+  p.prompt();
+  const { outcome } = await p.userChoice.catch(() => ({ outcome: 'dismissed' }));
+  medir('pwa_install_choice', { outcome: outcome === 'accepted' ? 'accepted' : 'dismissed' });
+  if (outcome !== 'accepted') $('instalar').hidden = true;
+});
+window.addEventListener('appinstalled', () => { marcarApp(); medir('pwa_installed'); avisoTopo('Pronto! Agora o bemvii aparece quando você exportar a conversa no WhatsApp.'); });
 
 function avisoTopo(texto) {
   const el = document.createElement('p');

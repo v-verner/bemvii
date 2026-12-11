@@ -321,3 +321,11 @@ button.ocupado::before{content:"";display:inline-block;width:.9em;height:.9em;ma
 .soltar.lendo{cursor:progress;opacity:.85}
 .soltar.lendo strong::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;vertical-align:.02em;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:girar .8s linear infinite}
 @media(prefers-reduced-motion:reduce){button.ocupado::before,.soltar.lendo strong::before{animation:none;border-right-color:currentColor;opacity:.5}}
+
+/* App instalado (Android): o passo do Drive dá lugar ao "toque em bemvii". */
+.como .so-app{display:none}
+.como.com-app .so-app{display:list-item}
+.como.com-app .sem-app{display:none}
+.instalar{margin:0 0 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff4c2;font-size:15px}
+.instalar p{margin:0 0 10px}
+.instalar button{min-height:44px;width:100%}

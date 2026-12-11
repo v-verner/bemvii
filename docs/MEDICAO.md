@@ -62,9 +62,16 @@ Regra para todos: os parâmetros são só opções fixas e números. Nunca nome,
 | Evento | Quando | Onde ligar | Parâmetros |
 |---|---|---|---|
 | `export_help_tab` | Troca de aba Android/iPhone | `mostrarSO()` (só no clique, não na abertura) | `os` |
-| `file_selected` | Arquivo escolhido ou solto | início de `receberArquivo()` | `file_kind`: `zip` ou `txt`; `via`: `picker` ou `drop` |
+| `file_picker_open` | Toque no botão que abre o seletor de arquivo | clique em `#arquivo` | `os`: `android`, `iphone` ou `computador` |
+| `file_picker_cancel` | Fechou o seletor sem escolher | evento `cancel` de `#arquivo` (Chrome 113+, Safari 16.4+) | — |
+| `file_selected` | Arquivo escolhido, solto ou compartilhado | início de `receberArquivo()` | `file_kind`: `zip`, `txt` ou `other` (foto, vídeo, áudio, PDF); `via`: `picker`, `drop` ou `share` |
 | `file_parsed` | Conversa lida | depois de `mostrarEscolhas()` | `messages_bucket` (`<500`, `500-2k`, `2k-10k`, `10k+`), `people`: `2` ou `3+`, `chat_format`: `android` ou `iphone` |
-| `file_error` | Falha na leitura | `catch` de `receberArquivo()` | `reason`: `not_whatsapp`, `zip_no_txt`, `zip_load`, `other` |
+| `file_error` | Falha na leitura | `catch` de `receberArquivo()` | `reason`: `wrong_type`, `not_whatsapp`, `zip_no_txt`, `zip_load`, `other` |
+| `pwa_install_shown` | Cartão "Instalar o bemvii" apareceu (só Chrome Android) | `beforeinstallprompt` | — |
+| `pwa_install_choice` | Respondeu ao convite de instalar | depois de `prompt()` | `outcome`: `accepted` ou `dismissed` |
+| `pwa_installed` | App instalado | `appinstalled` | — |
+| `app_open` | Site aberto como app instalado | carregamento, `display-mode: standalone` | — |
+| `share_error` | Compartilhou pelo app mas o arquivo não chegou | `receberCompartilhado()` | `reason`: `no_worker`, `empty`, `error`, `lost` |
 | `options_changed` | Clique em chip | ouvinte de `.chips` | `field`, `value` |
 | `generate_start` | Clique em Gerar, depois das validações | envio de `#passo-escolhas` | `theme`, `tone`, `format`, `duration`, `has_direction` (sim/não), `paid` (sim/não) |
 | `generate_success` | Prévia pronta | depois de `mostrarPrevia()` | os mesmos + `seconds` (inteiro) |
@@ -117,7 +124,8 @@ Marcar como evento-chave: `purchase`, `generate_success`, `video_saved`.
 
 1. Produto: `page_view` → `file_selected` → `file_parsed` → `generate_start` → `generate_success` → `unlock_click` → `purchase` → `video_saved`.
 2. Checkout: `view_item_list` → `select_item` → `begin_checkout` → `add_payment_info` → `purchase`, quebrado por `payment_type` e por aparelho.
-3. Arquivo: `export_help_tab` → `file_selected` → `file_parsed`, quebrado por sistema operacional.
+3. Arquivo: `file_picker_open` → `file_selected` → `file_parsed`, quebrado por `os`. Muito `file_picker_cancel` = a pessoa não acha o arquivo (problema de onde salvar); muito `file_error` com `wrong_type` ou `zip_*` = escolheu o arquivo errado ou ele não abriu. Quem chega sem `file_picker_open` nem `file_selected` desistiu antes, no WhatsApp.
+4. App (Android): `pwa_install_shown` → `pwa_install_choice` (`accepted`) → `pwa_installed` → `file_selected` com `via` = `share`.
 
 Dimensões personalizadas (escopo de evento) a criar no GA4: `theme`, `tone`, `format`, `duration`, `paid`, `payment_type`, `code`, `reason`, `field`, `trigger`, `last_screen`, `os`, `people`, `messages_bucket`, `section`.
 
