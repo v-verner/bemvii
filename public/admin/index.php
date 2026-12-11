@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Painel da bemvii: vendas, uso da IA e funil, só leitura.
+// Painel da bemvii: vendas, uso e custo da IA (tudo pago desde 11/12/2026), só leitura.
 // Senha única: o hash fica em ADMIN_SENHA_HASH no .env (gerar com `php src/admin-senha.php`). Sem ele, o painel fica fechado.
 require __DIR__ . '/../../src/bootstrap.php';
 require __DIR__ . '/../../src/Conta.php';
@@ -117,40 +117,51 @@ $fat = (float) $um("SELECT COALESCE(SUM(valor),0) FROM pedidos WHERE status = 'p
 $pagos = (int) $um("SELECT COUNT(*) FROM pedidos WHERE status = 'pago' AND pago_em >= {$desde}");
 $credVend = (int) $um("SELECT COALESCE(SUM(creditos),0) FROM pedidos WHERE status = 'pago' AND pago_em >= {$desde}");
 $credUsados = (int) $um("SELECT COUNT(*) FROM creditos WHERE motivo = 'video' AND delta < 0 AND ts >= {$desde}");
-$previas = (int) $um("SELECT COUNT(*) FROM geracoes WHERE modo = 'video' AND ok = 1 AND gratis = 1 AND ts >= {$desde}");
-$videosPagos = (int) $um("SELECT COUNT(*) FROM geracoes WHERE modo = 'video' AND ok = 1 AND gratis = 0 AND ts >= {$desde}");
+
+// Modelo atual (desde 11/12/2026): a prévia grátis é montada no aparelho, sem IA e sem passar pelo servidor.
+// Toda geração com IA é paga: 'video' (gratis = 0) gasta 1 crédito; 'cena' (trocas) e 'extra' (cenas extras) vêm com o vídeo pago.
+// Linhas 'video' com gratis = 1 (prévia grátis com IA) ou gratis nulo (antes dos créditos) são só histórico e ficam fora das métricas.
+$PAGA = "(modo IN ('cena','extra') OR (modo = 'video' AND gratis = 0))";
+$HIST = "(modo = 'video' AND COALESCE(gratis, 1) = 1)";
+$videosPagos = (int) $um("SELECT COUNT(*) FROM geracoes WHERE modo = 'video' AND gratis = 0 AND ok = 1 AND ts >= {$desde}");
 $trocas = (int) $um("SELECT COUNT(*) FROM geracoes WHERE modo = 'cena' AND ok = 1 AND ts >= {$desde}");
-$falhas = (int) $um("SELECT COUNT(*) FROM geracoes WHERE ok = 0 AND ts >= {$desde}");
-$custo = (float) $um("SELECT COALESCE(SUM(custo_usd),0) FROM geracoes WHERE ts >= {$desde}");
+$extras = (int) $um("SELECT COUNT(*) FROM geracoes WHERE modo = 'extra' AND ok = 1 AND ts >= {$desde}");
+$falhas = (int) $um("SELECT COUNT(*) FROM geracoes WHERE {$PAGA} AND ok = 0 AND ts >= {$desde}");
+$tentativas = (int) $um("SELECT COUNT(*) FROM geracoes WHERE {$PAGA} AND ok IS NOT NULL AND ts >= {$desde}");
+$custo = (float) $um("SELECT COALESCE(SUM(custo_usd),0) FROM geracoes WHERE {$PAGA} AND ts >= {$desde}");
+$hist = $db->query("SELECT COUNT(*) n, COALESCE(SUM(custo_usd),0) c FROM geracoes WHERE {$HIST} AND ts >= {$desde}")->fetch(PDO::FETCH_ASSOC);
 $pendentes = (int) $um("SELECT COUNT(*) FROM pedidos WHERE status IN ('pendente','criando','incerto') AND ts >= {$desde}");
 $criados = (int) $um("SELECT COUNT(*) FROM pedidos WHERE asaas_id IS NOT NULL AND ts >= {$desde}");
-$aparPrevia = (int) $um("SELECT COUNT(DISTINCT dispositivo) FROM geracoes WHERE modo = 'video' AND ok = 1 AND gratis = 1 AND ts >= {$desde}");
-$aparCompra = (int) $um("SELECT COUNT(DISTINCT g.dispositivo) FROM geracoes g JOIN pedidos p ON p.dispositivo = g.dispositivo AND p.status = 'pago'
-    WHERE g.modo = 'video' AND g.ok = 1 AND g.gratis = 1 AND g.ts >= {$desde}");
 $errosNav = (int) $um("SELECT COUNT(*) FROM erros WHERE ts >= {$desde}");
 $pct = fn(int $a, int $b): string => $b ? number_format(100 * $a / $b, 1, ',', '.') . '%' : '—';
+$usd = fn($v): string => 'US$ ' . number_format((float) $v, 2, ',', '.');
 
 $cards = [
     ['Faturamento', $reais($fat), true], ['Pedidos pagos', $num($pagos), true],
-    ['Ticket médio', $pagos ? $reais($fat / $pagos) : '—', false], ['Créditos vendidos', $num($credVend), false],
-    ['Créditos usados', $num($credUsados), false], ['Prévias grátis', $num($previas), false],
-    ['Vídeos pagos', $num($videosPagos), false], ['Trocas de cena', $num($trocas), false],
-    ['Prévia → compra', $pct($aparCompra, $aparPrevia), true], ['Pix/cartão → pago', $pct($pagos, $criados), false],
-    ['Esperando pagamento', $num($pendentes), false], ['Custo da IA', 'US$ ' . number_format($custo, 2, ',', '.'), false],
-    ['Falhas da IA', $num($falhas), false], ['Erros no navegador', $num($errosNav), false],
+    ['Ticket médio', $pagos ? $reais($fat / $pagos) : '—', false], ['Pix/cartão → pago', $pct($pagos, $criados), false],
+    ['Esperando pagamento', $num($pendentes), false],
+    ['Vídeos pagos gerados', $num($videosPagos), true], ['Trocas de cena', $num($trocas), false],
+    ['Cenas extras', $num($extras), false], ['Falhas da IA', $num($falhas) . ($tentativas ? ' (' . $pct($falhas, $tentativas) . ')' : ''), false],
+    ['Créditos vendidos', $num($credVend), false], ['Créditos usados', $num($credUsados), false],
+    ['Usados / vendidos', $pct($credUsados, $credVend), false],
+    ['Custo da IA', $usd($custo), false], ['Custo IA por vídeo pago', $videosPagos ? $usd($custo / $videosPagos) : '—', true],
+    ['Erros no navegador', $num($errosNav), false],
 ];
 
 $dias = $todos("WITH d(dia) AS (SELECT date('now','-3 hours') UNION ALL SELECT date(dia,'-1 day') FROM d LIMIT 14)
     SELECT d.dia,
-      (SELECT COUNT(*) FROM geracoes WHERE modo='video' AND ok=1 AND gratis=1 AND date(ts,'-3 hours')=d.dia) previas,
-      (SELECT COUNT(*) FROM geracoes WHERE modo='video' AND ok=1 AND gratis=0 AND date(ts,'-3 hours')=d.dia) videos,
+      (SELECT COUNT(*) FROM geracoes WHERE modo='video' AND gratis=0 AND ok=1 AND date(ts,'-3 hours')=d.dia) videos,
       (SELECT COUNT(*) FROM geracoes WHERE modo='cena' AND ok=1 AND date(ts,'-3 hours')=d.dia) trocas,
+      (SELECT COUNT(*) FROM geracoes WHERE modo='extra' AND ok=1 AND date(ts,'-3 hours')=d.dia) extras,
+      (SELECT COUNT(*) FROM geracoes WHERE {$PAGA} AND ok=0 AND date(ts,'-3 hours')=d.dia) falhas,
       (SELECT COUNT(*) FROM pedidos WHERE status='pago' AND date(pago_em,'-3 hours')=d.dia) pagos,
       (SELECT COALESCE(SUM(valor),0) FROM pedidos WHERE status='pago' AND date(pago_em,'-3 hours')=d.dia) fat,
-      (SELECT COALESCE(SUM(custo_usd),0) FROM geracoes WHERE date(ts,'-3 hours')=d.dia) custo
+      (SELECT COALESCE(SUM(creditos),0) FROM pedidos WHERE status='pago' AND date(pago_em,'-3 hours')=d.dia) cvend,
+      (SELECT COUNT(*) FROM creditos WHERE motivo='video' AND delta<0 AND date(ts,'-3 hours')=d.dia) cusad,
+      (SELECT COALESCE(SUM(custo_usd),0) FROM geracoes WHERE {$PAGA} AND date(ts,'-3 hours')=d.dia) custo
     FROM d");
 $pacotes = $todos("SELECT creditos, metodo, COUNT(*) n, SUM(valor) total FROM pedidos WHERE status = 'pago' AND pago_em >= {$desde} GROUP BY creditos, metodo ORDER BY creditos, metodo");
-$temas = $todos("SELECT tema, tom, COUNT(*) n FROM geracoes WHERE modo = 'video' AND ok = 1 AND ts >= {$desde} GROUP BY tema, tom ORDER BY n DESC LIMIT 12");
+$temas = $todos("SELECT tema, tom, COUNT(*) n FROM geracoes WHERE modo = 'video' AND gratis = 0 AND ok = 1 AND ts >= {$desde} GROUP BY tema, tom ORDER BY n DESC LIMIT 12");
 $ultimos = $todos("SELECT datetime(p.ts,'-3 hours') ts, c.email, p.creditos, p.metodo, p.status, p.valor FROM pedidos p LEFT JOIN contas c ON c.id = p.conta_id ORDER BY p.id DESC LIMIT 20");
 
 // ---------- página ----------
@@ -161,14 +172,21 @@ $tab = function (array $cab, array $linhas): string {
 };
 $nav = '';
 foreach ($periodos as $k => $rot) $nav .= '<a href="?p=' . $k . '"' . ($k === $per ? ' aria-current="page"' : '') . '>' . $rot . '</a>';
+if (is_file(__DIR__ . '/convites.php')) $nav .= '<a href="convites.php">Convites</a>';
 $corpo = '<header class="topo"><div class="marca">bem<span>vii</span> · painel</div><nav>' . $nav
     . '<form method="post" style="margin:0"><input type="hidden" name="acao" value="sair"><input type="hidden" name="csrf" value="' . $e($_SESSION['csrf']) . '"><button>Sair</button></form></nav></header><main>';
 $corpo .= '<h2>' . $e($periodos[$per]) . '</h2><div class="cards">';
 foreach ($cards as [$r, $v, $forte]) $corpo .= '<div class="card' . ($forte ? ' forte' : '') . '"><b>' . $e($v) . '</b><span>' . $e($r) . '</span></div>';
-$corpo .= '</div><p class="nota">"Prévia → compra": aparelhos que fizeram a prévia grátis no período e já compraram. Custo da IA inclui as falhas.</p>';
+$corpo .= '</div><p class="nota">Desde 11/12/2026 a prévia grátis é montada no aparelho, sem IA, e não passa pelo servidor: '
+    . 'a conversão prévia → compra só aparece no GA4 (evento <code>teaser_view</code> até a compra). '
+    . 'Custo da IA soma vídeos pagos, trocas, cenas extras e falhas; o custo por vídeo pago divide esse total pelos vídeos pagos gerados.'
+    . ((int) $hist['n'] ? ' Fora das contas: ' . $num($hist['n']) . ' geração(ões) do modelo antigo (prévia grátis com IA), ' . $usd($hist['c']) . '.' : '')
+    . '</p>';
 
-$corpo .= '<h2>Últimos 14 dias</h2>' . $tab(['Dia', 'Prévias', 'Vídeos pagos', 'Trocas', 'Pedidos pagos', 'Faturamento', 'Custo IA'],
-    array_map(fn($d) => [date('d/m', strtotime($d['dia'])) . ' ' . ['dom','seg','ter','qua','qui','sex','sáb'][(int) date('w', strtotime($d['dia']))], $num($d['previas']), $num($d['videos']), $num($d['trocas']), $num($d['pagos']), $reais($d['fat']), 'US$ ' . number_format((float) $d['custo'], 2, ',', '.')], $dias));
+$corpo .= '<h2>Últimos 14 dias</h2>' . $tab(['Dia', 'Vídeos pagos', 'Trocas', 'Extras', 'Falhas IA', 'Pedidos pagos', 'Faturamento', 'Créditos vend. / usados', 'Custo IA', 'IA por vídeo'],
+    array_map(fn($d) => [date('d/m', strtotime($d['dia'])) . ' ' . ['dom','seg','ter','qua','qui','sex','sáb'][(int) date('w', strtotime($d['dia']))],
+        $num($d['videos']), $num($d['trocas']), $num($d['extras']), $num($d['falhas']), $num($d['pagos']), $reais($d['fat']),
+        $num($d['cvend']) . ' / ' . $num($d['cusad']), $usd($d['custo']), $d['videos'] ? $usd($d['custo'] / $d['videos']) : '—'], $dias));
 $corpo .= '<h2>Pacotes vendidos</h2>' . $tab(['Pacote', 'Método', 'Vendas', 'Total'],
     array_map(fn($p) => [$e($p['creditos'] . ($p['creditos'] == 1 ? ' vídeo' : ' vídeos')), $e($p['metodo'] === 'cartao' ? 'Cartão' : 'Pix'), $num($p['n']), $reais($p['total'])], $pacotes));
 $corpo .= '<h2>Temas e tons mais usados</h2>' . $tab(['Tema', 'Tom', 'Vídeos'], array_map(fn($t) => [$e($t['tema']), $e($t['tom']), $num($t['n'])], $temas));
