@@ -125,6 +125,12 @@ async function receberArquivo(arquivo, via) {
   }
 }
 
+// iPhone: sem filtro, o seletor abre um menu com a Fototeca e a pessoa fica presa na galeria, onde o
+// .zip não aparece. Só com tipos de arquivo (nenhuma imagem ou vídeo), o iOS abre direto o app Arquivos.
+// No Android fica sem filtro: o export pode chegar sem extensão e sumiria da lista.
+const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (IOS) $('arquivo').accept = '.zip,.txt,application/zip,text/plain';
+
 // Medição do funil do arquivo: abriu o seletor, desistiu nele, ou escolheu.
 let seletorAberto = false;
 $('arquivo').addEventListener('click', () => { seletorAberto = true; medir('file_picker_open', { os: /iPhone|iPad/i.test(navigator.userAgent) ? 'iphone' : /Android/i.test(navigator.userAgent) ? 'android' : 'computador' }); });
