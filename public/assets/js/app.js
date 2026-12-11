@@ -546,7 +546,10 @@ window.addEventListener('beforeinstallprompt', e => {
 });
 $('instalar-app').addEventListener('click', async () => {
   if (!pedidoInstalar) {
+    // Nenhum site consegue abrir o menu do navegador: um balão aponta para o ⋮.
+    // O Chrome deixa a barra em cima ou embaixo (e o site não tem como saber qual), então aponta para os dois cantos.
     $('instalar-manual').hidden = false;
+    apontarMenu();
     medir('pwa_install_manual');
     return;
   }
@@ -556,6 +559,16 @@ $('instalar-app').addEventListener('click', async () => {
   medir('pwa_install_choice', { outcome: outcome === 'accepted' ? 'accepted' : 'dismissed' });
   if (outcome !== 'accepted') $('instalar').hidden = true;
 });
+function apontarMenu() {
+  document.querySelector('.seta-menu')?.remove();
+  const el = document.createElement('div');
+  el.className = 'seta-menu';
+  el.setAttribute('role', 'status');
+  el.innerHTML = '<span class="seta-menu-seta" aria-hidden="true">⬆</span><p>Toque nos <b>três pontinhos ⋮</b> do navegador, no canto de cima ou de baixo da tela, e depois em <b>Instalar app</b>.</p><button type="button">Entendi</button><span class="seta-menu-seta baixo" aria-hidden="true">⬇</span>';
+  el.addEventListener('click', () => el.remove());
+  document.body.append(el);
+  setTimeout(() => el.remove(), 12000);
+}
 window.addEventListener('appinstalled', () => { marcarApp(); medir('pwa_installed'); avisoTopo('Pronto! Agora o bemvii aparece quando você exportar a conversa no WhatsApp.'); });
 
 function avisoTopo(texto) {

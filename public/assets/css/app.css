@@ -338,3 +338,13 @@ button.ocupado::before{content:"";display:inline-block;width:.9em;height:.9em;ma
 @keyframes chamar{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-4px)}90%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.soltar .acao{animation:none}}
 .instalar-manual{margin:10px 0 0 !important;font-size:14px}
+
+/* Seta para o menu ⋮ do navegador (o site não consegue abrir o menu sozinho). */
+.seta-menu{position:fixed;top:50%;right:8px;transform:translateY(-50%);z-index:60;max-width:250px;padding:14px 16px 12px;border:3px solid var(--ink);border-radius:18px 4px 18px 18px;background:var(--sol);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:15px}
+.seta-menu p{margin:0 0 10px;line-height:1.35}
+.seta-menu button{min-height:40px;width:100%;border:2px solid var(--ink);border-radius:999px;background:#fff;font:800 15px Nunito,sans-serif;color:var(--ink)}
+.seta-menu-seta{display:block;text-align:right;font-size:28px;line-height:1;margin:-4px -2px 4px 0;animation:apontar 1s ease-in-out infinite}
+@keyframes apontar{50%{transform:translateY(-5px)}}
+.seta-menu-seta.baixo{margin:6px -2px -6px 0;animation-name:apontar-baixo}
+@keyframes apontar-baixo{50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.seta-menu-seta{animation:none}}

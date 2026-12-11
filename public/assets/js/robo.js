@@ -36,7 +36,10 @@ function caixa() {
 
 /** Token novo para uma ação ('previa', 'compra' ou 'link'). */
 export async function tokenRobo(acao) {
-  if (!chave && buscarChave) await buscarChave().catch(() => {});
+  let motivo = null;
+  if (!chave && buscarChave) await buscarChave().catch(e => { motivo = e; });
+  // Servidor fora do ar ou em manutenção: a mensagem dele explica melhor que "anti-robô".
+  if (!chave && motivo?.message && !(motivo instanceof TypeError)) throw motivo; // TypeError = sem internet: fica a mensagem de baixo
   if (!chave) throw new Error('A verificação anti-robô ainda não carregou. Tente de novo em instantes.');
   const ts = await carregar();
   const alvo = document.createElement('div');
